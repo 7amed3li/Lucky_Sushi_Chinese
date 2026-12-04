@@ -64,6 +64,9 @@ export default function CartDrawer() {
 
   const [checkoutNotice, setCheckoutNotice] = useState('');
 
+  // Payment method: 'cash' (Kapıda Nakit) or 'card' (Kapıda Kart)
+  const [paymentMethod, setPaymentMethod] = useState('cash');
+
   const hasValidDeliveryAddress = Boolean(
     validationState?.isValid &&
     streetDetails?.street?.trim() &&
@@ -267,7 +270,7 @@ export default function CartDrawer() {
       cart,
       cartSubtotal,
       deliveryAddress,
-      paymentMethod: 'Kapıda Nakit',
+      paymentMethod: paymentMethod === 'card' ? 'Kapıda Kart' : 'Kapıda Nakit',
     });
 
     window.open(url, '_blank');
@@ -653,46 +656,93 @@ export default function CartDrawer() {
               )}
             </div>
 
-            {/* ── 3. Payment Method Options ── */}
+            {/* ── 3. Payment Method Options (side by side, both selectable) ── */}
             <div className="cart-drawer__payment">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 14px' }}>
-                <span style={{
-                  width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0,
-                  background: 'rgba(246, 241, 232, 0.06)', color: 'var(--mist-beige)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}>
-                  <FaMoneyBillWave size={15} aria-hidden="true" />
-                </span>
-                <span style={{ color: 'var(--color-brand-light)', fontWeight: 600, fontSize: '0.84rem', flex: 1 }}>
-                  {cartLang === 'ar' ? '💵 الدفع نقدًا عند الاستلام' :
-                   cartLang === 'en' ? '💵 Cash on Delivery' :
-                   cartLang === 'ru' ? '💵 Оплата наличными' :
-                   cartLang === 'zh' ? '💵 货到现金付款' :
-                   '💵 Kapıda Nakit'}
-                </span>
-                <span style={{ fontSize: '0.68rem', fontWeight: 700, backgroundColor: 'rgba(246, 241, 232, 0.08)', color: 'var(--mist-beige)', padding: '3px 8px', borderRadius: '999px', flexShrink: 0 }}>
-                  {cartLang === 'ar' ? 'متاح' :
-                   cartLang === 'en' ? 'Active' :
-                   cartLang === 'ru' ? 'Активно' :
-                   cartLang === 'zh' ? '支持' :
-                   'Aktif'}
-                </span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 14px', borderTop: '1px solid rgba(246, 241, 232, 0.08)', opacity: 0.65 }}>
-                <span style={{
-                  width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0,
-                  background: 'rgba(246, 241, 232, 0.06)', color: 'var(--mist-beige)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                }}>
-                  <FaCreditCard size={15} aria-hidden="true" />
-                </span>
-                <span style={{ color: 'var(--mist-beige)', fontSize: '0.84rem', fontWeight: 500, flex: 1 }}>
-                  {cartLang === 'ar' ? '🔒 بطاقة (قريباً)' :
-                   cartLang === 'en' ? '🔒 Card Online (Soon)' :
-                   cartLang === 'ru' ? '🔒 Карта (скоро)' :
-                   cartLang === 'zh' ? '🔒 在线刷卡 (即将开放)' :
-                   '🔒 Online Kart (Yakında)'}
-                </span>
+              <div style={{ display: 'flex', gap: '10px', padding: '11px 14px' }}>
+                <button
+                  type="button"
+                  onClick={() => setPaymentMethod('cash')}
+                  aria-pressed={paymentMethod === 'cash'}
+                  style={{
+                    flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: '8px',
+                    padding: '9px 10px', borderRadius: '10px', cursor: 'pointer', textAlign: 'start',
+                    fontFamily: 'inherit',
+                    background: paymentMethod === 'cash' ? 'rgba(246, 241, 232, 0.06)' : 'transparent',
+                    border: paymentMethod === 'cash' ? '1px solid rgba(246, 241, 232, 0.22)' : '1px solid rgba(246, 241, 232, 0.08)',
+                  }}
+                >
+                  <span style={{
+                    width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0,
+                    background: 'rgba(246, 241, 232, 0.06)', color: 'var(--mist-beige)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  }}>
+                    <FaMoneyBillWave size={15} aria-hidden="true" />
+                  </span>
+                  <span style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 6px', minWidth: 0 }}>
+                    <span style={{
+                      fontSize: '0.84rem',
+                      color: paymentMethod === 'cash' ? 'var(--color-brand-light)' : 'var(--mist-beige)',
+                      fontWeight: paymentMethod === 'cash' ? 600 : 500,
+                    }}>
+                      {cartLang === 'ar' ? '💵 الدفع نقدًا عند الاستلام' :
+                       cartLang === 'en' ? '💵 Cash on Delivery' :
+                       cartLang === 'ru' ? '💵 Оплата наличными' :
+                       cartLang === 'zh' ? '💵 货到现金付款' :
+                       '💵 Kapıda Nakit'}
+                    </span>
+                    {paymentMethod === 'cash' && (
+                      <span style={{ fontSize: '0.68rem', fontWeight: 700, backgroundColor: 'rgba(246, 241, 232, 0.08)', color: 'var(--mist-beige)', padding: '3px 8px', borderRadius: '999px', flexShrink: 0 }}>
+                        {cartLang === 'ar' ? 'متاح' :
+                         cartLang === 'en' ? 'Active' :
+                         cartLang === 'ru' ? 'Активно' :
+                         cartLang === 'zh' ? '支持' :
+                         'Aktif'}
+                      </span>
+                    )}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPaymentMethod('card')}
+                  aria-pressed={paymentMethod === 'card'}
+                  style={{
+                    flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: '8px',
+                    padding: '9px 10px', borderRadius: '10px', cursor: 'pointer', textAlign: 'start',
+                    fontFamily: 'inherit',
+                    background: paymentMethod === 'card' ? 'rgba(246, 241, 232, 0.06)' : 'transparent',
+                    border: paymentMethod === 'card' ? '1px solid rgba(246, 241, 232, 0.22)' : '1px solid rgba(246, 241, 232, 0.08)',
+                  }}
+                >
+                  <span style={{
+                    width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0,
+                    background: 'rgba(246, 241, 232, 0.06)', color: 'var(--mist-beige)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  }}>
+                    <FaCreditCard size={15} aria-hidden="true" />
+                  </span>
+                  <span style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '4px 6px', minWidth: 0 }}>
+                    <span style={{
+                      fontSize: '0.84rem',
+                      color: paymentMethod === 'card' ? 'var(--color-brand-light)' : 'var(--mist-beige)',
+                      fontWeight: paymentMethod === 'card' ? 600 : 500,
+                    }}>
+                      {cartLang === 'ar' ? '💳 الدفع بالبطاقة عند الاستلام' :
+                       cartLang === 'en' ? '💳 Card on Delivery' :
+                       cartLang === 'ru' ? '💳 Оплата картой' :
+                       cartLang === 'zh' ? '💳 货到刷卡付款' :
+                       '💳 Kapıda Kart'}
+                    </span>
+                    {paymentMethod === 'card' && (
+                      <span style={{ fontSize: '0.68rem', fontWeight: 700, backgroundColor: 'rgba(246, 241, 232, 0.08)', color: 'var(--mist-beige)', padding: '3px 8px', borderRadius: '999px', flexShrink: 0 }}>
+                        {cartLang === 'ar' ? 'متاح' :
+                         cartLang === 'en' ? 'Active' :
+                         cartLang === 'ru' ? 'Активно' :
+                         cartLang === 'zh' ? '支持' :
+                         'Aktif'}
+                      </span>
+                    )}
+                  </span>
+                </button>
               </div>
             </div>
 
