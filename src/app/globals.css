@@ -2818,6 +2818,9 @@ p {
   flex: 1;
   overflow-y: auto;
   padding: var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .cart-drawer__empty {
@@ -2834,15 +2837,17 @@ p {
 
 .cart-item {
   display: flex;
-  gap: var(--sp-2);
-  padding: var(--sp-2) 0;
-  border-bottom: 1px solid rgba(246, 241, 232, 0.06);
+  gap: 12px;
+  padding: 12px;
+  background: rgba(246, 241, 232, 0.04);
+  border: 1px solid rgba(246, 241, 232, 0.08);
+  border-radius: var(--radius-md);
 }
 
 .cart-item__img {
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius-md);
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
   overflow: hidden;
   flex-shrink: 0;
   background: rgba(246, 241, 232, 0.05);
@@ -2867,38 +2872,47 @@ p {
 }
 
 .cart-item__price {
-  font-size: 0.82rem;
-  color: var(--color-brand-primary);
-  font-weight: 600;
+  font-size: 0.86rem;
+  color: #4ade80;
+  font-weight: 700;
 }
 
 .cart-item__controls {
   display: flex;
   align-items: center;
-  gap: var(--sp-1);
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(246, 241, 232, 0.15);
+  border-radius: 999px;
+  background: rgba(246, 241, 232, 0.03);
 }
 
-/* Keep the original desktop flow; mobile turns these into one compact row. */
+/* One row on every viewport: quantity stepper on one side, remove on the other. */
 .cart-item__actions {
-  display: contents;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
 }
 
 .cart-item__qty-btn {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1px solid rgba(246, 241, 232, 0.15);
+  border: none;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--color-brand-light);
+  cursor: pointer;
   transition: all var(--transition-fast);
 }
 
 .cart-item__qty-btn:hover {
-  border-color: var(--color-brand-primary);
-  background: rgba(40, 122, 63, 0.1);
+  background: rgba(246, 241, 232, 0.09);
 }
 
 .cart-item__qty {
@@ -2911,10 +2925,13 @@ p {
 
 .cart-item__remove {
   color: var(--color-accent);
-  font-size: 0.75rem;
-  opacity: 0.6;
+  font-size: 0.78rem;
+  opacity: 0.85;
   transition: opacity var(--transition-fast);
-  margin-top: 2px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
 }
 .cart-item__remove:hover { opacity: 1; }
 
@@ -2922,11 +2939,15 @@ p {
   padding: var(--sp-3);
   border-top: 1px solid rgba(246, 241, 232, 0.1);
   background: var(--color-brand-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .cart-drawer__subtotal {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: var(--sp-2);
   font-size: 1rem;
 }
@@ -2970,7 +2991,7 @@ p {
   text-align: center;
   font-size: 0.75rem;
   color: var(--color-accent);
-  margin-top: var(--sp-1);
+  margin: 0;
 }
 
 /* ═══════════════════════════════════════════════════
@@ -3289,14 +3310,13 @@ p {
 
   .cart-item {
     gap: 14px;
-    padding: 16px 0;
-    border-bottom-color: rgba(246, 241, 232, 0.12);
+    padding: 14px;
   }
 
   .cart-item__img {
-    width: 82px;
-    height: 82px;
-    border-radius: 14px;
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
   }
 
   .cart-item__name {
@@ -3355,14 +3375,14 @@ p {
 
   .cart-drawer__branch-section,
   .cart-drawer__address-section {
-    margin-bottom: 6px !important;
+    margin-bottom: 0 !important;
   }
 
   .cart-drawer__branch-section > div,
   .cart-drawer__address-section > div {
     min-height: 48px;
-    padding: 6px 10px !important;
-    border-radius: 11px !important;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
   }
 
   .cart-drawer__branch-section > button,
@@ -3380,13 +3400,13 @@ p {
 
   .cart-drawer__payment {
     min-height: 40px;
-    margin-bottom: 6px !important;
-    padding: 5px 10px !important;
-    border-radius: 10px !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+    border-radius: 12px !important;
   }
 
   .cart-drawer__privacy {
-    margin-bottom: 7px !important;
+    margin-bottom: 0 !important;
     font-size: 0.68rem !important;
     line-height: 1.3 !important;
   }

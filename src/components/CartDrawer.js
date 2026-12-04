@@ -11,7 +11,7 @@ import AddressModal from '@/components/checkout/AddressModal';
 import { validateCartPrices, buildWhatsAppOrderUrl } from '@/services/orderValidationService';
 import { restaurantInfo } from '@/data/menuData';
 import KVKKModal from '@/components/KVKKModal';
-import { FaShieldHalved, FaLocationDot, FaCircleInfo, FaRotate, FaTriangleExclamation, FaGlobe, FaPhone, FaClipboardList, FaUser, FaPen } from 'react-icons/fa6';
+import { FaShieldHalved, FaLocationDot, FaCircleInfo, FaRotate, FaTriangleExclamation, FaGlobe, FaPhone, FaClipboardList, FaUser, FaPen, FaWhatsapp, FaMoneyBillWave, FaCreditCard } from 'react-icons/fa6';
 import { GiSushis } from 'react-icons/gi';
 import SvgFlag from '@/components/SvgFlag';
 
@@ -301,21 +301,21 @@ export default function CartDrawer() {
         <div
           className="cart-drawer__banner"
           style={{
-            background: '#3e5343',
-            color: '#FFFFFF',
-            padding: '10px 16px',
-            fontSize: '0.86rem',
-            fontWeight: 700,
+            background: 'rgba(246, 241, 232, 0.04)',
+            color: 'var(--mist-beige)',
+            padding: '8px 20px',
+            fontSize: '0.78rem',
+            fontWeight: 500,
             textAlign: 'center',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '8px',
+            gap: '7px',
             letterSpacing: '0.01em',
-            boxShadow: '0 2px 6px rgba(0, 0, 0, 0.15)',
+            borderBottom: '1px solid rgba(246, 241, 232, 0.07)',
           }}
         >
-          <FaClipboardList size={16} aria-hidden="true" />
+          <FaClipboardList size={13} style={{ flexShrink: 0 }} aria-hidden="true" />
           <span>{l('banner')}</span>
         </div>
 
@@ -327,7 +327,7 @@ export default function CartDrawer() {
               <button
                 type="button"
                 onClick={clearCart}
-                style={{ fontSize: '0.75rem', color: 'var(--color-accent)', opacity: 0.85, cursor: 'pointer', background: 'none', border: 'none' }}
+                style={{ fontSize: '0.78rem', color: 'var(--mist-beige)', cursor: 'pointer', background: 'none', border: 'none', padding: '6px 4px' }}
               >
                 {l('clear')}
               </button>
@@ -348,62 +348,65 @@ export default function CartDrawer() {
 
         {/* Instant Language Switcher (No Reload) */}
         {lang !== 'tr' && (
-          <div
-            style={{
-              display: 'flex',
-              gap: '6px',
-              padding: '8px 12px',
-              background: 'rgba(255, 255, 255, 0.04)',
-              borderBottom: '1px solid rgba(246, 241, 232, 0.08)',
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setCartLang('tr')}
+          <div style={{ padding: '12px 20px 0' }}>
+            <div
               style={{
-                flex: 1,
-                padding: '6px 10px',
-                fontSize: '0.82rem',
-                fontWeight: cartLang === 'tr' ? 700 : 500,
-                borderRadius: '6px',
-                border: cartLang === 'tr' ? '1px solid #4a6850' : '1px solid rgba(255, 255, 255, 0.1)',
-                cursor: 'pointer',
-                background: cartLang === 'tr' ? '#3e5343' : 'rgba(255, 255, 255, 0.05)',
-                color: '#FFFFFF',
-                transition: 'all 0.15s ease',
                 display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px',
+                gap: '3px',
+                padding: '3px',
+                background: 'rgba(246, 241, 232, 0.05)',
+                border: '1px solid rgba(246, 241, 232, 0.09)',
+                borderRadius: '999px',
               }}
             >
-              <SvgFlag code="tr" size={15} />
-              <span>Garson Modu (Türkçe)</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setCartLang('tr')}
+                style={{
+                  flex: 1,
+                  padding: '7px 10px',
+                  fontSize: '0.8rem',
+                  fontWeight: cartLang === 'tr' ? 700 : 500,
+                  borderRadius: '999px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  background: cartLang === 'tr' ? '#3e5343' : 'transparent',
+                  color: cartLang === 'tr' ? '#FFFFFF' : 'var(--mist-beige)',
+                  transition: 'all 0.15s ease',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                }}
+              >
+                <SvgFlag code="tr" size={15} />
+                <span>Garson Modu (Türkçe)</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setCartLang(lang)}
-              style={{
-                flex: 1,
-                padding: '6px 10px',
-                fontSize: '0.82rem',
-                fontWeight: cartLang === lang ? 700 : 500,
-                borderRadius: '6px',
-                border: cartLang === lang ? '1px solid #4a6850' : '1px solid rgba(255, 255, 255, 0.1)',
-                cursor: 'pointer',
-                background: cartLang === lang ? '#3e5343' : 'rgba(255, 255, 255, 0.05)',
-                color: '#FFFFFF',
-                transition: 'all 0.15s ease',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px',
-              }}
-            >
-              <FaGlobe size={15} aria-hidden="true" />
-              <span>{LANG_NAMES[lang] || lang.toUpperCase()}</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setCartLang(lang)}
+                style={{
+                  flex: 1,
+                  padding: '7px 10px',
+                  fontSize: '0.8rem',
+                  fontWeight: cartLang === lang ? 700 : 500,
+                  borderRadius: '999px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  background: cartLang === lang ? '#3e5343' : 'transparent',
+                  color: cartLang === lang ? '#FFFFFF' : 'var(--mist-beige)',
+                  transition: 'all 0.15s ease',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                }}
+              >
+                <FaGlobe size={14} aria-hidden="true" />
+                <span>{LANG_NAMES[lang] || lang.toUpperCase()}</span>
+              </button>
+            </div>
           </div>
         )}
 
@@ -423,15 +426,15 @@ export default function CartDrawer() {
               {hasValidDeliveryAddress && (
                 <div style={{
                   marginTop: '20px',
-                  padding: '12px 14px',
-                  background: 'rgba(255, 255, 255, 0.04)',
-                  border: '1px solid rgba(246, 241, 232, 0.1)',
-                  borderRadius: '8px',
+                  padding: '14px',
+                  background: 'rgba(246, 241, 232, 0.04)',
+                  border: '1px solid rgba(246, 241, 232, 0.12)',
+                  borderRadius: '12px',
                   textAlign: isRtl ? 'right' : 'left',
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                    <FaLocationDot size={14} style={{ color: 'var(--color-accent, #D4A373)', flexShrink: 0 }} aria-hidden="true" />
-                    <strong style={{ fontSize: '0.85rem', color: 'var(--color-brand-light)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '7px', marginBottom: '5px' }}>
+                    <FaLocationDot size={14} style={{ color: '#4ade80', flexShrink: 0 }} aria-hidden="true" />
+                    <strong style={{ fontSize: '0.86rem', color: 'var(--color-brand-light)' }}>
                       {l('addressTitle')}
                     </strong>
                   </div>
@@ -497,27 +500,33 @@ export default function CartDrawer() {
           <div className="cart-drawer__footer" style={{ paddingBottom: 'calc(20px + env(safe-area-inset-bottom, 0px))' }}>
             
             {/* ── 1. Selected Branch Indicator / Prompt ── */}
-            <div className="cart-drawer__branch-section" style={{ marginBottom: '10px' }}>
+            <div className="cart-drawer__branch-section">
               {selectedBranch ? (
                 <div
                   style={{
-                    background: 'rgba(45, 106, 79, 0.16)',
-                    border: '1px solid #2D6A4F',
-                    borderRadius: '8px',
-                    padding: '9px 12px',
+                    background: 'rgba(246, 241, 232, 0.04)',
+                    border: '1px solid rgba(246, 241, 232, 0.12)',
+                    borderRadius: '12px',
+                    padding: '12px 14px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    gap: '8px',
+                    gap: '10px',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <FaLocationDot size={15} style={{ color: '#4ade80', flexShrink: 0 }} aria-hidden="true" />
-                    <div>
-                      <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#4ade80' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                    <span style={{
+                      width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0,
+                      background: 'rgba(40, 122, 63, 0.18)', color: '#4ade80',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    }}>
+                      <FaLocationDot size={15} aria-hidden="true" />
+                    </span>
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontSize: '0.86rem', fontWeight: 700, color: 'var(--color-brand-light)' }}>
                         {selectedBranch[`name_${lang}`] || selectedBranch.name_tr}
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--mist-beige)', opacity: 0.85 }}>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--mist-beige)', marginTop: '1px' }}>
                         {selectedBranch[`badge_${lang}`] || selectedBranch.badge_tr}
                         {selectedBranch.type === 'delivery-only' && ' • (Sadece Paket Servis)'}
                       </div>
@@ -527,16 +536,21 @@ export default function CartDrawer() {
                     type="button"
                     onClick={() => openBranchModal()}
                     style={{
-                      background: 'none',
-                      border: 'none',
-                      color: 'var(--color-accent, #D4A373)',
+                      background: 'rgba(246, 241, 232, 0.06)',
+                      border: '1px solid rgba(246, 241, 232, 0.22)',
+                      color: 'var(--color-brand-light)',
                       fontSize: '0.76rem',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       cursor: 'pointer',
-                      textDecoration: 'underline',
-                      padding: 0,
+                      borderRadius: '999px',
+                      padding: '6px 12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      flexShrink: 0,
                     }}
                   >
+                    <FaPen size={10} aria-hidden="true" />
                     {l('branchChange')}
                   </button>
                 </div>
@@ -550,43 +564,50 @@ export default function CartDrawer() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    padding: '10px 12px',
-                    background: 'rgba(212, 163, 115, 0.16)',
-                    border: '1.5px dashed #D4A373',
-                    borderRadius: '8px',
+                    padding: '13px 14px',
+                    background: 'rgba(212, 163, 115, 0.10)',
+                    border: '1px solid rgba(212, 163, 115, 0.45)',
+                    borderRadius: '12px',
                     color: '#ffd166',
-                    fontSize: '0.84rem',
+                    fontSize: '0.86rem',
                     fontWeight: 700,
                     cursor: 'pointer',
                   }}
                 >
+                  <FaLocationDot size={14} aria-hidden="true" />
                   <span>{l('branchSelectPrompt')}</span>
                 </button>
               )}
             </div>
 
             {/* ── 2. Compact Delivery Address Card ── */}
-            <div className="cart-drawer__address-section" style={{ marginBottom: '8px' }}>
+            <div className="cart-drawer__address-section">
               {hasValidDeliveryAddress ? (
                 <div
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    padding: '8px 12px',
-                    backgroundColor: 'rgba(34, 197, 94, 0.08)',
-                    border: '1px solid rgba(34, 197, 94, 0.3)',
-                    borderRadius: '8px',
-                    gap: '8px',
+                    padding: '12px 14px',
+                    background: 'rgba(246, 241, 232, 0.04)',
+                    border: '1px solid rgba(246, 241, 232, 0.12)',
+                    borderRadius: '12px',
+                    gap: '10px',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                    <FaLocationDot size={14} style={{ color: '#22c55e', flexShrink: 0 }} />
-                    <div style={{ minWidth: 0, fontSize: '0.8rem', lineHeight: 1.3 }}>
-                      <div style={{ fontWeight: 700, color: '#f5f5f5', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                    <span style={{
+                      width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0,
+                      background: 'rgba(40, 122, 63, 0.18)', color: '#4ade80',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    }}>
+                      <FaLocationDot size={15} aria-hidden="true" />
+                    </span>
+                    <div style={{ minWidth: 0, fontSize: '0.8rem', lineHeight: 1.35 }}>
+                      <div style={{ fontWeight: 700, color: 'var(--color-brand-light)', fontSize: '0.86rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {validationState?.neighborhoodName || districtId}
                       </div>
-                      <div style={{ color: '#a3a3a3', fontSize: '0.74rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{ color: 'var(--mist-beige)', fontSize: '0.74rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {streetDetails?.street} No: {streetDetails?.buildingNo}
                       </div>
                     </div>
@@ -595,16 +616,21 @@ export default function CartDrawer() {
                     type="button"
                     onClick={() => setIsAddressModalOpen(true)}
                     style={{
-                      background: 'none',
-                      border: 'none',
-                      color: 'var(--color-accent, #D4A373)',
+                      background: 'rgba(246, 241, 232, 0.06)',
+                      border: '1px solid rgba(246, 241, 232, 0.22)',
+                      color: 'var(--color-brand-light)',
                       fontSize: '0.76rem',
-                      fontWeight: 700,
+                      fontWeight: 600,
                       cursor: 'pointer',
-                      textDecoration: 'underline',
+                      borderRadius: '999px',
+                      padding: '6px 12px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px',
                       flexShrink: 0,
                     }}
                   >
+                    <FaPen size={10} aria-hidden="true" />
                     {l('addressEdit')}
                   </button>
                 </div>
@@ -618,46 +644,48 @@ export default function CartDrawer() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '8px',
-                    padding: '9px 12px',
-                    backgroundColor: 'rgba(234, 179, 8, 0.12)',
-                    border: '1.5px dashed rgba(234, 179, 8, 0.5)',
-                    borderRadius: '8px',
+                    padding: '13px 14px',
+                    background: 'rgba(212, 163, 115, 0.10)',
+                    border: '1px solid rgba(212, 163, 115, 0.45)',
+                    borderRadius: '12px',
                     color: '#ffd166',
-                    fontSize: '0.82rem',
+                    fontSize: '0.84rem',
                     fontWeight: 700,
                     cursor: 'pointer',
                   }}
                 >
-                  <FaLocationDot size={13} />
+                  <FaLocationDot size={14} aria-hidden="true" />
                   <span>{l('addressAddPrompt')}</span>
                 </button>
               )}
             </div>
 
-            {/* ── 3. Payment Method Badge ── */}
+            {/* ── 3. Payment Method Options ── */}
             <div
               className="cart-drawer__payment"
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '6px 10px',
-                background: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '6px',
-                marginBottom: '8px',
-                fontSize: '0.76rem',
+                background: 'rgba(246, 241, 232, 0.04)',
+                border: '1px solid rgba(246, 241, 232, 0.12)',
+                borderRadius: '12px',
+                overflow: 'hidden',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#f5f5f5' }}>
-                <span style={{ color: '#22c55e', fontWeight: 600 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 14px' }}>
+                <span style={{
+                  width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0,
+                  background: 'rgba(40, 122, 63, 0.18)', color: '#4ade80',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  <FaMoneyBillWave size={15} aria-hidden="true" />
+                </span>
+                <span style={{ color: 'var(--color-brand-light)', fontWeight: 600, fontSize: '0.84rem', flex: 1 }}>
                   {cartLang === 'ar' ? '💵 الدفع نقدًا عند الاستلام' :
                    cartLang === 'en' ? '💵 Cash on Delivery' :
                    cartLang === 'ru' ? '💵 Оплата наличными' :
                    cartLang === 'zh' ? '💵 货到现金付款' :
                    '💵 Kapıda Nakit'}
                 </span>
-                <span style={{ fontSize: '0.68rem', backgroundColor: 'rgba(34, 197, 94, 0.2)', color: '#4ade80', padding: '1px 5px', borderRadius: '3px' }}>
+                <span style={{ fontSize: '0.68rem', fontWeight: 700, backgroundColor: 'rgba(34, 197, 94, 0.18)', color: '#4ade80', padding: '3px 8px', borderRadius: '999px', flexShrink: 0 }}>
                   {cartLang === 'ar' ? 'متاح' :
                    cartLang === 'en' ? 'Active' :
                    cartLang === 'ru' ? 'Активно' :
@@ -665,27 +693,36 @@ export default function CartDrawer() {
                    'Aktif'}
                 </span>
               </div>
-              <span style={{ color: '#737373', fontSize: '0.72rem' }}>
-                {cartLang === 'ar' ? '🔒 بطاقة (قريباً)' :
-                 cartLang === 'en' ? '🔒 Card Online (Soon)' :
-                 cartLang === 'ru' ? '🔒 Карта (скоро)' :
-                 cartLang === 'zh' ? '🔒 在线刷卡 (即将开放)' :
-                 '🔒 Online Kart (Yakında)'}
-              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 14px', borderTop: '1px solid rgba(246, 241, 232, 0.08)', opacity: 0.65 }}>
+                <span style={{
+                  width: '36px', height: '36px', borderRadius: '10px', flexShrink: 0,
+                  background: 'rgba(246, 241, 232, 0.06)', color: 'var(--mist-beige)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}>
+                  <FaCreditCard size={15} aria-hidden="true" />
+                </span>
+                <span style={{ color: 'var(--mist-beige)', fontSize: '0.84rem', fontWeight: 500, flex: 1 }}>
+                  {cartLang === 'ar' ? '🔒 بطاقة (قريباً)' :
+                   cartLang === 'en' ? '🔒 Card Online (Soon)' :
+                   cartLang === 'ru' ? '🔒 Карта (скоро)' :
+                   cartLang === 'zh' ? '🔒 在线刷卡 (即将开放)' :
+                   '🔒 Online Kart (Yakında)'}
+                </span>
+              </div>
             </div>
 
-            {/* ── 3. KVKK / Privacy Notice Link ── */}
+            {/* ── 4. KVKK / Privacy Notice Link ── */}
             <div
               className="cart-drawer__privacy"
               style={{
-                marginBottom: '12px',
                 fontSize: '0.74rem',
                 color: 'var(--mist-beige)',
-                lineHeight: 1.4,
+                lineHeight: 1.45,
                 display: 'flex',
                 alignItems: 'flex-start',
-                gap: '6px',
+                gap: '7px',
                 opacity: 0.88,
+                padding: '0 2px',
               }}
             >
               <FaShieldHalved size={13} style={{ color: '#4ade80', flexShrink: 0, marginTop: '2px' }} />
@@ -697,8 +734,9 @@ export default function CartDrawer() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#ffd166',
+                    color: 'var(--color-brand-light)',
                     textDecoration: 'underline',
+                    textUnderlineOffset: '2px',
                     cursor: 'pointer',
                     padding: 0,
                     fontSize: 'inherit',
@@ -710,45 +748,49 @@ export default function CartDrawer() {
               </div>
             </div>
 
-            {/* Subtotal */}
-            <div className="cart-drawer__order-total">
-              <div className="cart-drawer__subtotal" style={{ marginBottom: '6px' }}>
+            {/* Totals: delivery fee + grand total in one block */}
+            <div
+              className="cart-drawer__order-total"
+              style={{
+                background: 'rgba(246, 241, 232, 0.04)',
+                border: '1px solid rgba(246, 241, 232, 0.12)',
+                borderRadius: '12px',
+                padding: '12px 14px',
+              }}
+            >
+              <div
+                className="cart-drawer__delivery-row"
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  fontSize: '0.84rem',
+                  paddingBottom: '10px',
+                  marginBottom: '10px',
+                  borderBottom: '1px solid rgba(246, 241, 232, 0.09)',
+                }}
+              >
+                <span style={{ color: 'var(--mist-beige)' }}>
+                  {cartLang === 'ar' ? 'رسوم التوصيل:' :
+                   cartLang === 'en' ? 'Delivery Fee:' :
+                   cartLang === 'ru' ? 'Стоимость доставки:' :
+                   cartLang === 'zh' ? '配送费:' :
+                   'Teslimat Ücreti:'}
+                </span>
+                <span style={{ color: '#4ade80', fontWeight: 700 }}>
+                  {cartLang === 'ar' ? 'مجاني (0 ₺)' :
+                   cartLang === 'en' ? 'FREE (0 ₺)' :
+                   cartLang === 'ru' ? 'БЕСПЛАТНО (0 ₺)' :
+                   cartLang === 'zh' ? '免费 (0 ₺)' :
+                   'ÜCRETSİZ (0 ₺)'}
+                </span>
+              </div>
+              <div className="cart-drawer__subtotal" style={{ margin: 0 }}>
                 <span className="cart-drawer__subtotal-label">{l('subtotal')}</span>
                 <span className="cart-drawer__subtotal-value">{formatPrice(cartSubtotal)}</span>
               </div>
               <span className="cart-drawer__delivery-summary">
                 {cartLang === 'ar' ? 'التوصيل مجاني' : cartLang === 'en' ? 'Free delivery' : cartLang === 'ru' ? 'Бесплатная доставка' : cartLang === 'zh' ? '免费配送' : 'Ücretsiz teslimat'}
-              </span>
-            </div>
-
-            {/* Free Delivery Status Row */}
-            <div
-              className="cart-drawer__delivery-row"
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: '6px 12px',
-                background: 'rgba(34, 197, 94, 0.08)',
-                border: '1px solid rgba(34, 197, 94, 0.25)',
-                borderRadius: '6px',
-                marginBottom: '10px',
-                fontSize: '0.82rem',
-              }}
-            >
-              <span style={{ color: '#a3a3a3' }}>
-                {cartLang === 'ar' ? 'رسوم التوصيل:' :
-                 cartLang === 'en' ? 'Delivery Fee:' :
-                 cartLang === 'ru' ? 'Стоимость доставки:' :
-                 cartLang === 'zh' ? '配送费:' :
-                 'Teslimat Ücreti:'}
-              </span>
-              <span style={{ color: '#22c55e', fontWeight: 700 }}>
-                {cartLang === 'ar' ? 'مجاني (0 ₺)' :
-                 cartLang === 'en' ? 'FREE (0 ₺)' :
-                 cartLang === 'ru' ? 'БЕСПЛАТНО (0 ₺)' :
-                 cartLang === 'zh' ? '免费 (0 ₺)' :
-                 'ÜCRETSİZ (0 ₺)'}
               </span>
             </div>
 
@@ -759,8 +801,7 @@ export default function CartDrawer() {
                   padding: '8px 12px',
                   backgroundColor: 'rgba(239, 68, 68, 0.15)',
                   border: '1px solid rgba(239, 68, 68, 0.4)',
-                  borderRadius: '8px',
-                  marginBottom: '10px',
+                  borderRadius: '10px',
                   color: '#fca5a5',
                   fontSize: '0.82rem',
                   display: 'flex',
@@ -787,18 +828,21 @@ export default function CartDrawer() {
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '2px',
-                padding: '12px 14px',
-                borderRadius: '8px',
+                gap: '3px',
+                padding: '14px',
+                borderRadius: '12px',
                 background: cartSubtotal < minDeliveryTl ? '#4b5563' : '#25D366',
                 color: '#ffffff',
                 fontWeight: 700,
-                fontSize: '0.95rem',
-                boxShadow: cartSubtotal < minDeliveryTl ? 'none' : '0 4px 12px rgba(37, 211, 102, 0.25)',
+                fontSize: '0.98rem',
+                boxShadow: cartSubtotal < minDeliveryTl ? 'none' : '0 4px 14px rgba(37, 211, 102, 0.28)',
                 opacity: cartSubtotal < minDeliveryTl ? 0.75 : 1,
               }}
             >
-              <span>{l('checkout')}</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <FaWhatsapp size={19} aria-hidden="true" />
+                {l('checkout')}
+              </span>
               {!selectedBranch ? (
                 <span style={{ fontSize: '0.72rem', opacity: 0.95, color: '#fef08a' }}>
                   <FaTriangleExclamation aria-hidden="true" /> {l('branchSelectPrompt')}
