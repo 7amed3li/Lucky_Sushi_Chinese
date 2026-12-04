@@ -939,7 +939,7 @@ p {
 }
 
 .home-hero__title span {
-  color: var(--color-brand-primary);
+  font-style: italic;
 }
 
 .home-hero__sub {

@@ -41,7 +41,7 @@ export default function TrendingBar({ onOpen }) {
     <div className="trending-showcase">
       <div className="trending-showcase__inner">
         <h2 className="trending-showcase__title">
-          <GiSushis style={{ fontSize: '1.15rem', color: 'var(--color-brand-primary)' }} aria-hidden="true" />
+          <GiSushis style={{ fontSize: '1.15rem' }} aria-hidden="true" />
           <span>{getBestSellersTitle()}</span>
         </h2>
         
