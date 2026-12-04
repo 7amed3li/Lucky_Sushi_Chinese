@@ -27,11 +27,11 @@ export function generateStaticParams() {
 const HOMEPAGE_META = {
   tr: {
     title: "Lucky Sushi & Chinese — Sushi & Asya Mutfağı · Eyüpsultan, İstanbul",
-    description: "Taze sushi setleri, sıcak wok lezzetleri ve doyurucu ramenler. Eyüpsultan, Alibeyköy, İstanbul. Gece 04:00'e kadar açık. Paket servis mevcuttur.",
+    description: "Taze sushi setleri, sıcak wok lezzetleri ve doyurucu ramenler. Eyüpsultan, Alibeyköy, İstanbul. Alibeyköy gece 04:00'e, Zeytinburnu ve Reşitpaşa mutfakları 03:00'e kadar açık. Paket servis mevcuttur.",
   },
   en: {
     title: "Lucky Sushi & Chinese — Fresh Sushi & Asian Kitchen · Istanbul",
-    description: "Fresh sushi sets, sizzling wok noodles, and comforting ramen in Istanbul (Eyüpsultan, Alibeyköy). Open until 04:00 AM. Delivery & takeaway available.",
+    description: "Fresh sushi sets, sizzling wok noodles, and comforting ramen in Istanbul (Eyüpsultan, Alibeyköy). Alibeyköy open until 04:00 AM, Zeytinburnu and Reşitpaşa kitchens until 03:00 AM. Delivery & takeaway available.",
   },
   ar: {
     title: "لاكي سوشي صيني — سوشي ونكهات آسيوية أصيلة · إسطنبول",

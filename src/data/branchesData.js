@@ -49,6 +49,10 @@ export const branchesData = [
     map: "https://www.google.com/maps/place/Lucky+sushi+%26+Chinese/@41.0756836,28.9421,17z",
     
     // Working hours (Closing hours are after midnight into the next day)
+    // opens/closes feed the per-branch OpeningHoursSpecification in
+    // src/lib/structuredData.js. Keep them in sync with hours_tr/en/ar/ru/zh.
+    opens: "10:45",
+    closes: "04:00",
     hours_tr: "10:45 — 04:00 (Ertesi gün) (Her gün)",
     hours_en: "10:45 AM — 04:00 AM (Next day) (Daily)",
     hours_ar: "10:45 صباحًا — 04:00 فجرًا (اليوم التالي) (يوميًا)",
@@ -104,6 +108,10 @@ export const branchesData = [
     map: "https://www.google.com/maps?q=Lucky+Sushi+Zeytinburnu,+S%C3%BCmer,+Prof.+Dr.+Turan+G%C3%BCne%C5%9F+Cd.+57G,+34025+Zeytinburnu/%C4%B0stanbul",
     
     // Working hours (Closing hours are after midnight into the next day)
+    // opens/closes feed the per-branch OpeningHoursSpecification in
+    // src/lib/structuredData.js. Keep them in sync with hours_tr/en/ar/ru/zh.
+    opens: "11:00",
+    closes: "03:00",
     hours_tr: "11:00 — 03:00 (Ertesi gün) (Her gün)",
     hours_en: "11:00 AM — 03:00 AM (Next day) (Daily)",
     hours_ar: "11:00 صباحًا — 03:00 فجرًا (اليوم التالي) (يوميًا)",
@@ -159,6 +167,10 @@ export const branchesData = [
     map: "https://www.google.com/maps?q=Lucky+sushi+Re%C5%9Fitpa%C5%9Fa,+Re%C5%9Fitpa%C5%9Fa,+Do%C4%9Fanevler+Cd.+No:69,+34467+Sar%C4%B1yer/%C4%B0stanbul",
     
     // Working hours (Closing hours are after midnight into the next day)
+    // opens/closes feed the per-branch OpeningHoursSpecification in
+    // src/lib/structuredData.js. Keep them in sync with hours_tr/en/ar/ru/zh.
+    opens: "11:00",
+    closes: "03:00",
     hours_tr: "11:00 — 03:00 (Ertesi gün) (Her gün)",
     hours_en: "11:00 AM — 03:00 AM (Next day) (Daily)",
     hours_ar: "11:00 صباحًا — 03:00 فجرًا (اليوم التالي) (يوميًا)",

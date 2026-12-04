@@ -33,6 +33,10 @@ export async function generateMetadata({ params }) {
     title: meta.title,
     description: meta.description,
     alternates,
+    // Developer case-study page about building this site, not a customer
+    // page: keep it live and linked from the footer for the portfolio, but
+    // keep it out of search (it is also excluded from the sitemap).
+    robots: { index: false, follow: true },
     openGraph: {
       title: meta.title,
       description: meta.description,

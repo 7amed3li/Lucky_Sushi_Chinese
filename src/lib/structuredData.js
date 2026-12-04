@@ -1,4 +1,19 @@
-import { restaurantInfo } from '@/data/menuData';
+import { restaurantInfo, menuItems } from '@/data/menuData';
+
+/**
+ * Price lookup for the Menu JSON-LD. Prices are NEVER hardcoded in the
+ * structured data: they are read from menuData.js, the same source that
+ * renders the visible dish cards. menuData.js matches the Supabase
+ * menu_items table (verified 2026-12-04: all 142 prices equal), so the
+ * card price and the structured-data price cannot drift apart again.
+ * The fallback is the last verified DB price and is only used if an id
+ * disappears from menuData.js; the visible card would break at the same
+ * time, so a missing id must be fixed in menuData.js, not here.
+ */
+const priceById = new Map(menuItems.map((item) => [item.id, String(item.price)]));
+function menuPrice(id, fallback) {
+  return priceById.get(id) ?? fallback;
+}
 
 /**
  * Generate Restaurant JSON-LD structured data.
@@ -65,6 +80,24 @@ export function generateRestaurantJsonLd(locale = 'tr') {
           streetAddress: branchAddress,
           addressCountry: 'TR',
         },
+        // Per-branch hours (Alibeykoy 10:45-04:00, Zeytinburnu and
+        // Resitpasa 11:00-03:00). Closing past midnight is expressed with
+        // a closes time earlier than opens, as in the top-level entry.
+        ...(branch.opens && branch.closes
+          ? {
+              openingHoursSpecification: [
+                {
+                  '@type': 'OpeningHoursSpecification',
+                  dayOfWeek: [
+                    'Monday', 'Tuesday', 'Wednesday', 'Thursday',
+                    'Friday', 'Saturday', 'Sunday',
+                  ],
+                  opens: branch.opens,
+                  closes: branch.closes,
+                },
+              ],
+            }
+          : {}),
       };
     }),
   };
@@ -105,19 +138,19 @@ export function generateMenuJsonLd(locale = 'tr') {
           '@type': 'MenuItem',
           name: 'Canada Set (32 Pcs)',
           description: 'Philadelphia roll, California roll, Kappa maki, Avocado maki',
-          offers: { '@type': 'Offer', price: '1300', priceCurrency: 'TRY' },
+          offers: { '@type': 'Offer', price: menuPrice('set-canada', '1300'), priceCurrency: 'TRY' },
         },
         {
           '@type': 'MenuItem',
           name: 'Combo Crunchy Set (24 Pcs)',
           description: 'Crispy crunchy ebi ten, crispy crunchy philadelphia, crispy crunchy california',
-          offers: { '@type': 'Offer', price: '1350', priceCurrency: 'TRY' },
+          offers: { '@type': 'Offer', price: menuPrice('set-combo-crunchy', '1350'), priceCurrency: 'TRY' },
         },
         {
           '@type': 'MenuItem',
           name: 'Salmon Lovers Set (40 Pcs)',
           description: 'Special 40-piece sushi set for salmon lovers',
-          offers: { '@type': 'Offer', price: '1600', priceCurrency: 'TRY' },
+          offers: { '@type': 'Offer', price: menuPrice('set-salmon-lovers', '1999'), priceCurrency: 'TRY' },
         },
       ],
     },
@@ -129,13 +162,13 @@ export function generateMenuJsonLd(locale = 'tr') {
           '@type': 'MenuItem',
           name: 'Tavuklu Ramen',
           description: 'Tavuk eti, taze ramen eriştesi, haşlanmış yumurta, soya filizi, yeşil soğan, özel Asya et suyu',
-          offers: { '@type': 'Offer', price: '380', priceCurrency: 'TRY' },
+          offers: { '@type': 'Offer', price: menuPrice('soup-tavuklu-ramen', '475'), priceCurrency: 'TRY' },
         },
         {
           '@type': 'MenuItem',
           name: 'Karidesli Ramen',
           description: 'Taze karides, ramen eriştesi, haşlanmış yumurta, mantar, özel Asya deniz mahsulü suyu',
-          offers: { '@type': 'Offer', price: '450', priceCurrency: 'TRY' },
+          offers: { '@type': 'Offer', price: menuPrice('soup-karides-ramen', '499'), priceCurrency: 'TRY' },
         },
       ],
     },
@@ -147,13 +180,13 @@ export function generateMenuJsonLd(locale = 'tr') {
           '@type': 'MenuItem',
           name: 'Sebzeli Noodle',
           description: 'Özel Asya sebzeleri, soya sosu ve wok ateşinde pişirilmiş erişte',
-          offers: { '@type': 'Offer', price: '290', priceCurrency: 'TRY' },
+          offers: { '@type': 'Offer', price: menuPrice('noodle-sebzeli', '425'), priceCurrency: 'TRY' },
         },
         {
           '@type': 'MenuItem',
           name: 'Dana Etli Udon',
           description: 'Kalın Japon udon eriştesi, jülyen dana eti, mevsim sebzeleri, teriyaki sos',
-          offers: { '@type': 'Offer', price: '440', priceCurrency: 'TRY' },
+          offers: { '@type': 'Offer', price: menuPrice('udon-etli', '549'), priceCurrency: 'TRY' },
         },
       ],
     },
@@ -165,13 +198,13 @@ export function generateMenuJsonLd(locale = 'tr') {
           '@type': 'MenuItem',
           name: 'General Tso Tavuk',
           description: 'Özel tatlı-acı soslu çıtır tavuk parçaları, susam ve pilav ile',
-          offers: { '@type': 'Offer', price: '390', priceCurrency: 'TRY' },
+          offers: { '@type': 'Offer', price: menuPrice('chicken-general-tso', '499'), priceCurrency: 'TRY' },
         },
         {
           '@type': 'MenuItem',
           name: 'Tatlı Ekşi Soslu Tavuk',
           description: 'Ananas, renkli biberler ve klasik tatlı ekşi sos ile çıtır tavuk',
-          offers: { '@type': 'Offer', price: '380', priceCurrency: 'TRY' },
+          offers: { '@type': 'Offer', price: menuPrice('chicken-tatli-eksi', '499'), priceCurrency: 'TRY' },
         },
       ],
     },

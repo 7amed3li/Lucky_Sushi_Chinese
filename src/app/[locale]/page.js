@@ -435,7 +435,7 @@ function HomeContent() {
                   
                   {branch.type === 'delivery-only' && (
                     <div style={{ fontSize: '0.75rem', color: '#ffb4a2', background: 'rgba(239, 68, 68, 0.1)', padding: '4px 8px', borderRadius: '4px', marginBottom: '8px', fontWeight: 600 }}>
-                      <FaCircleInfo aria-hidden="true" /> {lang === 'ar' ? 'مطبخ توصيل فقط (بدون صالة جلوس)' : lang === 'tr' ? 'Sadece Paket Servis (Masa Servisi Yoktur)' : 'Delivery Kitchen Only (No Dine-in)'}
+                      <FaCircleInfo aria-hidden="true" /> {lang === 'ar' ? 'مطبخ توصيل فقط (بدون صالة جلوس)' : lang === 'tr' ? 'Sadece Paket Servis (Masa Servisi Yoktur)' : lang === 'ru' ? 'Только доставка (Кухня без зала)' : lang === 'zh' ? '仅限外送厨房 (无堂食与自提)' : 'Delivery Kitchen Only (No Dine-in)'}
                     </div>
                   )}
 
@@ -443,7 +443,7 @@ function HomeContent() {
                   
                   {branchCoverage && (
                     <p style={{ fontSize: '0.76rem', color: 'var(--mist-beige)', opacity: 0.85, marginBottom: '8px' }}>
-                      <FaLocationDot aria-hidden="true" /> <strong>{lang === 'ar' ? 'التغطية:' : lang === 'tr' ? 'Bölge:' : 'Coverage:'}</strong> {branchCoverage}
+                      <FaLocationDot aria-hidden="true" /> <strong>{lang === 'ar' ? 'التغطية:' : lang === 'tr' ? 'Bölge:' : lang === 'ru' ? 'Зона доставки:' : lang === 'zh' ? '配送区域:' : 'Coverage:'}</strong> {branchCoverage}
                     </p>
                   )}
 
@@ -465,7 +465,7 @@ function HomeContent() {
                       }}
                     >
                       <FaWhatsapp size={16} aria-hidden="true" />
-                      <span>{lang === 'ar' ? 'طلب عبر واتساب' : lang === 'tr' ? 'WhatsApp ile Sipariş' : 'Order via WhatsApp'}</span>
+                      <span>{lang === 'ar' ? 'طلب عبر واتساب' : lang === 'tr' ? 'WhatsApp ile Sipariş' : lang === 'ru' ? 'Заказ через WhatsApp' : lang === 'zh' ? 'WhatsApp 下单' : 'Order via WhatsApp'}</span>
                     </a>
                     <div style={{ display: 'grid', gridTemplateColumns: branch.map ? '1fr 1fr' : '1fr', gap: '8px' }}>
                       <a

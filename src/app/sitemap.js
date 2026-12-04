@@ -3,23 +3,37 @@ import { menuItems } from '@/data/menuData';
 
 export default function sitemap() {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.luckysushichinese.com.tr').replace(/\/$/, '');
-  
+
+  // Last-change rule (do not go back to one static date for every URL):
+  // - 2026-12-04 is the real date of this cycle's changes: the Menu JSON-LD
+  //   prices and the per-branch opening hours in the Restaurant JSON-LD
+  //   changed on every page, and the homepage late-night copy changed too,
+  //   so every URL below changed on 2026-12-04. Bump this constant whenever
+  //   shared content or structured data changes again.
+  // - Dish pages additionally consider each dish's last_reviewed_at from
+  //   menuData.js (the dish content date); the later of the two wins.
+  // - /tasarim-gelistirme is intentionally NOT listed: it is Hamed's
+  //   developer case-study page about building this site, not a customer
+  //   page, and its layout also carries robots noindex.
+  const LAST_SHARED_CHANGE = new Date('2026-12-04T00:00:00.000Z');
+
   const pages = [
-    { path: '', changeFrequency: 'weekly', priority: 1.0 },
-    { path: '/menu', changeFrequency: 'weekly', priority: 0.95 },
-    { path: '/branches', changeFrequency: 'monthly', priority: 0.85 },
-    { path: '/about', changeFrequency: 'monthly', priority: 0.7 },
-    { path: '/contact', changeFrequency: 'monthly', priority: 0.7 },
-    { path: '/tasarim-gelistirme', changeFrequency: 'monthly', priority: 0.6 },
-    { path: '/kvkk', changeFrequency: 'yearly', priority: 0.4 },
+    { path: '', changeFrequency: 'weekly', priority: 1.0, lastModified: LAST_SHARED_CHANGE },
+    { path: '/menu', changeFrequency: 'weekly', priority: 0.95, lastModified: LAST_SHARED_CHANGE },
+    { path: '/branches', changeFrequency: 'monthly', priority: 0.85, lastModified: LAST_SHARED_CHANGE },
+    { path: '/about', changeFrequency: 'monthly', priority: 0.7, lastModified: LAST_SHARED_CHANGE },
+    { path: '/contact', changeFrequency: 'monthly', priority: 0.7, lastModified: LAST_SHARED_CHANGE },
+    { path: '/kvkk', changeFrequency: 'yearly', priority: 0.4, lastModified: LAST_SHARED_CHANGE },
   ];
 
   // Add individual SEO product landing pages for every dish
   menuItems.forEach((item) => {
+    const contentDate = item.last_reviewed_at ? new Date(item.last_reviewed_at) : LAST_SHARED_CHANGE;
     pages.push({
       path: `/menu/${item.id}`,
       changeFrequency: 'weekly',
       priority: 0.85,
+      lastModified: contentDate > LAST_SHARED_CHANGE ? contentDate : LAST_SHARED_CHANGE,
     });
   });
 
@@ -42,7 +56,7 @@ export default function sitemap() {
     ACTIVE_LOCALE_CODES.forEach((locale) => {
       sitemapEntries.push({
         url: getLocalizedUrl(page.path, locale),
-        lastModified: new Date('2026-11-06T00:00:00.000Z'),
+        lastModified: page.lastModified || new Date('2026-12-04T00:00:00.000Z'),
         changeFrequency: page.changeFrequency,
         priority: locale === DEFAULT_LOCALE ? page.priority : Math.max(0.3, Number((page.priority - 0.05).toFixed(2))),
         alternates: {
