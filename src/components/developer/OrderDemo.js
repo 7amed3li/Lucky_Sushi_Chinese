@@ -8,9 +8,9 @@ import { FaSignal, FaWifi, FaBatteryFull, FaClock, FaClover } from 'react-icons/
 const orderDemoData = {
   tr: {
     branches: [
-      { id: 'alibeykoy', name: 'Alibeyköy', hours: '10:45 — 04:00' },
-      { id: 'zeytinburnu', name: 'Zeytinburnu', hours: '11:00 — 03:00' },
-      { id: 'sariyer', name: 'Reşitpaşa · Sarıyer', hours: '11:00 — 03:00' },
+      { id: 'alibeykoy', name: 'Alibeyköy', hours: '10:45 - 04:00' },
+      { id: 'zeytinburnu', name: 'Zeytinburnu', hours: '11:00 - 03:00' },
+      { id: 'sariyer', name: 'Reşitpaşa · Sarıyer', hours: '11:00 - 03:00' },
     ],
     products: [
       { id: 'canada', name: 'Canada Set', detail: '32 parça · sushi seti', image: '/images/set-canada.webp' },
@@ -27,9 +27,9 @@ const orderDemoData = {
   },
   en: {
     branches: [
-      { id: 'alibeykoy', name: 'Alibeyköy', hours: '10:45 — 04:00' },
-      { id: 'zeytinburnu', name: 'Zeytinburnu', hours: '11:00 — 03:00' },
-      { id: 'sariyer', name: 'Reşitpaşa · Sarıyer', hours: '11:00 — 03:00' },
+      { id: 'alibeykoy', name: 'Alibeyköy', hours: '10:45 - 04:00' },
+      { id: 'zeytinburnu', name: 'Zeytinburnu', hours: '11:00 - 03:00' },
+      { id: 'sariyer', name: 'Reşitpaşa · Sarıyer', hours: '11:00 - 03:00' },
     ],
     products: [
       { id: 'canada', name: 'Canada Set', detail: '32 pcs · Sushi combo set', image: '/images/set-canada.webp' },
@@ -46,9 +46,9 @@ const orderDemoData = {
   },
   ar: {
     branches: [
-      { id: 'alibeykoy', name: 'علي بي كوي', hours: '10:45 — 04:00' },
-      { id: 'zeytinburnu', name: 'زيتون بورنو', hours: '11:00 — 03:00' },
-      { id: 'sariyer', name: 'رشيد باشا · ساريير', hours: '11:00 — 03:00' },
+      { id: 'alibeykoy', name: 'علي بي كوي', hours: '10:45 - 04:00' },
+      { id: 'zeytinburnu', name: 'زيتون بورنو', hours: '11:00 - 03:00' },
+      { id: 'sariyer', name: 'رشيد باشا · ساريير', hours: '11:00 - 03:00' },
     ],
     products: [
       { id: 'canada', name: 'طقم كندا', detail: '32 قطعة · تشكيلة سوشي', image: '/images/set-canada.webp' },
@@ -65,9 +65,9 @@ const orderDemoData = {
   },
   ru: {
     branches: [
-      { id: 'alibeykoy', name: 'Алибейкёй', hours: '10:45 — 04:00' },
-      { id: 'zeytinburnu', name: 'Зейтинбурну', hours: '11:00 — 03:00' },
-      { id: 'sariyer', name: 'Решитпаша · Сарыер', hours: '11:00 — 03:00' },
+      { id: 'alibeykoy', name: 'Алибейкёй', hours: '10:45 - 04:00' },
+      { id: 'zeytinburnu', name: 'Зейтинбурну', hours: '11:00 - 03:00' },
+      { id: 'sariyer', name: 'Решитпаша · Сарыер', hours: '11:00 - 03:00' },
     ],
     products: [
       { id: 'canada', name: 'Канада Сет', detail: '32 шт · набор суши', image: '/images/set-canada.webp' },
@@ -84,9 +84,9 @@ const orderDemoData = {
   },
   zh: {
     branches: [
-      { id: 'alibeykoy', name: 'Alibeyköy 分店', hours: '10:45 — 04:00' },
-      { id: 'zeytinburnu', name: 'Zeytinburnu 分店', hours: '11:00 — 03:00' },
-      { id: 'sariyer', name: 'Reşitpaşa · Sarıyer', hours: '11:00 — 03:00' },
+      { id: 'alibeykoy', name: 'Alibeyköy 分店', hours: '10:45 - 04:00' },
+      { id: 'zeytinburnu', name: 'Zeytinburnu 分店', hours: '11:00 - 03:00' },
+      { id: 'sariyer', name: 'Reşitpaşa · Sarıyer', hours: '11:00 - 03:00' },
     ],
     products: [
       { id: 'canada', name: '加拿大套餐', detail: '32件装 · 招牌寿司拼盘', image: '/images/set-canada.webp' },

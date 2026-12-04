@@ -73,7 +73,7 @@ export function generateRestaurantJsonLd(locale = 'tr') {
       const branchAddress = branch[`address_${locale}`] || branch.address || branch.address_tr;
       return {
         '@type': 'Restaurant',
-        name: `Lucky Sushi & Chinese — ${branchName}`,
+        name: `Lucky Sushi & Chinese: ${branchName}`,
         telephone: branch.phone || restaurantInfo.phone,
         address: {
           '@type': 'PostalAddress',

@@ -47,7 +47,7 @@ export function buildWhatsAppOrderUrl({
   const branchName = branch ? branch.name_tr : 'Alibeyköy (Merkez)';
   const branchBadge = branch?.badge_tr ? ` (${branch.badge_tr})` : '';
 
-  let msg = `🍣 *Lucky Sushi & Chinese — Yeni Sipariş*\n`;
+  let msg = `🍣 *Lucky Sushi & Chinese: Yeni Sipariş*\n`;
   msg += `📍 *Şube:* ${branchName}${branchBadge}\n\n`;
   msg += `📋 *Sipariş Kalemleri:*\n`;
 
@@ -58,7 +58,7 @@ export function buildWhatsAppOrderUrl({
     const catalogItem = menuItems.find((menuItem) => menuItem.id === item.id);
     const trName = item.name_tr || catalogItem?.name_tr || item.name || catalogItem?.name_en || item.id;
     const itemTotal = (item.price * quantity).toFixed(0);
-    msg += `• ${quantity}x ${trName} — ${itemTotal} ₺\n`;
+    msg += `• ${quantity}x ${trName}: ${itemTotal} ₺\n`;
   });
 
   msg += `\n💵 *Ara Toplam:* ${cartSubtotal.toFixed(0)} ₺`;

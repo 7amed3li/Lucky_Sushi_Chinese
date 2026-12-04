@@ -6,7 +6,7 @@
 export const devProfileContent = {
   tr: {
     meta: {
-      title: "Tasarım ve Geliştirme — Hamed Mohamed | Lucky Sushi Case Study",
+      title: "Tasarım ve Geliştirme: Hamed Mohamed | Lucky Sushi Case Study",
       description: "Üç şube, beş dil, yüzlerce lezzet. Lucky Sushi & Chinese web sitesi tasarım ve teknik mimari süreçleri: Hamed Mohamed.",
     },
     hero: {
@@ -80,7 +80,7 @@ export const devProfileContent = {
           number: "01",
           name: "Alibeyköy",
           type: "Merkez · restoran + paket servis",
-          hours: "10:45 — 04:00",
+          hours: "10:45 - 04:00",
           areas: "Eyüpsultan · Gaziosmanpaşa · Kağıthane",
           schedule: "HER GÜN",
         },
@@ -88,7 +88,7 @@ export const devProfileContent = {
           number: "02",
           name: "Zeytinburnu",
           type: "Gel-al + paket servis",
-          hours: "11:00 — 03:00",
+          hours: "11:00 - 03:00",
           areas: "Zeytinburnu · Bakırköy · Fatih · Topkapı",
           schedule: "HER GÜN",
         },
@@ -96,7 +96,7 @@ export const devProfileContent = {
           number: "03",
           name: "Reşitpaşa · Sarıyer",
           type: "Sadece paket servis · mutfak",
-          hours: "11:00 — 03:00",
+          hours: "11:00 - 03:00",
           areas: "Sarıyer · Maslak · İstinye · Beşiktaş",
           schedule: "HER GÜN",
         },
@@ -201,7 +201,7 @@ export const devProfileContent = {
 
   en: {
     meta: {
-      title: "Design & Development — Hamed Mohamed | Lucky Sushi Case Study",
+      title: "Design & Development: Hamed Mohamed | Lucky Sushi Case Study",
       description: "Three branches, five languages, hundreds of flavours. Digital case study and engineering of Lucky Sushi & Chinese by Hamed Mohamed.",
     },
     hero: {
@@ -275,7 +275,7 @@ export const devProfileContent = {
           number: "01",
           name: "Alibeyköy",
           type: "Headquarters · Dine-in + Delivery",
-          hours: "10:45 — 04:00",
+          hours: "10:45 - 04:00",
           areas: "Eyüpsultan · Gaziosmanpaşa · Kağıthane",
           schedule: "EVERY DAY",
         },
@@ -283,7 +283,7 @@ export const devProfileContent = {
           number: "02",
           name: "Zeytinburnu",
           type: "Takeaway + Delivery",
-          hours: "11:00 — 03:00",
+          hours: "11:00 - 03:00",
           areas: "Zeytinburnu · Bakırköy · Fatih · Topkapı",
           schedule: "EVERY DAY",
         },
@@ -291,7 +291,7 @@ export const devProfileContent = {
           number: "03",
           name: "Reşitpaşa · Sarıyer",
           type: "Delivery kitchen only",
-          hours: "11:00 — 03:00",
+          hours: "11:00 - 03:00",
           areas: "Sarıyer · Maslak · İstinye · Beşiktaş",
           schedule: "EVERY DAY",
         },
@@ -396,7 +396,7 @@ export const devProfileContent = {
 
   ar: {
     meta: {
-      title: "التصميم والتطوير — حامد محمد | دراسة حالة لاكي سوشي",
+      title: "التصميم والتطوير: حامد محمد | دراسة حالة لاكي سوشي",
       description: "ثلاثة فروع، خمس لغات، ومئات النكهات. دراسة حالة رقمية ومعمارية هندسية لموقع لاكي سوشي آند تشاينيز بإشراف حامد محمد.",
     },
     hero: {
@@ -470,7 +470,7 @@ export const devProfileContent = {
           number: "01",
           name: "علي بي كوي",
           type: "الفرع الرئيسي · صالة + توصيل",
-          hours: "10:45 — 04:00",
+          hours: "10:45 - 04:00",
           areas: "أيوب سلطان · غازي عثمان باشا · كاغت هانة",
           schedule: "يومياً",
         },
@@ -478,7 +478,7 @@ export const devProfileContent = {
           number: "02",
           name: "زيتون بورنو",
           type: "استلام مباشر + توصيل سفري",
-          hours: "11:00 — 03:00",
+          hours: "11:00 - 03:00",
           areas: "زيتون بورنو · باقر كوي · الفاتح · توب كابي",
           schedule: "يومياً",
         },
@@ -486,7 +486,7 @@ export const devProfileContent = {
           number: "03",
           name: "رشيد باشا · ساريير",
           type: "مطبخ توصيل فقط",
-          hours: "11:00 — 03:00",
+          hours: "11:00 - 03:00",
           areas: "ساريير · مسلك · إستينيا · بشكطاش",
           schedule: "يومياً",
         },
@@ -591,7 +591,7 @@ export const devProfileContent = {
 
   ru: {
     meta: {
-      title: "Дизайн и разработка — Хамед Мохамед | Lucky Sushi Case Study",
+      title: "Дизайн и разработка: Хамед Мохамед | Lucky Sushi Case Study",
       description: "Три филиала, пять языков, сотни вкусов. Цифровой кейс и техническая архитектура веб-сайта Lucky Sushi & Chinese от Хамеда Мохамеда.",
     },
     hero: {
@@ -638,7 +638,7 @@ export const devProfileContent = {
       h2Part1: "Меню было огромным.",
       h2Em: "Путь к заказу",
       h2Part2: "должен был оставаться коротким.",
-      lead: "Lucky Sushi — это не просто сайт доставки. Это слаженная работа трёх кухонь в разных частях Стамбула, обширное меню азиатской кухни и гости, заказывающие на пяти языках.",
+      lead: "Lucky Sushi, это не просто сайт доставки. Это слаженная работа трёх кухонь в разных частях Стамбула, обширное меню азиатской кухни и гости, заказывающие на пяти языках.",
       p: "Моя задача заключалась в том, чтобы сделать сложную структуру легкой и удобной на смартфоне: найти ближайшую кухню, выбрать блюда и сразу перейти к заказу.",
       linkText: "История бренда",
       photoBadge: "LUCKY SUSHI & CHINESE",
@@ -655,7 +655,7 @@ export const devProfileContent = {
       index: "02",
       sectionName: "ОПЕРАЦИИ В СТАМБУЛЕ",
       tag: "ТРИ КУХНИ · ЕДИНЫЙ СЕРВИС",
-      h2Part1: "Выбор филиала —",
+      h2Part1: "Выбор филиала:",
       h2Em: "часть клиентского пути.",
       intro: "Пользователь не просто выбирает блюдо: система помогает мгновенно определить зону доставки и часы работы.",
       mapCaption: "СХЕМА РАСПРЕДЕЛЕНИЯ ФИЛИАЛОВ",
@@ -665,7 +665,7 @@ export const devProfileContent = {
           number: "01",
           name: "Алибейкёй",
           type: "Центральный · Зал + Доставка",
-          hours: "10:45 — 04:00",
+          hours: "10:45 - 04:00",
           areas: "Эйюпсултан · Газиосманпаша · Кягытхане",
           schedule: "ЕЖЕДНЕВНО",
         },
@@ -673,7 +673,7 @@ export const devProfileContent = {
           number: "02",
           name: "Зейтинбурну",
           type: "Самовывоз + Доставка",
-          hours: "11:00 — 03:00",
+          hours: "11:00 - 03:00",
           areas: "Зейтинбурну · Бакыркёй · Фатих · Топкапы",
           schedule: "ЕЖЕДНЕВНО",
         },
@@ -681,7 +681,7 @@ export const devProfileContent = {
           number: "03",
           name: "Решитпаша · Сарыер",
           type: "Только доставка · Кухня",
-          hours: "11:00 — 03:00",
+          hours: "11:00 - 03:00",
           areas: "Сарыер · Маслак · Истинье · Бешикташ",
           schedule: "ЕЖЕДНЕВНО",
         },
@@ -723,7 +723,7 @@ export const devProfileContent = {
       h2Part1: "Пять языков.",
       h2Em: "Пять раз продуманный",
       h2Part2: "интерфейс.",
-      intro: "Турецкий, английский, арабский, русский и китайский. Мультиязычность — это не просто перевод, но и адаптация направления RTL для арабского языка.",
+      intro: "Турецкий, английский, арабский, русский и китайский. Мультиязычность, это не просто перевод, но и адаптация направления RTL для арабского языка.",
       specs: [
         { b: "5", label: "языков интерфейса" },
         { b: "RTL", label: "поддержка арабского" },
@@ -765,7 +765,7 @@ export const devProfileContent = {
       stackLabel: "ТЕХНОЛОГИИ ПРОЕКТА",
       stack: ["Next.js App Router", "React 19", "next-intl", "Vanilla CSS", "JSON-LD", "Turbopack", "Vercel"],
       seoNoteMark: "</>",
-      seoNoteTitle: "SEO — это неотъемлемый слой базовой архитектуры.",
+      seoNoteTitle: "SEO, это неотъемлемый слой базовой архитектуры.",
       seoNoteDesc: "JSON-LD · динамический sitemap.xml · canonical · hreflang · семантичный HTML",
       seoNoteStatus: "IMPLEMENTED",
     },
@@ -786,7 +786,7 @@ export const devProfileContent = {
 
   zh: {
     meta: {
-      title: "设计与开发 — Hamed Mohamed | Lucky Sushi 案例研究",
+      title: "设计与开发: Hamed Mohamed | Lucky Sushi 案例研究",
       description: "三大分店、五种语言、数百种风味。Hamed Mohamed 打造的 Lucky Sushi & Chinese 技术架构与数字化设计实践。",
     },
     hero: {
@@ -860,7 +860,7 @@ export const devProfileContent = {
           number: "01",
           name: "Alibeyköy 总店",
           type: "中心旗舰 · 堂食 + 外送",
-          hours: "10:45 — 04:00",
+          hours: "10:45 - 04:00",
           areas: "Eyüpsultan · Gaziosmanpaşa · Kağıthane",
           schedule: "每日营业",
         },
@@ -868,7 +868,7 @@ export const devProfileContent = {
           number: "02",
           name: "Zeytinburnu 店",
           type: "自提 + 快速外送",
-          hours: "11:00 — 03:00",
+          hours: "11:00 - 03:00",
           areas: "Zeytinburnu · Bakırköy · Fatih · Topkapı",
           schedule: "每日营业",
         },
@@ -876,7 +876,7 @@ export const devProfileContent = {
           number: "03",
           name: "Reşitpaşa · Sarıyer 店",
           type: "专营外送厨房",
-          hours: "11:00 — 03:00",
+          hours: "11:00 - 03:00",
           areas: "Sarıyer · Maslak · İstinye · Beşiktaş",
           schedule: "每日营业",
         },

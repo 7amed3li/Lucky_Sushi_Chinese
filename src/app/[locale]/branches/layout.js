@@ -3,23 +3,23 @@ import { generateBreadcrumbJsonLd } from '@/lib/structuredData';
 
 const BRANCHES_META = {
   tr: {
-    title: "Şubelerimiz & Konumlar — Alibeyköy, Zeytinburnu, Sarıyer | Lucky Sushi & Chinese",
+    title: "Şubelerimiz & Konumlar: Alibeyköy, Zeytinburnu, Sarıyer | Lucky Sushi & Chinese",
     description: "Lucky Sushi & Chinese İstanbul şubeleri: Alibeyköy (Merkez Restoran & Gel-Al), Zeytinburnu (Gel-Al & Paket Servis), Sarıyer Reşitpaşa (Paket Servis Mutfak).",
   },
   en: {
-    title: "Our Branches & Locations — Alibeyköy, Zeytinburnu, Sarıyer | Lucky Sushi & Chinese",
+    title: "Our Branches & Locations: Alibeyköy, Zeytinburnu, Sarıyer | Lucky Sushi & Chinese",
     description: "Find Lucky Sushi & Chinese branches in Istanbul: Alibeyköy (Dine-in & Takeaway), Zeytinburnu (Pickup & Delivery), and Sarıyer Reşitpaşa (Delivery Cloud Kitchen).",
   },
   ar: {
-    title: "فروعنا في إسطنبول — أليبي كوي، زيتون بورنو، ساريير | لاكي سوشي صيني",
+    title: "فروعنا في إسطنبول: أليبي كوي، زيتون بورنو، ساريير | لاكي سوشي صيني",
     description: "فروع لاكي سوشي صيني في إسطنبول: فرع أليبي كوي (مطعم وجلسات)، زيتون بورنو (استلام وتوصيل)، وساريير ريشيت باشا (مطبخ توصيل سحابي).",
   },
   ru: {
-    title: "Наши филиалы в Стамбуле — Алибейкёй, Зейтинбурну, Сарыер | Lucky Sushi & Chinese",
+    title: "Наши филиалы в Стамбуле: Алибейкёй, Зейтинбурну, Сарыер | Lucky Sushi & Chinese",
     description: "Филиалы Lucky Sushi & Chinese в Стамбуле: Алибейкёй (главный ресторан), Зейтинбурну (самовывоз и доставка), Сарыер Решитпаша (кухня доставки).",
   },
   zh: {
-    title: "分店地址与营业指南 — 阿里贝科伊、宰廷布尔努、萨勒耶尔 | Lucky Sushi & Chinese",
+    title: "分店地址与营业指南: 阿里贝科伊、宰廷布尔努、萨勒耶尔 | Lucky Sushi & Chinese",
     description: "Lucky Sushi & Chinese 伊斯坦布尔分店信息：阿里贝科伊（堂食与自提总店）、宰廷布尔努（自提与外送）及萨勒耶尔（专属外送厨房）。",
   },
 };

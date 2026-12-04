@@ -31,7 +31,7 @@ export default function AboutPage() {
       en: 'At Lucky Sushi Chinese, we view sushi as a true craft. From prime Norwegian salmon to hand-selected seafood, fresh avocados, and house-blended sauces, every ingredient arrives daily.',
       ar: 'في لاكي سوشي الصينية، نرى السوشي كفن وحرفة حقيقية. من سلمون النرويج الفاخر إلى المأكولات البحرية المختارة بعناية والأفوكادو الطازج وصلصاتنا الخاصة، كل مكوّن يصل يومياً.',
       zh: '在 Lucky Sushi Chinese，我们将寿司视为一门真正的艺术。从挪威三文鱼到严选海鲜、新鲜牛油果和自制酱汁，所有食材均每日新鲜送达。',
-      ru: 'В Lucky Sushi Chinese мы относимся к суши как к истинному искусству. От премиального норвежского лосося до отборных морепродуктов — все ингредиенты поступают ежедневно.',
+      ru: 'В Lucky Sushi Chinese мы относимся к суши как к истинному искусству. От премиального норвежского лосося до отборных морепродуктов, все ингредиенты поступают ежедневно.',
       fa: 'در لاکی سوشی، سوشی را هنری اصیل می‌دانیم. تمام مواد اولیه از جمله سالمون نروژی روزانه تهیه می‌شوند.',
       fr: 'Chez Lucky Sushi Chinese, le sushi est un art véritable. Du saumon norvégien aux fruits de mer sélectionnés, tous nos ingrédients arrivent chaque jour.'
     },
@@ -45,7 +45,7 @@ export default function AboutPage() {
       fa: 'در ایستگاه وک با حرارت بالا، گوشت‌های تازه و نودل‌های دست‌ساز با طعمی اصیل تفت داده می‌شوند.',
       fr: 'Sur notre wok à feu vif, viandes tendres, légumes croquants et nouilles maison sont saisis pour capturer toute la saveur.'
     },
-    nightTitle: { tr: 'İstanbul Asla Uyumaz — Gece 04:00\'e Kadar', en: 'Istanbul Never Sleeps — Open Until 04:00', ar: 'إسطنبول لا تنام — حتى الرابعة فجراً', zh: '不夜伊斯坦布尔 — 营业至凌晨04:00', ru: 'Стамбул никогда не спит — до 04:00', fa: 'استانبول بیدار — تا ۰۴:۰۰ صبح', fr: 'Istanbul Ne Dort Jamais — Jusqu\'à 04:00' },
+    nightTitle: { tr: 'İstanbul Asla Uyumaz: Gece 04:00\'e Kadar', en: 'Istanbul Never Sleeps: Open Until 04:00', ar: 'إسطنبول لا تنام: حتى الرابعة فجراً', zh: '不夜伊斯坦布尔: 营业至凌晨04:00', ru: 'Стамбул никогда не спит: до 04:00', fa: 'استانبول بیدار: تا ۰۴:۰۰ صبح', fr: 'Istanbul Ne Dort Jamais: Jusqu\'à 04:00' },
     nightP1: {
       tr: 'Şehrin en geç saatlerinde bile taze ve sıcak bir tabak bulabilmeniz için mutfağımız aralıksız çalışır. Gece acıktığınızda ya da geç saatte eve dönerken Lucky her zaman yanınızda.',
       en: 'Our kitchen runs without pause so you can enjoy freshly prepared sushi and hot wok delicacies deep into the night, whenever craving strikes.',

@@ -195,7 +195,7 @@ export default function ProductDetailClient({
       try {
         await navigator.share({
           title: dishName,
-          text: `${dishName} — Lucky Sushi & Chinese`,
+          text: `${dishName} · Lucky Sushi & Chinese`,
           url,
         });
         return;

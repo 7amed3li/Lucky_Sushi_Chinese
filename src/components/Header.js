@@ -63,7 +63,7 @@ export default function Header() {
       <header className={`header${scrolled ? ' scrolled' : ''}`} role="banner">
         <div className="header__inner">
           {/* Brand Logo */}
-          <Link href="/" className="header__logo" aria-label="Lucky Sushi Chinese — Home">
+          <Link href="/" className="header__logo" aria-label="Lucky Sushi Chinese: Home">
             <Image
               src="/logo-icon.webp"
               alt="Lucky Sushi Chinese"

@@ -45,11 +45,11 @@ export async function generateMetadata({ params }) {
   const alternates = getRouteCanonicalAndAlternates(`/menu/${slug}`, locale);
 
   const titleTemplates = {
-    ar: `أفضل ${name} في إسطنبول | طازج وأصيل — لاكي سوشي صيني`,
-    tr: `İstanbul'un En İyi ${name} | Taze & Orijinal — Lucky Sushi & Chinese`,
-    en: `Best ${name} in Istanbul | Fresh & Authentic — Lucky Sushi & Chinese`,
-    ru: `Лучшие ${name} в Стамбуле | Свежие и оригинальные — Lucky Sushi & Chinese`,
-    zh: `伊斯坦布尔最佳 ${name} | 新鲜地道 — Lucky Sushi & Chinese`,
+    ar: `أفضل ${name} في إسطنبول | طازج وأصيل · لاكي سوشي صيني`,
+    tr: `İstanbul'un En İyi ${name} | Taze & Orijinal · Lucky Sushi & Chinese`,
+    en: `Best ${name} in Istanbul | Fresh & Authentic · Lucky Sushi & Chinese`,
+    ru: `Лучшие ${name} в Стамбуле | Свежие и оригинальные · Lucky Sushi & Chinese`,
+    zh: `伊斯坦布尔最佳 ${name} | 新鲜地道 · Lucky Sushi & Chinese`,
   };
 
   const descTemplates = {
@@ -78,7 +78,7 @@ export async function generateMetadata({ params }) {
           url: absoluteImageUrl,
           width: 800,
           height: 800,
-          alt: `${name} — Lucky Sushi & Chinese`,
+          alt: `${name} · Lucky Sushi & Chinese`,
         },
       ],
     },
@@ -118,7 +118,7 @@ export default async function ProductPage({ params }) {
         "@id": `${alternates.canonical}#product`,
         "name": name,
         "image": absoluteImageUrl,
-        "description": description || `${name} — Lucky Sushi & Chinese`,
+        "description": description || `${name} · Lucky Sushi & Chinese`,
         "category": categoryLabel || "Sushi & Asian Food",
         "brand": {
           "@type": "Brand",

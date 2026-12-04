@@ -21,7 +21,7 @@ export default function TasarimGelistirmePage() {
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'ProfilePage',
-            name: content.meta?.title || 'Hamed Mohamed — Web Designer & Developer',
+            name: content.meta?.title || 'Hamed Mohamed: Web Designer & Developer',
             description: content.meta?.description || '',
             mainEntity: {
               '@type': 'Person',

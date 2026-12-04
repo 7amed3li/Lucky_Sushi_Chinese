@@ -29,8 +29,8 @@ const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.luckysushichin
 export const metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    template: "%s | Lucky Sushi & Chinese — Istanbul",
-    default: "Lucky Sushi & Chinese — Sushi & Asya Mutfağı · Eyüpsultan, İstanbul",
+    template: "%s | Lucky Sushi & Chinese · Istanbul",
+    default: "Lucky Sushi & Chinese: Sushi & Asya Mutfağı · Eyüpsultan, İstanbul",
   },
   description:
     "Taze sushi setleri, sıcak wok lezzetleri ve doyurucu ramenler. Eyüpsultan, Alibeyköy, İstanbul. Gece 04:00'e kadar açık. Paket servis mevcuttur.",
@@ -41,9 +41,9 @@ export const metadata = {
     "سوشي اسطنبول", "مطعم اسيوي اسطنبول", "مطعم صيني اسطنبول", "寿司 伊斯坦布尔", "суши стамбул"
   ],
   openGraph: {
-    title: "Lucky Sushi & Chinese — Sushi & Asya Mutfağı · İstanbul",
+    title: "Lucky Sushi & Chinese: Sushi & Asya Mutfağı · İstanbul",
     description:
-      "Taze sushi, sıcak wok ve ramen lezzetleri. Eyüpsultan Alibeyköy, İstanbul — Gece 04:00'e kadar açık.",
+      "Taze sushi, sıcak wok ve ramen lezzetleri. Eyüpsultan Alibeyköy, İstanbul. Gece 04:00'e kadar açık.",
     siteName: "Lucky Sushi & Chinese",
     locale: "tr_TR",
     alternateLocale: ["en_US", "ar_SA", "ru_RU", "zh_CN"],
@@ -60,8 +60,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lucky Sushi & Chinese — Sushi & Asian Kitchen",
-    description: "Contemporary sushi & Asian kitchen — open until 04:00 AM in Eyüpsultan, Istanbul.",
+    title: "Lucky Sushi & Chinese: Sushi & Asian Kitchen",
+    description: "Contemporary sushi & Asian kitchen, open until 04:00 AM in Eyüpsultan, Istanbul.",
     images: ["/logo-full-badge.png"],
   },
   robots: { index: true, follow: true },

@@ -2026,11 +2026,11 @@ export const restaurantInfo = {
   address_ru: "Алибейкёй, ул. Чырчыр 25 A, 34060 Эйюпсултан/Стамбул",
   address_zh: "伊斯坦布尔埃于普苏丹区阿里贝科伊 Çırçır街 25 A号 (34060)",
   
-  hours_tr: "Her gün: 10:45 — 04:00",
-  hours_en: "Daily: 10:45 AM — 04:00 AM",
-  hours_ar: "يوميًا: 10:45 صباحًا — 04:00 فجرًا",
-  hours_ru: "Ежедневно: 10:45 — 04:00",
-  hours_zh: "每天: 10:45 — 次日04:00",
+  hours_tr: "Her gün: 10:45 - 04:00",
+  hours_en: "Daily: 10:45 AM - 04:00 AM",
+  hours_ar: "يوميًا: 10:45 صباحًا - 04:00 فجرًا",
+  hours_ru: "Ежедневно: 10:45 - 04:00",
+  hours_zh: "每天: 10:45 - 次日04:00",
   
   delivery_min_tl: 500,
   instagram: "@lucky.sushi_chinese",
