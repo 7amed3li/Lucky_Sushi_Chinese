@@ -80,10 +80,6 @@ export const metadata = {
     "theme-color": "#F6F1E8",
     "color-scheme": "light",
   },
-  icons: {
-    icon: '/favicon.png',
-    apple: '/favicon.png',
-  },
   manifest: '/manifest.json',
 };
 
