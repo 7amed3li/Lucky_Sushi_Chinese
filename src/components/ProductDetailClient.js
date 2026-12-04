@@ -704,25 +704,27 @@ export default function ProductDetailClient({
                     border: '1px solid var(--color-border-light)'
                   }}
                 >
-                  <div 
-                    style={{
-                      width: '42px',
-                      height: '42px',
-                      borderRadius: '10px',
-                      background: 'var(--color-brand-primary)',
-                      color: '#FFFFFF',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontSize: '1.25rem',
-                      marginBottom: '14px'
-                    }}
-                  >
-                    {usp.icon}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+                    <div
+                      style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '10px',
+                        background: 'var(--color-brand-primary)',
+                        color: '#FFFFFF',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: '1.25rem',
+                        flexShrink: 0
+                      }}
+                    >
+                      {usp.icon}
+                    </div>
+                    <h3 style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--color-text-primary)', margin: 0 }}>
+                      {l(usp.title)}
+                    </h3>
                   </div>
-                  <h3 style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--color-text-primary)', marginBottom: '8px' }}>
-                    {l(usp.title)}
-                  </h3>
                   <p style={{ fontSize: '0.88rem', color: 'var(--color-text-secondary)', lineHeight: 1.6, margin: 0 }}>
                     {l(usp.desc)}
                   </p>

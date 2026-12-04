@@ -6,7 +6,7 @@ import { useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { 
   FaWhatsapp, FaStar, FaMotorcycle,
-  FaBookOpen, FaLocationDot, FaCircleInfo,
+  FaBookOpen, FaLocationDot,
   FaPhone, FaMapLocationDot, FaClock, FaBagShopping
 } from 'react-icons/fa6';
 import { GiChopsticks, GiSushis } from 'react-icons/gi';
@@ -338,20 +338,26 @@ function HomeContent() {
 
           <div className="home-features-grid">
             <div className="home-feature-card">
-              <span className="home-feature-icon" aria-hidden="true"><LuFish /></span>
-              <h3 className="home-feature-title">{tUI('feature_fresh_title')}</h3>
+              <div className="flex items-center justify-center gap-3" style={{ marginBottom: 'var(--sp-2)' }}>
+                <span className="home-feature-icon" style={{ marginBottom: 0 }} aria-hidden="true"><LuFish /></span>
+                <h3 className="home-feature-title" style={{ marginBottom: 0 }}>{tUI('feature_fresh_title')}</h3>
+              </div>
               <p className="home-feature-desc">{tUI('feature_fresh_desc')}</p>
             </div>
 
             <div className="home-feature-card">
-              <span className="home-feature-icon" aria-hidden="true"><LuFlame /></span>
-              <h3 className="home-feature-title">{tUI('feature_wok_title')}</h3>
+              <div className="flex items-center justify-center gap-3" style={{ marginBottom: 'var(--sp-2)' }}>
+                <span className="home-feature-icon" style={{ marginBottom: 0 }} aria-hidden="true"><LuFlame /></span>
+                <h3 className="home-feature-title" style={{ marginBottom: 0 }}>{tUI('feature_wok_title')}</h3>
+              </div>
               <p className="home-feature-desc">{tUI('feature_wok_desc')}</p>
             </div>
 
             <div className="home-feature-card">
-              <span className="home-feature-icon" aria-hidden="true"><LuMoon /></span>
-              <h3 className="home-feature-title">{tUI('feature_night_title')}</h3>
+              <div className="flex items-center justify-center gap-3" style={{ marginBottom: 'var(--sp-2)' }}>
+                <span className="home-feature-icon" style={{ marginBottom: 0 }} aria-hidden="true"><LuMoon /></span>
+                <h3 className="home-feature-title" style={{ marginBottom: 0 }}>{tUI('feature_night_title')}</h3>
+              </div>
               <p className="home-feature-desc">{tUI('feature_night_desc')}</p>
             </div>
           </div>
@@ -432,12 +438,6 @@ function HomeContent() {
                     </span>
                   </div>
                   <h3 className="home-visit-name" style={{ marginBottom: '4px' }}>{branchName}</h3>
-                  
-                  {branch.type === 'delivery-only' && (
-                    <div style={{ fontSize: '0.75rem', color: '#ffb4a2', background: 'rgba(239, 68, 68, 0.1)', padding: '4px 8px', borderRadius: '4px', marginBottom: '8px', fontWeight: 600 }}>
-                      <FaCircleInfo aria-hidden="true" /> {lang === 'ar' ? 'مطبخ توصيل فقط (بدون صالة جلوس)' : lang === 'tr' ? 'Sadece Paket Servis (Masa Servisi Yoktur)' : lang === 'ru' ? 'Только доставка (Кухня без зала)' : lang === 'zh' ? '仅限外送厨房 (无堂食与自提)' : 'Delivery Kitchen Only (No Dine-in)'}
-                    </div>
-                  )}
 
                   <p className="home-visit-text" style={{ fontSize: '0.86rem', marginBottom: '6px' }}>{branchAddress}</p>
                   
