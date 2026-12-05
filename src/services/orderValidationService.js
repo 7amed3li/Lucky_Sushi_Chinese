@@ -1,4 +1,5 @@
 import { menuItems } from '@/data/menuData';
+import trProducts from '@/i18n/messages/tr/products.json';
 
 /**
  * Validates cart items against current menu data to ensure fresh prices.
@@ -56,7 +57,19 @@ export function buildWhatsAppOrderUrl({
     // contain the localized name fields. Resolve the current catalog record by
     // ID before building the customer-facing order message.
     const catalogItem = menuItems.find((menuItem) => menuItem.id === item.id);
-    const trName = item.name_tr || catalogItem?.name_tr || item.name || catalogItem?.name_en || item.id;
+    // Dish display names live ONLY in the products messages (menuData items
+    // carry no name fields, so name_tr / name_en are undefined for almost
+    // every dish and the old fallback ended at the internal SKU, e.g.
+    // "sr-california-8"). The order message itself is Turkish, so the
+    // Turkish products file is the right source; the old fallbacks stay
+    // behind it for any id with no products entry.
+    const trName =
+      trProducts[item.id]?.name ||
+      item.name_tr ||
+      catalogItem?.name_tr ||
+      item.name ||
+      catalogItem?.name_en ||
+      item.id;
     const itemTotal = (item.price * quantity).toFixed(0);
     msg += `• ${quantity}x ${trName}: ${itemTotal} ₺\n`;
   });

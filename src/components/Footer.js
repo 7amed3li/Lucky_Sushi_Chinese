@@ -119,7 +119,7 @@ export default function Footer() {
               href={`https://wa.me/${phoneClean}?text=${encodeURIComponent('Merhaba Lucky Sushi & Chinese, sipariş vermek istiyorum.')}`}
               target="_blank" 
               rel="noopener noreferrer" 
-              aria-label="Order on WhatsApp"
+              aria-label={tUI('footer_whatsapp_order') || 'Order on WhatsApp'}
               title="WhatsApp Sipariş"
               style={{ color: '#22c55e' }}
             >
