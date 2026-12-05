@@ -82,7 +82,7 @@ export default function MobileBottomBar() {
         type="button"
         onClick={handleWhatsAppClick}
         className="mobile-bottom-bar__item mobile-bottom-bar__item--whatsapp"
-        aria-label="Order via WhatsApp"
+        aria-label={tUI('bar_whatsapp_order') || 'Order via WhatsApp'}
         style={{ background: 'none', border: 'none', cursor: 'pointer' }}
       >
         <FaWhatsapp size={20} aria-hidden="true" />
