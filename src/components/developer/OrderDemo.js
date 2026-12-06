@@ -120,7 +120,7 @@ export default function OrderDemo({ lang = 'tr' }) {
   const menuUrl = lang === 'tr' ? '/menu' : `/${lang}/menu`;
 
   return (
-    <div className="phone-shell" aria-label={demoLabels[lang]?.preview || 'Interactive mobile ordering preview'}>
+    <div className="phone-shell" aria-label={demoLabels.preview[lang] || 'Interactive mobile ordering preview'}>
       <div className="phone-notch" aria-hidden="true" />
       <div className="phone-screen">
         <div className="phone-status">
@@ -132,7 +132,7 @@ export default function OrderDemo({ lang = 'tr' }) {
           </span>
         </div>
         <div className="phone-brand-row">
-          <span className="phone-brand-mark" aria-label={demoLabels[lang]?.logo || 'Lucky clover logo'}>
+          <span className="phone-brand-mark" aria-label={demoLabels.logo[lang] || 'Lucky clover logo'}>
             <FaClover className="phone-brand-clover" />
           </span>
           <div>

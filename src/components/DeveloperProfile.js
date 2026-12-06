@@ -25,7 +25,7 @@ export default function DeveloperProfile({ content, isRTL, lang }) {
   return (
     <article className="dev-case-study" dir={isRTL ? 'rtl' : 'ltr'}>
       {/* 1. HERO SECTION */}
-      <section className="hero" id="top" aria-label={ariaLabels[lang]?.hero || 'Lucky Sushi digital case study hero'}>
+      <section className="hero" id="top" aria-label={ariaLabels.hero[lang] || 'Lucky Sushi digital case study hero'}>
         <div className="hero-noise" aria-hidden="true" />
         <div className="hero-inner">
           <div className="hero-copy">
@@ -67,7 +67,7 @@ export default function DeveloperProfile({ content, isRTL, lang }) {
 
           <div
             className="hero-visual"
-            aria-label={ariaLabels[lang]?.presentation || 'Lucky Sushi rolls and craft presentation'}
+            aria-label={ariaLabels.presentation[lang] || 'Lucky Sushi rolls and craft presentation'}
           >
             <div className="hero-image-frame">
               <Image
@@ -86,7 +86,7 @@ export default function DeveloperProfile({ content, isRTL, lang }) {
 
             <div
               className="hero-roundel"
-              aria-label={ariaLabels[lang]?.hours || 'Alibeyköy branch open until 04:00 every day'}
+              aria-label={ariaLabels.hours[lang] || 'Alibeyköy branch open until 04:00 every day'}
             >
               <span className="roundel-top">{hero.roundelTop}</span>
               <strong>
@@ -124,7 +124,7 @@ export default function DeveloperProfile({ content, isRTL, lang }) {
       </section>
 
       {/* 2. FACTS STRIP */}
-      <section className="facts-strip" id="facts" aria-label={ariaLabels[lang]?.facts || 'Project scope and metrics'}>
+      <section className="facts-strip" id="facts" aria-label={ariaLabels.facts[lang] || 'Project scope and metrics'}>
         <div className="fact-intro">
           <span className="section-tag">{facts.tag}</span>
           <b>{facts.title}</b>
@@ -245,7 +245,7 @@ export default function DeveloperProfile({ content, isRTL, lang }) {
         <div className="branch-map-card">
           <div
             className="branch-map-visual"
-            aria-label={ariaLabels[lang]?.routing || 'Schematic routing of the three Istanbul Lucky branches'}
+            aria-label={ariaLabels.routing[lang] || 'Schematic routing of the three Istanbul Lucky branches'}
           >
             <div className="map-grid" aria-hidden="true" />
             <svg
