@@ -20,7 +20,7 @@ export default function SvgFlag({ code, size = 16, style = {} }) {
   switch (code?.toLowerCase()) {
     case 'tr':
       return (
-        <svg viewBox="0 0 3 2" style={flagStyle} aria-label="Turkey Flag" preserveAspectRatio="none">
+        <svg viewBox="0 0 3 2" style={flagStyle} aria-label="Türk bayrağı" preserveAspectRatio="none">
           <rect width="3" height="2" fill="#E30A17" />
           <circle cx="1.08" cy="1" r=".52" fill="#FFFFFF" />
           <circle cx="1.22" cy="1" r=".42" fill="#E30A17" />
@@ -33,7 +33,7 @@ export default function SvgFlag({ code, size = 16, style = {} }) {
 
     case 'en':
       return (
-        <svg viewBox="0 0 3 2" style={flagStyle} aria-label="English / UK Flag" preserveAspectRatio="none">
+        <svg viewBox="0 0 3 2" style={flagStyle} aria-label="English flag" preserveAspectRatio="none">
           <rect width="3" height="2" fill="#012169" />
           <path d="M0 0 L3 2 M3 0 L0 2" stroke="#FFFFFF" strokeWidth=".42" />
           <path d="M0 0 L3 2 M3 0 L0 2" stroke="#C8102E" strokeWidth=".18" />
@@ -44,7 +44,7 @@ export default function SvgFlag({ code, size = 16, style = {} }) {
 
     case 'ar':
       return (
-        <svg viewBox="0 0 3 2" style={flagStyle} aria-label="Arabic Flag" preserveAspectRatio="none">
+        <svg viewBox="0 0 3 2" style={flagStyle} aria-label="العلم العربي" preserveAspectRatio="none">
           <rect width="3" height="2" fill="#006C35" />
           <path d="M.58 .76 C.95 .61 1.52 .62 2.34 .76" fill="none" stroke="#FFFFFF" strokeWidth=".08" strokeLinecap="round" />
           <path d="M.7 .94 H2.28" stroke="#FFFFFF" strokeWidth=".08" strokeLinecap="round" />
@@ -55,7 +55,7 @@ export default function SvgFlag({ code, size = 16, style = {} }) {
 
     case 'ru':
       return (
-        <svg viewBox="0 0 3 2" style={flagStyle} aria-label="Russian Flag" preserveAspectRatio="none">
+        <svg viewBox="0 0 3 2" style={flagStyle} aria-label="Флаг России" preserveAspectRatio="none">
           <rect width="3" height=".667" fill="#FFFFFF" />
           <rect width="3" y=".667" height=".666" fill="#0039A6" />
           <rect width="3" y="1.333" height=".667" fill="#D52B1E" />
@@ -64,7 +64,7 @@ export default function SvgFlag({ code, size = 16, style = {} }) {
 
     case 'zh':
       return (
-        <svg viewBox="0 0 3 2" style={flagStyle} aria-label="Chinese Flag" preserveAspectRatio="none">
+        <svg viewBox="0 0 3 2" style={flagStyle} aria-label="中国国旗" preserveAspectRatio="none">
           <rect width="3" height="2" fill="#DE2910" />
           <polygon points=".55,.32 .61,.49 .79,.49 .65,.6 .7,.78 .55,.67 .4,.78 .45,.6 .31,.49 .49,.49" fill="#FFDE00" />
           <circle cx="1.03" cy=".3" r=".045" fill="#FFDE00" />

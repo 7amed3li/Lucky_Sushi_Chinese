@@ -52,7 +52,7 @@ export default function MobileBottomBar() {
   };
 
   return (
-    <nav className="mobile-bottom-bar" aria-label="Mobile quick actions">
+    <nav className="mobile-bottom-bar" aria-label={tUI('bar_quick_actions') || 'Mobile quick actions'}>
       {/* 1. Menu */}
       <Link
         href="/menu"

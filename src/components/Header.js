@@ -63,7 +63,7 @@ export default function Header() {
       <header className={`header${scrolled ? ' scrolled' : ''}`} role="banner">
         <div className="header__inner">
           {/* Brand Logo */}
-          <Link href="/" className="header__logo" aria-label="Lucky Sushi Chinese: Home">
+          <Link href="/" className="header__logo" aria-label={tUI('footer_home_label') || 'Lucky Sushi & Chinese Home'}>
             <Image
               src="/logo-icon.webp"
               alt="Lucky Sushi Chinese"
@@ -79,7 +79,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="header__nav" aria-label="Main navigation">
+          <nav className="header__nav" aria-label={tUI('aria_main_nav') || 'Main navigation'}>
             <Link
               href="/"
               className={`header__nav-link ${pathname === '/' ? 'active' : ''}`}
@@ -115,7 +115,7 @@ export default function Header() {
                 type="button"
                 className="header__lang-btn"
                 onClick={() => setLangOpen(!langOpen)}
-                aria-label="Select language"
+                aria-label={tUI('header_lang_select') || 'Select language'}
                 aria-expanded={langOpen}
               >
                 <span className="header__lang-flag" aria-hidden="true">
@@ -166,7 +166,7 @@ export default function Header() {
               type="button"
               className="header__cart-btn"
               onClick={() => setIsCartOpen(true)}
-              aria-label={`Cart (${cartCount} items)`}
+              aria-label={`${tUI('aria_cart_items') || 'Cart'} (${cartCount})`}
             >
               <svg
                 width="19"
@@ -193,7 +193,7 @@ export default function Header() {
               type="button"
               className="header__menu-toggle"
               onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
+              aria-label={tUI('header_open_nav') || 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
               <svg
@@ -228,7 +228,7 @@ export default function Header() {
         className={`mobile-drawer${mobileOpen ? ' open' : ''}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Mobile navigation"
+        aria-label={tUI('aria_mobile_nav') || 'Mobile menu'}
       >
         <div className="mobile-drawer__header">
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -248,7 +248,7 @@ export default function Header() {
             type="button"
             className="mobile-drawer__close"
             onClick={closeMobile}
-            aria-label="Close menu"
+            aria-label={tUI('header_close_nav') || 'Close menu'}
           >
             <svg
               width="18"
@@ -266,7 +266,7 @@ export default function Header() {
           </button>
         </div>
 
-        <nav className="mobile-drawer__nav" aria-label="Mobile menu">
+        <nav className="mobile-drawer__nav" aria-label={tUI('aria_mobile_nav') || 'Mobile menu'}>
           <Link
             href="/"
             onClick={closeMobile}

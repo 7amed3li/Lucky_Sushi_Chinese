@@ -148,7 +148,7 @@ function HomeContent() {
 
       <main id="main-content" className="home-main">
         {/* ── 1. Hero Section (Controlled Dark Moment) ────────────────────────────── */}
-        <section className="home-hero" aria-label="Welcome">
+        <section className="home-hero" aria-label={tUI('hero_welcome') || 'Welcome'}>
           {/* Video Background */}
           <video
             autoPlay

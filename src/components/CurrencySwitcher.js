@@ -3,10 +3,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useCurrency } from '@/context/CurrencyContext';
 import SaudiRiyalIcon from './SaudiRiyalIcon';
+import { useLang } from '@/context/LangContext';
 import { FaCheck } from 'react-icons/fa6';
 
 export default function CurrencySwitcher() {
   const { currency, changeCurrency, currencies } = useCurrency();
+  const { tUI } = useLang();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -36,7 +38,7 @@ export default function CurrencySwitcher() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={`Current Currency: ${currency}`}
+        aria-label={`${tUI('currency_current') || 'Current currency'}: ${currency}`}
         aria-expanded={isOpen}
         className="header__currency-btn"
       >

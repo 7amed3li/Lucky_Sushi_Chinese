@@ -399,7 +399,7 @@ export default function CartDrawer() {
               type="button"
               className="cart-drawer__close"
               onClick={() => setIsCartOpen(false)}
-              aria-label="Close cart"
+              aria-label={tUI('cart_close_aria') || 'Close cart'}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
                 <line x1="18" y1="6" x2="6" y2="18" />
@@ -511,9 +511,9 @@ export default function CartDrawer() {
 
                     <div className="cart-item__actions">
                       <div className="cart-item__controls">
-                        <button type="button" className="cart-item__qty-btn" onClick={() => removeFromCart(item.id)} aria-label="Decrease">−</button>
+                        <button type="button" className="cart-item__qty-btn" onClick={() => removeFromCart(item.id)} aria-label={tUI('cart_decrease_aria') || 'Decrease quantity'}>−</button>
                         <span className="cart-item__qty">{quantity}</span>
-                        <button type="button" className="cart-item__qty-btn" onClick={() => addToCart(item, 1)} aria-label="Increase">+</button>
+                        <button type="button" className="cart-item__qty-btn" onClick={() => addToCart(item, 1)} aria-label={tUI('cart_increase_aria') || 'Increase quantity'}>+</button>
                       </div>
                       <button
                         type="button"

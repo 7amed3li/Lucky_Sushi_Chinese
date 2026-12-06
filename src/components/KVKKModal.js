@@ -4,7 +4,7 @@ import { FaShieldHalved, FaXmark } from 'react-icons/fa6';
 import { useLang } from '@/context/LangContext';
 
 export default function KVKKModal({ isOpen, onClose }) {
-  const { lang } = useLang();
+  const { lang, tUI } = useLang();
   if (!isOpen) return null;
 
   const isRtl = lang === 'ar';
@@ -135,7 +135,7 @@ export default function KVKKModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={tUI('common_close') || 'Close'}
             style={{
               background: 'rgba(23, 21, 26, 0.06)',
               border: '1px solid var(--color-border, #D8CEC0)',

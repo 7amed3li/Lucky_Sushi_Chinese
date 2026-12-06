@@ -93,7 +93,7 @@ function formatPortion(portion, lang) {
 }
 
 export default function RotatingDishShowcase({ onOpen }) {
-  const { lang, t, dir } = useLang();
+  const { lang, t, tUI, dir } = useLang();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [incomingIndex, setIncomingIndex] = useState(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -261,7 +261,7 @@ export default function RotatingDishShowcase({ onOpen }) {
             type="button"
             className="dish-showcase__arrow dish-showcase__arrow--prev"
             onClick={() => { triggerTempPause(); dir === 'rtl' ? nextDish() : prevDish(); }}
-            aria-label="Previous"
+            aria-label={tUI('scroll_left') || 'Previous'}
           >
             {dir === 'rtl' ? <FaChevronRight /> : <FaChevronLeft />}
           </button>
@@ -319,7 +319,7 @@ export default function RotatingDishShowcase({ onOpen }) {
             type="button"
             className="dish-showcase__arrow dish-showcase__arrow--next"
             onClick={() => { triggerTempPause(); dir === 'rtl' ? prevDish() : nextDish(); }}
-            aria-label="Next"
+            aria-label={tUI('scroll_right') || 'Next'}
           >
             {dir === 'rtl' ? <FaChevronLeft /> : <FaChevronRight />}
           </button>
@@ -364,7 +364,7 @@ export default function RotatingDishShowcase({ onOpen }) {
         </div>
 
         {/* ═══ SLIDE DOTS INDICATOR (One dot per dish, expands when active) ═══ */}
-        <div className="dish-showcase__dots" role="tablist" aria-label="Slide Indicator">
+        <div className="dish-showcase__dots" role="tablist" aria-label={tUI('showcase_dots') || 'Slide indicator'}>
           {items.map((_, idx) => (
             <button
               key={idx}
@@ -373,7 +373,7 @@ export default function RotatingDishShowcase({ onOpen }) {
               aria-selected={idx === activeDotIndex}
               className={`dish-showcase__dot ${idx === activeDotIndex ? 'is-active' : ''}`}
               onClick={() => { triggerTempPause(); goToDish(idx); }}
-              aria-label={`Slide ${idx + 1}`}
+              aria-label={`${tUI('showcase_slide') || 'Slide'} ${idx + 1}`}
             />
           ))}
         </div>

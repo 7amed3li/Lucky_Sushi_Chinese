@@ -224,7 +224,7 @@ export default function ProductDetailClient({
           
           {/* ── Breadcrumb Navigation ── */}
           <nav 
-            aria-label="Breadcrumb" 
+            aria-label={tUI('breadcrumb_label') || 'Breadcrumb'} 
             style={{ 
               display: 'flex', 
               alignItems: 'center', 
@@ -533,7 +533,7 @@ export default function ProductDetailClient({
                         justifyContent: 'center',
                         fontWeight: 'bold'
                       }}
-                      aria-label="Decrease quantity"
+                      aria-label={tUI('cart_decrease_aria') || 'Decrease quantity'}
                     >
                       −
                     </button>
@@ -556,7 +556,7 @@ export default function ProductDetailClient({
                         justifyContent: 'center',
                         fontWeight: 'bold'
                       }}
-                      aria-label="Increase quantity"
+                      aria-label={tUI('cart_increase_aria') || 'Increase quantity'}
                     >
                       +
                     </button>

@@ -379,7 +379,7 @@ function MenuContent() {
                   <button
                     type="button"
                     onClick={() => scrollCategories(-1)}
-                    aria-label="Scroll left"
+                    aria-label={tUI('scroll_left') || 'Previous'}
                     style={{
                       position: 'absolute',
                       left: 0,
@@ -407,7 +407,7 @@ function MenuContent() {
                   <button
                     type="button"
                     onClick={() => scrollCategories(1)}
-                    aria-label="Scroll right"
+                    aria-label={tUI('scroll_right') || 'Next'}
                     style={{
                       position: 'absolute',
                       right: 0,
@@ -497,7 +497,7 @@ function MenuContent() {
                 type="button"
                 className="menu-search-clear"
                 onClick={handleClearSearch}
-                aria-label="Clear search"
+                aria-label={tUI('menu_clear_search') || 'Clear search'}
               >
                 ✕
               </button>

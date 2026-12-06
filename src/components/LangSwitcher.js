@@ -13,10 +13,10 @@ const LANG_LABELS = {
 };
 
 export default function LangSwitcher() {
-  const { lang, switchLang, SUPPORTED_LANGS } = useLang();
+  const { lang, switchLang, SUPPORTED_LANGS, tUI } = useLang();
 
   return (
-    <div className="lang-switcher" role="group" aria-label="Language selector">
+    <div className="lang-switcher" role="group" aria-label={tUI('header_lang_select') || 'Select language'}>
       {SUPPORTED_LANGS.map((code) => (
         <button
           key={code}
@@ -24,7 +24,7 @@ export default function LangSwitcher() {
           className={`lang-btn${lang === code ? ' lang-btn--active' : ''}`}
           onClick={() => switchLang(code)}
           aria-pressed={lang === code}
-          aria-label={`Switch to ${code.toUpperCase()}`}
+          aria-label={`${tUI('lang_switch') || 'Change language'}: ${code.toUpperCase()}`}
         >
           {LANG_LABELS[code]}
         </button>

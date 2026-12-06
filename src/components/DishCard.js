@@ -145,7 +145,7 @@ export default function DishCard({ item, onClick }) {
                 type="button"
                 className="lucky-food-card__qty-btn"
                 onClick={handleRemove}
-                aria-label="Decrease quantity"
+                aria-label={tUI('cart_decrease_aria') || 'Decrease quantity'}
               >
                 −
               </button>
@@ -154,7 +154,7 @@ export default function DishCard({ item, onClick }) {
                 type="button"
                 className="lucky-food-card__qty-btn"
                 onClick={handleAdd}
-                aria-label="Increase quantity"
+                aria-label={tUI('cart_increase_aria') || 'Increase quantity'}
               >
                 +
               </button>

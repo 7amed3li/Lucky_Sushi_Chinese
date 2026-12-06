@@ -33,7 +33,7 @@ const TAG_LABELS = {
 };
 
 export default function DishModal({ item, onClose }) {
-  const { lang, t } = useLang();
+  const { lang, t, tUI } = useLang();
   const { addToCart } = useCart();
   const { formatPrice } = useCurrency();
   const [isZoomed, setIsZoomed] = useState(false);
@@ -110,7 +110,7 @@ export default function DishModal({ item, onClose }) {
                 style={{ objectFit: 'contain' }}
                 priority
               />
-                <button className="modal-panel__close" onClick={onClose} aria-label="Close">
+                <button className="modal-panel__close" onClick={onClose} aria-label={tUI('dish_close_modal_aria') || 'Close dish details'}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
@@ -139,7 +139,7 @@ export default function DishModal({ item, onClose }) {
                   fontSize: '1.1rem',
                   zIndex: 10
                 }}
-                aria-label="Enlarge image"
+                aria-label={tUI('dish_enlarge_image') || 'Enlarge image'}
               >
                 <FaExpand />
               </button>

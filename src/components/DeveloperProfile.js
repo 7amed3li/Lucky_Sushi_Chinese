@@ -14,10 +14,18 @@ export default function DeveloperProfile({ content, isRTL, lang }) {
   const menuUrl = lang === 'tr' ? '/menu' : `/${lang}/menu`;
   const aboutUrl = lang === 'tr' ? '/about' : `/${lang}/about`;
 
+  const ariaLabels = {
+    hero: { tr: "Lucky Sushi dijital vaka çalışması tanıtımı", en: "Lucky Sushi digital case study hero", ar: "عرض دراسة حالة لاكي سوشي الرقمية", ru: "Цифровой кейс Lucky Sushi", zh: "Lucky Sushi 数字案例展示" },
+    presentation: { tr: "Lucky Sushi ruloları ve işçilik sunumu", en: "Lucky Sushi rolls and craft presentation", ar: "عرض لفائف لاكي سوشي وحرفتها", ru: "Роллы Lucky Sushi и презентация мастерства", zh: "Lucky Sushi 卷物与工艺展示" },
+    hours: { tr: "Alibeyköy şubesi her gün 04:00'e kadar açık", en: "Alibeyköy branch open until 04:00 every day", ar: "فرع أليبيكوي مفتوح حتى 04:00 كل يوم", ru: "Филиал в Алибейкёе открыт до 04:00 каждый день", zh: "Alibeyköy 分店每天营业至 04:00" },
+    facts: { tr: "Proje kapsamı ve ölçümler", en: "Project scope and metrics", ar: "نطاق المشروع والمقاييس", ru: "Объём проекта и метрики", zh: "项目范围与数据" },
+    routing: { tr: "Üç İstanbul Lucky şubesinin şematik güzergâhı", en: "Schematic routing of the three Istanbul Lucky branches", ar: "مخطط مسارات فروع لاكي الثلاثة في إسطنبول", ru: "Схема маршрутов трёх стамбульских филиалов Lucky", zh: "伊斯坦布尔三家 Lucky 分店示意图" },
+  };
+
   return (
     <article className="dev-case-study" dir={isRTL ? 'rtl' : 'ltr'}>
       {/* 1. HERO SECTION */}
-      <section className="hero" id="top" aria-label="Lucky Sushi Digital Case Study Hero">
+      <section className="hero" id="top" aria-label={ariaLabels[lang]?.hero || 'Lucky Sushi digital case study hero'}>
         <div className="hero-noise" aria-hidden="true" />
         <div className="hero-inner">
           <div className="hero-copy">
@@ -59,7 +67,7 @@ export default function DeveloperProfile({ content, isRTL, lang }) {
 
           <div
             className="hero-visual"
-            aria-label="Lucky Sushi rolls and craft presentation"
+            aria-label={ariaLabels[lang]?.presentation || 'Lucky Sushi rolls and craft presentation'}
           >
             <div className="hero-image-frame">
               <Image
@@ -78,7 +86,7 @@ export default function DeveloperProfile({ content, isRTL, lang }) {
 
             <div
               className="hero-roundel"
-              aria-label="Alibeyköy branch open until 04:00 every day"
+              aria-label={ariaLabels[lang]?.hours || 'Alibeyköy branch open until 04:00 every day'}
             >
               <span className="roundel-top">{hero.roundelTop}</span>
               <strong>
@@ -116,7 +124,7 @@ export default function DeveloperProfile({ content, isRTL, lang }) {
       </section>
 
       {/* 2. FACTS STRIP */}
-      <section className="facts-strip" id="facts" aria-label="Project Scope and Metrics">
+      <section className="facts-strip" id="facts" aria-label={ariaLabels[lang]?.facts || 'Project scope and metrics'}>
         <div className="fact-intro">
           <span className="section-tag">{facts.tag}</span>
           <b>{facts.title}</b>
@@ -237,7 +245,7 @@ export default function DeveloperProfile({ content, isRTL, lang }) {
         <div className="branch-map-card">
           <div
             className="branch-map-visual"
-            aria-label="Schematic routing of the three Istanbul Lucky branches"
+            aria-label={ariaLabels[lang]?.routing || 'Schematic routing of the three Istanbul Lucky branches'}
           >
             <div className="map-grid" aria-hidden="true" />
             <svg

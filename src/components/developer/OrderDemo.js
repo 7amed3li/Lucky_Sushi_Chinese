@@ -105,6 +105,10 @@ const orderDemoData = {
 
 export default function OrderDemo({ lang = 'tr' }) {
   const t = orderDemoData[lang] || orderDemoData.tr;
+  const demoLabels = {
+    preview: { tr: "Etkileşimli mobil sipariş önizlemesi", en: "Interactive mobile ordering preview", ar: "معاينة تفاعلية للطلب من الجوال", ru: "Интерактивный предпросмотр мобильного заказа", zh: "互动式手机点餐预览" },
+    logo: { tr: "Lucky yonca logosu", en: "Lucky clover logo", ar: "شعار لاكي على شكل نبتة البرسيم", ru: "Логотип Lucky с клевером", zh: "Lucky 四叶草标志" },
+  };
   const [branch, setBranch] = useState(t.branches[0]);
   const [selected, setSelected] = useState([]);
 
@@ -116,7 +120,7 @@ export default function OrderDemo({ lang = 'tr' }) {
   const menuUrl = lang === 'tr' ? '/menu' : `/${lang}/menu`;
 
   return (
-    <div className="phone-shell" aria-label="Interactive mobile ordering preview">
+    <div className="phone-shell" aria-label={demoLabels[lang]?.preview || 'Interactive mobile ordering preview'}>
       <div className="phone-notch" aria-hidden="true" />
       <div className="phone-screen">
         <div className="phone-status">
@@ -128,7 +132,7 @@ export default function OrderDemo({ lang = 'tr' }) {
           </span>
         </div>
         <div className="phone-brand-row">
-          <span className="phone-brand-mark" aria-label="Lucky clover logo">
+          <span className="phone-brand-mark" aria-label={demoLabels[lang]?.logo || 'Lucky clover logo'}>
             <FaClover className="phone-brand-clover" />
           </span>
           <div>

@@ -20,6 +20,9 @@ const copy = {
     action: 'Menüyü keşfet',
     note: 'Arapça seçildiğinde arayüz yönü de RTL olarak değişir.',
     kicker: 'DİL ÖNİZLEMESİ',
+    demoLabel: 'Çok dilli deneyim demosu',
+    tabsLabel: 'Önizleme dilini seç',
+    switchTo: 'Şuna geç',
   },
   en: {
     eyebrow: 'LUCKY SUSHI & CHINESE · ISTANBUL',
@@ -28,6 +31,9 @@ const copy = {
     action: 'Explore menu',
     note: 'When Arabic is selected, the layout orientation automatically flips to RTL.',
     kicker: 'LANGUAGE PREVIEW',
+    demoLabel: 'Multilingual experience demo',
+    tabsLabel: 'Select preview language',
+    switchTo: 'Switch to',
   },
   ar: {
     eyebrow: 'لاكي سوشي آند تشاينيز · إسطنبول',
@@ -36,6 +42,9 @@ const copy = {
     action: 'اكتشف القائمة',
     note: 'عند اختيار اللغة العربية، يتحول اتجاه كامل الواجهة تلقائياً إلى اليمين (RTL).',
     kicker: 'معاينة اللغات التفاعلية',
+    demoLabel: 'عرض تجريبي متعدد اللغات',
+    tabsLabel: 'اختيار لغة المعاينة',
+    switchTo: 'التبديل إلى',
   },
   ru: {
     eyebrow: 'LUCKY SUSHI & CHINESE · СТАМБУЛ',
@@ -44,6 +53,9 @@ const copy = {
     action: 'Открыть меню',
     note: 'При выборе арабского языка направление интерфейса меняется на RTL.',
     kicker: 'ПРЕДПРОСМОТР ЯЗЫКОВ',
+    demoLabel: 'Демо многоязычного опыта',
+    tabsLabel: 'Выбрать язык предпросмотра',
+    switchTo: 'Переключиться на',
   },
   zh: {
     eyebrow: 'LUCKY SUSHI & CHINESE · 伊斯坦布尔',
@@ -52,6 +64,9 @@ const copy = {
     action: '浏览菜单',
     note: '选择阿拉伯语时，界面排版方向会自动无缝切换为 RTL 从右到左。',
     kicker: '多语言动态预览',
+    demoLabel: '多语言体验演示',
+    tabsLabel: '选择预览语言',
+    switchTo: '切换到',
   },
 };
 
@@ -64,7 +79,7 @@ export default function LanguageDemo({ initialLang = 'tr' }) {
   const menuHref = active === 'tr' ? '/menu' : `/${active}/menu`;
 
   return (
-    <div className="language-demo" aria-label="Multilingual experience demo">
+    <div className="language-demo" aria-label={t.demoLabel}>
       <div className="language-demo__topline">
         <span className="demo-kicker">
           <FaGlobe className="demo-kicker-icon" size={12} /> {t.kicker}
@@ -72,14 +87,14 @@ export default function LanguageDemo({ initialLang = 'tr' }) {
         <span className="demo-index">05 / 05</span>
       </div>
 
-      <div className="language-tabs" role="tablist" aria-label="Select preview language">
+      <div className="language-tabs" role="tablist" aria-label={t.tabsLabel}>
         {languageOptions.map((language) => (
           <button
             key={language.id}
             type="button"
             role="tab"
             aria-selected={active === language.id}
-            aria-label={`Switch to ${language.name}`}
+            aria-label={`${t.switchTo} ${language.name}`}
             className={`language-tab${active === language.id ? ' is-active' : ''}`}
             onClick={() => setActive(language.id)}
           >

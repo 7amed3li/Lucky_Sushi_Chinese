@@ -63,6 +63,13 @@ export default function BranchModal() {
       ru: 'Часы работы:',
       zh: '营业时间:',
     },
+    closeBranch: {
+      tr: 'Şube seçimini kapat',
+      en: 'Close branch selector',
+      ar: 'إغلاق اختيار الفرع',
+      ru: 'Закрыть выбор филиала',
+      zh: '关闭分店选择',
+    },
   };
 
   const l = (key) => labels[key]?.[lang] || labels[key]?.tr || '';
@@ -169,7 +176,7 @@ export default function BranchModal() {
           <button
             type="button"
             onClick={closeBranchModal}
-            aria-label="Close branch selector"
+            aria-label={l('closeBranch')}
             style={{
               background: 'rgba(23, 21, 26, 0.06)',
               border: '1px solid var(--color-border, #D8CEC0)',

@@ -39,6 +39,13 @@ export default function AddressModal({ isOpen, onClose, lang = 'tr' }) {
       ru: 'Отмена',
       zh: '取消',
     },
+    close: {
+      tr: 'Kapat',
+      en: 'Close',
+      ar: 'إغلاق',
+      ru: 'Закрыть',
+      zh: '关闭',
+    },
   };
 
   const l = (key) => labels[key]?.[lang] || labels[key]?.tr || '';
@@ -162,7 +169,7 @@ export default function AddressModal({ isOpen, onClose, lang = 'tr' }) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={l('close')}
             style={{
               background: 'none',
               border: 'none',

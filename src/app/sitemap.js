@@ -5,17 +5,18 @@ export default function sitemap() {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.luckysushichinese.com.tr').replace(/\/$/, '');
 
   // Last-change rule (do not go back to one static date for every URL):
-  // - 2026-12-06 is the real date of this cycle's changes: the footer
-  //   titles/labels are now translated in all 5 locales, and the WhatsApp
-  //   order message now shows the district display name instead of the
-  //   slug, so every URL below changed on 2026-12-06. Bump this constant
-  //   whenever shared content or structured data changes again.
+  // - 2026-12-07 is the real date of this cycle's changes: the F12
+  //   aria-label sweep translates the remaining hardcoded English labels
+  //   in the shared chrome (Header, menu page, cart, showcase, modals) and
+  //   the developer pages in all 5 locales, so every URL below changed on
+  //   2026-12-07. Bump this constant whenever shared content or structured
+  //   data changes again.
   // - Dish pages additionally consider each dish's last_reviewed_at from
   //   menuData.js (the dish content date); the later of the two wins.
   // - /tasarim-gelistirme is intentionally NOT listed: it is Hamed's
   //   developer case-study page about building this site, not a customer
   //   page, and its layout also carries robots noindex.
-  const LAST_SHARED_CHANGE = new Date('2026-12-06T00:00:00.000Z');
+  const LAST_SHARED_CHANGE = new Date('2026-12-07T00:00:00.000Z');
 
   const pages = [
     { path: '', changeFrequency: 'weekly', priority: 1.0, lastModified: LAST_SHARED_CHANGE },
@@ -56,7 +57,7 @@ export default function sitemap() {
     ACTIVE_LOCALE_CODES.forEach((locale) => {
       sitemapEntries.push({
         url: getLocalizedUrl(page.path, locale),
-        lastModified: page.lastModified || new Date('2026-12-06T00:00:00.000Z'),
+        lastModified: page.lastModified || new Date('2026-12-07T00:00:00.000Z'),
         changeFrequency: page.changeFrequency,
         priority: locale === DEFAULT_LOCALE ? page.priority : Math.max(0.3, Number((page.priority - 0.05).toFixed(2))),
         alternates: {
