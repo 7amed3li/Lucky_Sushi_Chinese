@@ -36,7 +36,7 @@ export default function Footer() {
       <div className="main-footer__inner">
         {/* Column 1: Logo & Brand Manifesto */}
         <div className="main-footer__col main-footer__col--logo">
-          <Link href="/" aria-label="Lucky Sushi & Chinese Home">
+          <Link href="/" aria-label={tUI('footer_home_label') || 'Lucky Sushi & Chinese Home'}>
             <Image 
               src="/logo-dark-mode.webp" 
               alt="Lucky Sushi & Chinese Official Logo"
@@ -105,7 +105,7 @@ export default function Footer() {
               className="main-footer__store-img"
             />
           </div>
-          <div className="main-footer__socials" role="group" aria-label="Social media & direct channels">
+          <div className="main-footer__socials" role="group" aria-label={tUI('footer_socials_label') || 'Social media & direct channels'}>
             <a 
               href="https://www.instagram.com/lucky.sushi_chinese/" 
               target="_blank" 
@@ -120,7 +120,7 @@ export default function Footer() {
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label={tUI('footer_whatsapp_order') || 'Order on WhatsApp'}
-              title="WhatsApp Sipariş"
+              title={tUI('footer_whatsapp_title') || 'WhatsApp Order'}
               style={{ color: '#22c55e' }}
             >
               <FaWhatsapp />
@@ -129,15 +129,15 @@ export default function Footer() {
               href={restaurantInfo.google_maps_url || restaurantInfo.branches[0].map}
               target="_blank" 
               rel="noopener noreferrer" 
-              aria-label="Google Maps Location"
-              title="Google Haritalar"
+              aria-label={l('maps')}
+              title={l('maps')}
             >
               <FaMapLocationDot />
             </a>
             <a 
               href={`tel:${phoneClean}`}
-              aria-label="Call Directly"
-              title="Doğrudan Ara"
+              aria-label={tUI('footer_call_title') || 'Call Directly'}
+              title={tUI('footer_call_title') || 'Call Directly'}
             >
               <FaPhone />
             </a>

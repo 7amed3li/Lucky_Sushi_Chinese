@@ -1,5 +1,6 @@
 import { menuItems } from '@/data/menuData';
 import trProducts from '@/i18n/messages/tr/products.json';
+import fallbackData from '@/data/deliveryZonesFallback.json';
 
 /**
  * Validates cart items against current menu data to ensure fresh prices.
@@ -80,11 +81,23 @@ export function buildWhatsAppOrderUrl({
   msg += `\n💰 *Genel Toplam:* ${cartSubtotal.toFixed(0)} ₺\n`;
 
   if (deliveryAddress) {
+    // The district arrives as a slug (CartDrawer stores districtId, e.g.
+    // "sariyer"), while the neighborhood already arrives as a display name.
+    // Resolve the slug to its Turkish display name so the WhatsApp message
+    // shows "Sarıyer" instead of "sariyer"; unknown or already-display
+    // values pass through unchanged.
+    const districtRaw = deliveryAddress.district?.trim() || '';
+    const districtKey = districtRaw.toLowerCase();
+    const districtMatch = fallbackData.districts.find(
+      (d) => d.id.toLowerCase() === districtKey || d.name_tr.toLowerCase() === districtKey,
+    );
+    const districtName = districtMatch ? districtMatch.name_tr : districtRaw;
+
     msg += `\n🏠 *Teslimat Adresi:*`;
     if (deliveryAddress.name?.trim()) msg += `\n• İsim: ${deliveryAddress.name.trim()}`;
     if (deliveryAddress.phone?.trim()) msg += `\n• Telefon: ${deliveryAddress.phone.trim()}`;
     msg += `\n• Şehir: İstanbul`;
-    if (deliveryAddress.district?.trim()) msg += `\n• İlçe: ${deliveryAddress.district.trim()}`;
+    if (districtRaw) msg += `\n• İlçe: ${districtName}`;
     if (deliveryAddress.neighborhood?.trim()) msg += `\n• Mahalle: ${deliveryAddress.neighborhood.trim()}`;
     if (deliveryAddress.street?.trim()) msg += `\n• Cadde / Sokak: ${deliveryAddress.street.trim()}`;
     if (deliveryAddress.buildingNo?.trim()) msg += `\n• Bina No: ${deliveryAddress.buildingNo.trim()}`;
