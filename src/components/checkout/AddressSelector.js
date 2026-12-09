@@ -55,8 +55,11 @@ export default function AddressSelector({ lang = 'tr', isRtl = false }) {
     },
     buildingLabel: { tr: 'Bina No', en: 'Building No', ar: 'رقم المبنى', ru: 'Дом', zh: '楼号' },
     floorLabel: { tr: 'Kat', en: 'Floor', ar: 'الطابق', ru: 'Этаж', zh: '楼层' },
+    floorPlaceholder: { tr: 'Kat: 3', en: 'Floor: 3', ar: 'الطابق: 3', ru: 'Этаж: 3', zh: '楼层: 3' },
     aptLabel: { tr: 'Daire No', en: 'Apt No', ar: 'رقم الشقة', ru: 'Кв.', zh: '门牌号' },
+    aptPlaceholder: { tr: 'Daire: 8', en: 'Apt: 8', ar: 'الشقة: 8', ru: 'Кв.: 8', zh: '门牌号: 8' },
     nameLabel: { tr: 'Ad Soyad', en: 'Full Name', ar: 'الاسم الكامل', ru: 'Имя и фамилия', zh: '姓名' },
+    namePlaceholder: { tr: 'Ad Soyad', en: 'Full Name', ar: 'الاسم الكامل', ru: 'Имя и фамилия', zh: '姓名' },
     phoneLabel: { tr: 'Telefon Numarası', en: 'Phone Number', ar: 'رقم الهاتف', ru: 'Номер телефона', zh: '电话号码' },
     noteLabel: { tr: 'Kurye / Adres Notu', en: 'Delivery Note', ar: 'ملاحظة للسائق / العنوان', ru: 'Примечание к заказу', zh: '配送备注' },
     notePlaceholder: {
@@ -358,7 +361,7 @@ export default function AddressSelector({ lang = 'tr', isRtl = false }) {
             type="text"
             value={streetDetails.floor}
             onChange={(e) => updateStreetDetail('floor', e.target.value)}
-            placeholder="Kat: 3"
+            placeholder={l('floorPlaceholder')}
             style={{
               width: '100%',
               minHeight: '44px',
@@ -389,7 +392,7 @@ export default function AddressSelector({ lang = 'tr', isRtl = false }) {
             type="text"
             value={streetDetails.apartmentNo}
             onChange={(e) => updateStreetDetail('apartmentNo', e.target.value)}
-            placeholder="Daire: 8"
+            placeholder={l('aptPlaceholder')}
             style={{
               width: '100%',
               minHeight: '44px',
@@ -430,7 +433,7 @@ export default function AddressSelector({ lang = 'tr', isRtl = false }) {
             type="text"
             value={streetDetails.name}
             onChange={(e) => updateStreetDetail('name', e.target.value)}
-            placeholder="Ad Soyad"
+            placeholder={l('namePlaceholder')}
             style={{
               width: '100%',
               minHeight: '44px',

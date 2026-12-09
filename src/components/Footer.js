@@ -39,7 +39,7 @@ export default function Footer() {
           <Link href="/" aria-label={tUI('footer_home_label') || 'Lucky Sushi & Chinese Home'}>
             <Image 
               src="/logo-dark-mode.webp" 
-              alt="Lucky Sushi & Chinese Official Logo"
+              alt={lang === 'tr' ? 'Lucky Sushi & Chinese Resmi Logosu' : lang === 'ar' ? 'الشعار الرسمي لـ Lucky Sushi & Chinese' : lang === 'ru' ? 'Официальный логотип Lucky Sushi & Chinese' : lang === 'zh' ? 'Lucky Sushi & Chinese 官方标志' : 'Lucky Sushi & Chinese Official Logo'}
               width={160}
               height={110}
               className="main-footer__logo-img"
@@ -56,7 +56,7 @@ export default function Footer() {
           <Link href="/menu" className="main-footer__link">{l('orderMenu')}</Link>
           <Link href="/branches" className="main-footer__link">{tUI('nav_branches') || l('branches')}</Link>
           <Link href="/about" className="main-footer__link">{l('aboutUs')}</Link>
-          <Link href="/kvkk" className="main-footer__link">{lang === 'ar' ? 'الخصوصية (KVKK)' : lang === 'tr' ? 'Gizlilik & KVKK' : 'Privacy & KVKK'}</Link>
+          <Link href="/kvkk" className="main-footer__link">{lang === 'ar' ? 'الخصوصية (KVKK)' : lang === 'tr' ? 'Gizlilik & KVKK' : lang === 'ru' ? 'Конфиденциальность (KVKK)' : lang === 'zh' ? '隐私与 KVKK' : 'Privacy & KVKK'}</Link>
         </div>
 
         {/* Column 3: Contact & Hours */}

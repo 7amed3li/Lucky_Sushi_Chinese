@@ -167,7 +167,7 @@ function HomeContent() {
               <div className="home-hero__logo-box">
                 <Image
                   src="/logo-full-badge.png"
-                  alt="Lucky Sushi & Chinese Official Logo"
+                  alt={lang === 'tr' ? 'Lucky Sushi & Chinese Resmi Logosu' : lang === 'ar' ? 'الشعار الرسمي لـ Lucky Sushi & Chinese' : lang === 'ru' ? 'Официальный логотип Lucky Sushi & Chinese' : lang === 'zh' ? 'Lucky Sushi & Chinese 官方标志' : 'Lucky Sushi & Chinese Official Logo'}
                   width={140}
                   height={100}
                   className="home-hero__logo-img"

@@ -551,7 +551,6 @@ export default function CartDrawer() {
                       </div>
                       <div className="cart-drawer__row-sub">
                         {selectedBranch[`badge_${lang}`] || selectedBranch.badge_tr}
-                        {selectedBranch.type === 'delivery-only' && ' • (Sadece Paket Servis)'}
                       </div>
                     </div>
                     <button
