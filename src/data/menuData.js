@@ -2040,7 +2040,7 @@ export const restaurantInfo = {
   
   // Real Verified Social Proof
   ratings: {
-    google: { score: 4.6, count: "800+" },
+    google: { score: 4.7, count: "1,007" },
     yandex: { score: 5.0, count: 38 },
     platformsCombined: { score: 4.6, count: "2000+" },
   },
