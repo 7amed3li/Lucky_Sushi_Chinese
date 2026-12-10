@@ -384,7 +384,7 @@ function HomeContent() {
               <div className="home-story-card-visual">
                 <Image
                   src="/logo-full-badge.png"
-                  alt="Lucky Sushi & Chinese Heritage"
+                  alt={lang === 'tr' ? 'Lucky Sushi & Chinese Mirası' : lang === 'ar' ? 'تراث Lucky Sushi & Chinese' : lang === 'ru' ? 'Наследие Lucky Sushi & Chinese' : lang === 'zh' ? 'Lucky Sushi & Chinese 传承' : 'Lucky Sushi & Chinese Heritage'}
                   width={220}
                   height={160}
                   className="home-story-logo-art"

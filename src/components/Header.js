@@ -66,7 +66,7 @@ export default function Header() {
           <Link href="/" className="header__logo" aria-label={tUI('footer_home_label') || 'Lucky Sushi & Chinese Home'}>
             <Image
               src="/logo-icon.webp"
-              alt="Lucky Sushi Chinese"
+              alt={lang === 'tr' ? 'Lucky Sushi & Chinese Logosu' : lang === 'ar' ? 'شعار Lucky Sushi & Chinese' : lang === 'ru' ? 'Логотип Lucky Sushi & Chinese' : lang === 'zh' ? 'Lucky Sushi & Chinese 标志' : 'Lucky Sushi & Chinese Logo'}
               width={38}
               height={38}
               priority
@@ -234,7 +234,7 @@ export default function Header() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Image
               src="/logo-icon.webp"
-              alt="Lucky Sushi Chinese"
+              alt={lang === 'tr' ? 'Lucky Sushi & Chinese Logosu' : lang === 'ar' ? 'شعار Lucky Sushi & Chinese' : lang === 'ru' ? 'Логотип Lucky Sushi & Chinese' : lang === 'zh' ? 'Lucky Sushi & Chinese 标志' : 'Lucky Sushi & Chinese Logo'}
               width={34}
               height={34}
               style={{ objectFit: 'contain' }}

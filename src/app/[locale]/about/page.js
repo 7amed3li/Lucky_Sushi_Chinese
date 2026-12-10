@@ -149,7 +149,7 @@ export default function AboutPage() {
             }}>
               <Image
                 src="/images/floter.webp"
-                alt="Lucky Sushi Chinese Restaurant Istanbul"
+                alt={lang === 'tr' ? 'İstanbul Lucky Sushi & Chinese Restoranı' : lang === 'ar' ? 'مطعم Lucky Sushi & Chinese في إسطنبول' : lang === 'ru' ? 'Ресторан Lucky Sushi & Chinese в Стамбуле' : lang === 'zh' ? '伊斯坦布尔 Lucky Sushi & Chinese 餐厅' : 'Lucky Sushi & Chinese Restaurant Istanbul'}
                 fill
                 style={{ objectFit: 'cover' }}
                 sizes="(max-width: 768px) 100vw, 550px"
@@ -251,7 +251,7 @@ export default function AboutPage() {
             }}>
               <Image
                 src="/images/beef-gyoza.webp"
-                alt="Lucky Sushi Chinese Handcrafted Dumplings"
+                alt={lang === 'tr' ? 'Lucky Sushi & Chinese El Yapımı Mantısı' : lang === 'ar' ? 'زلابية Lucky Sushi & Chinese المصنوعة يدوياً' : lang === 'ru' ? 'Дамплинги ручной работы Lucky Sushi & Chinese' : lang === 'zh' ? 'Lucky Sushi & Chinese 手工饺子' : 'Lucky Sushi & Chinese Handcrafted Dumplings'}
                 fill
                 style={{ objectFit: 'cover' }}
                 sizes="(max-width: 768px) 100vw, 550px"

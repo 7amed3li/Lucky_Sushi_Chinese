@@ -99,7 +99,7 @@ export default function Footer() {
           <div className="main-footer__store-img-wrap">
             <Image 
               src="/images/floter.webp" 
-              alt="Lucky Sushi & Chinese Restaurant Alibeyköy Eyüpsultan"
+              alt={lang === 'tr' ? 'Alibeyköy Eyüpsultan Lucky Sushi & Chinese Restoranı' : lang === 'ar' ? 'مطعم Lucky Sushi & Chinese في علي بيك كوي، أيوب سلطان' : lang === 'ru' ? 'Ресторан Lucky Sushi & Chinese в Алибейкёе, Эйюпсултан' : lang === 'zh' ? '欧普苏丹 Alibeyköy 的 Lucky Sushi & Chinese 餐厅' : 'Lucky Sushi & Chinese Restaurant Alibeyköy Eyüpsultan'}
               width={350}
               height={200}
               className="main-footer__store-img"
