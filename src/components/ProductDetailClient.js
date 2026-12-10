@@ -52,11 +52,11 @@ export default function ProductDetailClient({
       zh: '★ 伊斯坦布尔第一优选',
     },
     ratingLabel: {
-      ar: '4.9 ★★★★★ (840+ تقييم معتمد من جوجل وياندكس)',
-      tr: '4.9 ★★★★★ (840+ Google & Yandex doğrulanmış puan)',
-      en: '4.9 ★★★★★ (840+ Verified Google & Yandex ratings)',
-      ru: '4.9 ★★★★★ (840+ отзывов в Google и Яндекс)',
-      zh: '4.9 ★★★★★ (840+ 谷歌与Yandex真实好评)',
+      ar: '4.7 ★★★★★ (1,007 تقييم على جوجل)',
+      tr: "4.7 ★★★★★ (Google'da 1.007 yorum)",
+      en: '4.7 ★★★★★ (1,007 Google reviews)',
+      ru: '4.7 ★★★★★ (1 007 отзывов в Google)',
+      zh: '4.7 ★★★★★ (谷歌 1,007 条评价)',
     },
     orderWhatsapp: {
       ar: 'اطلب الآن عبر واتساب',

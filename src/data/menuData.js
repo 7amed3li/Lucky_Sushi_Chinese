@@ -2042,7 +2042,6 @@ export const restaurantInfo = {
   ratings: {
     google: { score: 4.7, count: "1,007" },
     yandex: { score: 5.0, count: 38 },
-    platformsCombined: { score: 4.6, count: "2000+" },
   },
 
   // Clearly Distinguished Branches (Single Source of Truth)
