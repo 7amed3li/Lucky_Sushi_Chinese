@@ -17,11 +17,11 @@ export default function AboutPage() {
     badge: { tr: 'Lucky Sushi Chinese Hikayesi', en: 'The Lucky Sushi Chinese Story', ar: 'قصة لاكي سوشي الصينية', zh: '品牌故事', ru: 'История Lucky Sushi Chinese', fa: 'داستان ما', fr: 'Notre Histoire' },
     title: { tr: 'Geleneksel Ustalık, Çağdaş Asya Ruhu', en: 'Traditional Craft, Contemporary Asian Spirit', ar: 'حِرفة أصيلة، وروح آسيوية عصرية', zh: '传统匠心，当代亚洲风味', ru: 'Традиционное мастерство, современный азиатский дух', fa: 'هنر سنتی، روح معاصر آسیایی', fr: 'Savoir-faire Traditionnel, Esprit Asiatique Contemporain' },
     tagline: { 
-      tr: 'İstanbul\'da gece yarısından sabaha uzanan, taze sushi ve wok ateşinde pişen sıcak lezzetlerin buluşma noktası.', 
-      en: 'Where fresh sushi meets fiery wok artistry, serving Istanbul with passion until the early morning.',
-      ar: 'ملتقى السوشي الطازج وفنون الووك الساخنة في إسطنبول، نخدمكم بشغف حتى ساعات الفجر الأولى.',
-      zh: '新鲜寿司与热烈炒锅艺术的融合，在伊斯坦布尔为您提供深夜美味。',
-      ru: 'Где свежие суши встречаются с искусством огненного вока, открыты в Стамбуле до поздней ночи.',
+      tr: 'Eyüpsultan\'da sushi restoranı arayanlar için gece açık Asya mutfağı: İstanbul\'da taze sushi ve wok ateşinde pişen sıcak lezzetler sabaha uzanır.', 
+      en: 'A sushi restaurant in Eyupsultan, Istanbul, and an Asian restaurant open late at night, serving fresh sushi and fiery wok dishes until the early morning.',
+      ar: 'مطعم سوشي في أيوب سلطان إسطنبول ومطعم آسيوي يفتح حتى الفجر في إسطنبول، يقدم السوشي الطازج وأطباق الووك الساخنة حتى ساعات الفجر الأولى.',
+      zh: '伊斯坦布尔Eyüpsultan寿司餐厅，也是伊斯坦布尔开到凌晨的亚洲餐厅，新鲜寿司与热烈炒锅美味陪伴至凌晨。',
+      ru: 'Суши ресторан в Эюпсултане, Стамбул, и азиатский ресторан в Стамбуле, открытый допоздна: свежие суши и блюда огненного вока до раннего утра.',
       fa: 'تلاقی سوشی تازه و هنر وک در استانبول تا پاسی از شب.',
       fr: 'Où le sushi frais rencontre l\'art du wok ardent, ouvert à Istanbul jusqu\'à l\'aube.'
     },
@@ -47,11 +47,11 @@ export default function AboutPage() {
     },
     nightTitle: { tr: 'İstanbul Asla Uyumaz: Gece 04:00\'e Kadar', en: 'Istanbul Never Sleeps: Open Until 04:00', ar: 'إسطنبول لا تنام: حتى الرابعة فجراً', zh: '不夜伊斯坦布尔: 营业至凌晨04:00', ru: 'Стамбул никогда не спит: до 04:00', fa: 'استانبول بیدار: تا ۰۴:۰۰ صبح', fr: 'Istanbul Ne Dort Jamais: Jusqu\'à 04:00' },
     nightP1: {
-      tr: 'Şehrin en geç saatlerinde bile taze ve sıcak bir tabak bulabilmeniz için mutfağımız aralıksız çalışır. Gece acıktığınızda ya da geç saatte eve dönerken Lucky her zaman yanınızda.',
-      en: 'Our kitchen runs without pause so you can enjoy freshly prepared sushi and hot wok delicacies deep into the night, whenever craving strikes.',
-      ar: 'يعمل مطبخنا دون توقف حتى تتمكن من الاستمتاع بالسوشي الطازج وأطباق الووك الساخنة في أواخر ساعات الليل.',
-      zh: '我们的厨房持续运转，确保在深夜时分您依然能够享用到新鲜调制的寿司和热气腾腾的炒锅美馔。',
-      ru: 'Наша кухня работает без перерывов, чтобы вы могли насладиться свежими суши и горячими блюдами даже глубокой ночью.',
+      tr: 'Gece açık sushi restoranı İstanbul içinde aradığınızda Alibeyköy 04:00\'e kadar, Zeytinburnu ve Sarıyer Reşitpaşa mutfakları 03:00\'e kadar taze ve sıcak tabaklar gönderir. Geç saatte eve dönerken de Lucky yanınızda.',
+      en: 'When you search for late night sushi delivery in Istanbul, Alibeyköy serves until 04:00 and the Zeytinburnu and Sarıyer Reşitpaşa kitchens until 03:00, with freshly prepared sushi and hot wok dishes.',
+      ar: 'عندما تبحث عن سوشي توصيل ليلي في إسطنبول، يخدمك أليبيكوي حتى الرابعة فجراً ومطبخا زيتين بورنو وساريير رشيت باشا حتى الثالثة، بسوشي طازج وأطباق ووك ساخنة.',
+      zh: '寻找伊斯坦布尔深夜寿司外卖时，Alibeyköy服务至凌晨04:00，Zeytinburnu与Sarıyer Reşitpaşa厨房至凌晨03:00，新鲜寿司和热炒美馔现点现做。',
+      ru: 'Если вы ищете суши с доставкой ночью в Стамбуле, Алибейкёй работает до 04:00, а кухни Зейтинбурну и Сарыер Решитпаша до 03:00, со свежими суши и горячими блюдами вок.',
       fa: 'آشپزخانه ما پیوسته فعال است تا حتی در نیمه‌های شب بتوانید از سوشی تازه و غذای گرم لذت ببرید.',
       fr: 'Notre cuisine est active en continu pour vous offrir des sushis frais et des mets chauds jusqu\'aux premières heures du jour.'
     },

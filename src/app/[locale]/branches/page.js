@@ -35,11 +35,11 @@ export default function BranchesPage() {
       ru: 'Филиалы Lucky Sushi & Chinese',
     },
     subtitle: {
-      tr: 'İstanbul’da taze sushi ve sıcak Asya lezzetleri için size en yakın şubemizden sipariş verebilir veya bizi ziyaret edebilirsiniz.',
-      en: 'Whenever you crave fresh sushi and sizzling Asian dishes in Istanbul, order from your nearest branch or visit us in person.',
-      ar: 'أينما كنتم في إسطنبول، يمكنكم الاستمتاع بأشهى أطباق السوشي والنكهات الآسيوية الساخنة عبر الطلب من أقرب فرع أو زيارتنا.',
-      zh: '在伊斯坦布尔，无论何时想品尝新鲜寿司与正宗亚洲风味，都可以前往就近分店或直接在线订餐。',
-      ru: 'Когда вам захочется свежих суши и горячих азиатских блюд в Стамбуле, закажите в ближайшем филиале или посетите нас.',
+      tr: 'Alibeyköy sushi siparişi, Zeytinburnu sushi teslimat ve Sarıyer Reşitpaşa sushi siparişi için size en yakın şubeyi seçin; Alibeyköy 04:00\'e, diğer mutfaklarımız 03:00\'e kadar açık.',
+      en: 'For sushi delivery in Alibeykoy, sushi takeaway in Zeytinburnu or sushi delivery in Sarıyer Reşitpaşa, pick your nearest branch; Alibeyköy serves until 04:00, our other kitchens until 03:00.',
+      ar: 'لتوصيل سوشي في أليبيكوي إسطنبول، أو سوشي للاستلام في زيتين بورنو، أو توصيل سوشي في ساريير رشيت باشا، اختر أقرب فرع إليك؛ أليبيكوي حتى الرابعة فجراً وبقية مطابخنا حتى الثالثة.',
+      zh: '伊斯坦布尔Alibeyköy寿司外卖、Zeytinburnu寿司外带、Sarıyer寿司外卖，请选择离您最近的分店；Alibeyköy营业至凌晨04:00，其他厨房至凌晨03:00。',
+      ru: 'Доставка суши в Алибейкёй, суши на вынос в Зейтинбурну или доставка суши в Сарыер Решитпаша: выберите ближайший филиал; Алибейкёй до 04:00, остальные кухни до 03:00.',
     },
     addressLabel: {
       tr: 'Adres',
