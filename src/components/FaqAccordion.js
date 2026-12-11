@@ -83,7 +83,7 @@ export default function FaqAccordion() {
   };
 
   return (
-    <section className="home-faq-section" aria-label={data.title}>
+    <section id="faq" className="home-faq-section" aria-label={data.title}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
