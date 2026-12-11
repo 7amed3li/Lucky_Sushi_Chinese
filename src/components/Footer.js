@@ -17,7 +17,8 @@ export default function Footer() {
     branches: { tr: 'Şubelerimiz & İletişim', en: 'Branches & Contact', ar: 'فروعنا وتواصل معنا', zh: '分店与联系', ru: 'Филиалы и контакты' },
     maps: { tr: 'Google Haritalar', en: 'Google Maps', ar: 'خرائط جوجل', zh: '谷歌地图', ru: 'Google Карты' },
     rights: { tr: 'Tüm hakları saklıdır.', en: 'All rights reserved.', ar: 'جميع الحقوق محفوظة.', zh: '版权所有。', ru: 'Все права защищены.' },
-    madeBy: { tr: 'Tasarım & Geliştirme:', en: 'Design & Development:', ar: 'تصميم وبرمجة:', zh: '设计与开发：', ru: 'Дизайн и разработка:' },
+    creditPrefix: { tr: '', en: 'Designed and developed by ', ar: 'تصميم وتطوير ', zh: '由 ', ru: 'Сайт спроектировал и разработал ' },
+    creditSuffix: { tr: ' tarafından tasarlandı ve geliştirildi', en: '', ar: '', zh: ' 设计与开发', ru: '' },
     devName: { tr: 'Hamed Mohamed', en: 'Hamed Mohamed', ar: 'حامد محمد', zh: 'Hamed Mohamed', ru: 'Хамед Мохамед' },
     tagline: { 
       tr: 'Eyüpsultan’ın Asya Gece Mutfağı. Taze sushi ve sıcak Asya lezzetleri gece 04:00’e kadar.',
@@ -28,7 +29,8 @@ export default function Footer() {
     }
   };
 
-  const l = (key) => labels[key]?.[lang] || labels[key]?.en || labels[key]?.tr || '';
+  const l = (key) => labels[key]?.[lang] ?? labels[key]?.en ?? '';
+  const portfolioLocale = ['tr', 'en', 'ar'].includes(lang) ? lang : 'en';
   const phoneClean = restaurantInfo.phone.replace(/[^0-9]/g, '');
 
   return (
@@ -148,20 +150,22 @@ export default function Footer() {
       {/* Copyright & Developer Credit */}
       <div className="main-footer__bottom" style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center', textAlign: 'center' }}>
         <p style={{ margin: 0 }}>© {new Date().getFullYear()} Lucky Sushi & Chinese. {l('rights')}</p>
-        <p style={{ fontSize: '0.8rem', color: 'var(--mist-beige)', display: 'flex', alignItems: 'center', gap: '6px', margin: 0, flexWrap: 'wrap', justifyContent: 'center' }}>
-          <span>{l('madeBy')}</span>
-          <Link 
-            href="/tasarim-gelistirme" 
-            style={{ 
-              color: 'var(--color-brand-primary)', 
-              fontWeight: 600, 
-              textDecoration: 'underline', 
+        <p style={{ fontSize: '0.8rem', color: 'var(--mist-beige)', margin: 0 }}>
+          {l('creditPrefix')}
+          <a
+            href={`https://www.hamedmohamed.dev/${portfolioLocale}`}
+            target="_blank"
+            rel="noopener"
+            style={{
+              color: 'inherit',
+              fontWeight: 600,
+              textDecoration: 'underline',
               textUnderlineOffset: '3px',
-              transition: 'opacity 0.2s ease' 
             }}
           >
             {l('devName')}
-          </Link>
+          </a>
+          {l('creditSuffix')}
         </p>
       </div>
     </footer>
