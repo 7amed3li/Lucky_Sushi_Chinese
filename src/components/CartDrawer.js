@@ -65,6 +65,8 @@ export default function CartDrawer() {
 
   // Payment method: 'cash' (Kapıda Nakit) or 'card' (Kapıda Kart)
   const [paymentMethod, setPaymentMethod] = useState('cash');
+  const [step, setStep] = useState(1);
+  useEffect(() => { if (isCartOpen) setStep(1); }, [isCartOpen]);
 
   const hasValidDeliveryAddress = Boolean(
     validationState?.isValid &&
@@ -242,6 +244,12 @@ export default function CartDrawer() {
       ru: 'Оплата картой',
       zh: '货到刷卡付款',
     },
+    stepCart: { tr: 'Sepetim', en: 'My Cart', ar: 'سلتي', ru: 'Корзина', zh: '购物车' },
+    stepDelivery: { tr: 'Teslimat', en: 'Delivery', ar: 'التوصيل والدفع', ru: 'Доставка', zh: '配送' },
+    stepSummary: { tr: 'Özet', en: 'Summary', ar: 'ملخص الطلب', ru: 'Итог', zh: '订单摘要' },
+    continueBtn: { tr: 'Devam Et', en: 'Continue', ar: 'متابعة', ru: 'Продолжить', zh: '继续' },
+    backBtn: { tr: 'Geri', en: 'Back', ar: 'رجوع', ru: 'Назад', zh: '返回' },
+    reviewBtn: { tr: 'Siparişi Gözden Geçir', en: 'Review Order', ar: 'مراجعة الطلب', ru: 'Проверить заказ', zh: '确认订单' },
   };
 
   const l = (key) => labels[key]?.[cartLang] || labels[key]?.tr || '';
@@ -458,8 +466,34 @@ export default function CartDrawer() {
           </div>
         )}
 
+        {cart.length > 0 && (
+          <ol className="cart-steps" aria-label="checkout steps">
+            {[l('stepCart'), l('stepDelivery'), l('stepSummary')].map((label, i) => (
+              <li key={label} className={step === i + 1 ? 'is-active' : step > i + 1 ? 'is-done' : ''}>
+                <span className="cart-steps__dot">{step > i + 1 ? '✓' : i + 1}</span>
+                <span>{label}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+
         {/* Body */}
         <div className="cart-drawer__body">
+          {cart.length > 0 && step === 3 && (
+            <div className="cart-summary">
+              {cart.map(({ item, quantity }) => (
+                <div key={item.id} className="cart-summary__row">
+                  <span>{quantity} × {getItemName(item, cartLang)}</span>
+                  <strong>{formatPrice(item.price * quantity)}</strong>
+                </div>
+              ))}
+              <div className="cart-summary__meta">
+                {selectedBranch && <p>{selectedBranch[`name_${lang}`] || selectedBranch.name_tr}</p>}
+                {hasValidDeliveryAddress && <p>{validationState?.neighborhoodName || districtId} · {streetDetails?.street} No: {streetDetails?.buildingNo}</p>}
+                <p>{paymentMethod === 'card' ? l('payCard') : l('payCash')}</p>
+              </div>
+            </div>
+          )}
           {cart.length === 0 ? (
             <div className="cart-drawer__empty">
               <div className="cart-drawer__empty-icon"><GiSushis aria-hidden="true" /></div>
@@ -470,7 +504,7 @@ export default function CartDrawer() {
                 {l('emptyHint')}
               </p>
             </div>
-          ) : (
+          ) : step !== 1 ? null : (
             cart.map(({ item, quantity }) => {
               const primaryName = getItemName(item, cartLang);
               const secondaryName = cartLang !== lang ? getItemName(item, lang) : (cartLang !== 'tr' ? getItemName(item, 'tr') : null);
@@ -535,8 +569,8 @@ export default function CartDrawer() {
         {cart.length > 0 && (
           <div className="cart-drawer__footer">
 
-            {/* One quiet panel: branch, address, payment */}
-            <div className="cart-drawer__panel">
+            {/* Step 2 panel: branch, address, payment */}
+            {step === 2 && (<div className="cart-drawer__panel">
 
               {/* ── 1. Selected Branch Indicator / Prompt ── */}
               <div className="cart-drawer__branch-section">
@@ -641,8 +675,34 @@ export default function CartDrawer() {
                   </button>
                 </div>
               </div>
-            </div>
+            </div>)}
 
+            {step < 3 && (
+              <>
+                <div className="cart-drawer__subtotal">
+                  <span className="cart-drawer__subtotal-label">{l('subtotal')}</span>
+                  <span className="cart-drawer__subtotal-value">{formatPrice(cartSubtotal)}</span>
+                </div>
+                {checkoutNotice && step === 1 && (
+                  <div className="cart-drawer__notice"><FaTriangleExclamation size={14} aria-hidden="true" /><span>{checkoutNotice}</span></div>
+                )}
+                <div className="cart-nav">
+                  {step === 2 && <button type="button" className="cart-nav__back" onClick={() => setStep(1)}>{l('backBtn')}</button>}
+                  <button type="button" className="cart-nav__next" onClick={() => {
+                    setCheckoutNotice('');
+                    if (step === 1) {
+                      if (cartSubtotal < minDeliveryTl) { setCheckoutNotice(l('minNotice')); return; }
+                      setStep(2);
+                    } else {
+                      if (!selectedBranch) { openBranchModal(); return; }
+                      if (!hasValidDeliveryAddress) { setIsAddressModalOpen(true); return; }
+                      setStep(3);
+                    }
+                  }}>{step === 1 ? l('continueBtn') : l('reviewBtn')} · {formatPrice(cartSubtotal)}</button>
+                </div>
+              </>
+            )}
+            {step === 3 && (<>
             {/* Totals: delivery fee merged in as one quiet line */}
             <div className="cart-drawer__totals">
               <div className="cart-drawer__fee-row">
@@ -698,6 +758,8 @@ export default function CartDrawer() {
                   ? l('addressRequiredNotice')
                   : captionReadyText()}
             </p>
+            <button type="button" className="cart-nav__back cart-nav__back--full" onClick={() => setStep(2)}>{l('backBtn')}</button>
+            </>)}
           </div>
         )}
       </aside>
