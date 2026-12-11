@@ -19,6 +19,7 @@ import RotatingDishShowcase from '@/components/RotatingDishShowcase';
 import DishCard from '@/components/DishCard';
 import DishModal from '@/components/DishModal';
 import CartDrawer from '@/components/CartDrawer';
+import FaqAccordion from '@/components/FaqAccordion';
 
 // 6 Curated Iconic Bestsellers
 const CURATED_BESTSELLER_IDS = [
@@ -523,6 +524,7 @@ function HomeContent() {
             </Link>
           </div>
         </section>
+        <FaqAccordion />
       </main>
 
       {/* Selected Item Modal */}
