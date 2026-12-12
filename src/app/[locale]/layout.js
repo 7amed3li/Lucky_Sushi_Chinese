@@ -55,7 +55,7 @@ export async function generateMetadata({ params }) {
   const meta = HOMEPAGE_META[locale] || HOMEPAGE_META.tr;
 
   return {
-    title: meta.title,
+    title: { absolute: meta.title },
     description: meta.description,
     alternates,
     openGraph: {
