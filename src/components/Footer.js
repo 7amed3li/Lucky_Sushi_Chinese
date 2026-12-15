@@ -148,7 +148,7 @@ export default function Footer() {
       </div>
 
       {/* Copyright & Developer Credit */}
-      <div className="main-footer__bottom" style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center', textAlign: 'center' }}>
+      <div className="main-footer__bottom" style={{ display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-start', textAlign: 'start' }}>
         <p style={{ margin: 0 }}>© {new Date().getFullYear()} Lucky Sushi & Chinese. {l('rights')}</p>
         <p style={{ fontSize: '0.8rem', color: 'var(--mist-beige)', margin: 0 }}>
           {l('creditPrefix')}

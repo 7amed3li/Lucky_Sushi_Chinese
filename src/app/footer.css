@@ -6,6 +6,7 @@
   padding: clamp(52px, 6vw, 84px) var(--page-pad) 0;
   border-top: 1px solid rgba(246, 241, 232, 0.08);
   color: var(--color-brand-light);
+  text-align: start;
 }
 
 .main-footer__inner {
@@ -82,7 +83,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 22px;
 }
 .main-footer__store-img-wrap {
@@ -102,7 +103,7 @@
 .main-footer__socials {
   display: flex;
   gap: 24px;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: var(--sp-2);
 }
 .main-footer__socials a {
@@ -117,7 +118,7 @@
 
 /* Bottom copyright */
 .main-footer__bottom {
-  text-align: center;
+  text-align: start;
   margin-top: clamp(44px, 6vw, 76px);
   padding: 28px 0 30px;
   border-top: 1px solid rgba(246, 241, 232, 0.06);
@@ -130,18 +131,18 @@
   .main-footer__inner {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: stretch;
+    text-align: start;
   }
   .main-footer__col {
     width: 100%;
-    align-items: center;
+    align-items: flex-start;
   }
   .main-footer__col--logo {
-    justify-content: center;
+    justify-content: flex-start;
     margin-bottom: var(--sp-4);
   }
   .main-footer__info-block {
-    text-align: center;
+    text-align: start;
   }
 }
