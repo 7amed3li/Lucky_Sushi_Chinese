@@ -368,7 +368,7 @@ function MenuContent() {
           }}
         >
           {/* Categories Box */}
-          <div style={{ maxWidth: '1024px', margin: '0 auto', padding: '0 var(--page-pad)' }}>
+          <div className="lucky-cat-outer" style={{ maxWidth: '1024px', margin: '0 auto' }}>
             <div className="lucky-cat-box">
               <div className="lucky-cat-title">
                 {l('exploreMenu')}
