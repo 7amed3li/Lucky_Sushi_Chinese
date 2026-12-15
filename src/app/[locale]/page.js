@@ -7,7 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { 
   FaWhatsapp, FaStar, FaMotorcycle,
   FaBookOpen, FaLocationDot,
-  FaPhone, FaMapLocationDot, FaClock, FaBagShopping
+  FaPhone, FaMapLocationDot, FaClock, FaBagShopping, FaStore
 } from 'react-icons/fa6';
 import { GiChopsticks, GiSushis } from 'react-icons/gi';
 import { LuFish, LuFlame, LuMapPinHouse, LuMoon } from 'react-icons/lu';
@@ -204,25 +204,10 @@ function HomeContent() {
               <Link
                 href="/branches"
                 className="btn-hero-tertiary"
-                id="hero-map-cta"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '12px 20px',
-                  borderRadius: 'var(--btn-radius)',
-                  color: 'var(--color-brand-light)',
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  fontSize: '0.9rem',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  transition: 'background var(--transition-fast)'
-                }}
+                id="hero-branches-cta"
               >
-                <FaMapLocationDot aria-hidden="true" />
-                <span>{tUI('home_hero_location_cta')}</span>
+                <FaStore aria-hidden="true" />
+                <span>{tUI('home_hero_branches_cta')}</span>
               </Link>
             </div>
           </div>

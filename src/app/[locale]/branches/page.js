@@ -186,7 +186,7 @@ export default function BranchesPage() {
         <section className="container" style={{ padding: '0 var(--page-pad, 20px)', marginTop: 'var(--sp-4, 16px)' }}>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: 'var(--sp-8, 30px)',
             maxWidth: '1200px',
             margin: '0 auto'
@@ -292,13 +292,16 @@ export default function BranchesPage() {
                     
                     {/* 1. Branch Name & Service Type Badge */}
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
+                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px', marginBottom: '8px', flexWrap: 'wrap' }}>
                         <h2 style={{ 
                           fontFamily: 'var(--font-serif)', 
                           fontSize: '1.35rem', 
                           color: 'var(--color-text-primary)',
                           margin: 0,
-                          lineHeight: 1.2
+                          lineHeight: 1.2,
+                          flex: '1 1 170px',
+                          minWidth: 0,
+                          overflowWrap: 'break-word'
                         }}>
                           {branchName}
                         </h2>
@@ -315,10 +318,14 @@ export default function BranchesPage() {
                             color: typeMeta.textColor,
                             fontSize: '0.76rem',
                             fontWeight: 700,
+                            lineHeight: 1.35,
+                            maxWidth: '100%',
+                            flex: '0 1 auto',
+                            minWidth: 0,
                           }}
                         >
-                          {typeMeta.icon}
-                          <span>{branchBadge}</span>
+                          <span style={{ display: 'inline-flex', flexShrink: 0 }} aria-hidden="true">{typeMeta.icon}</span>
+                          <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>{branchBadge}</span>
                         </span>
                       </div>
 
