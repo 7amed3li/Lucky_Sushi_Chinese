@@ -66,7 +66,7 @@ export default function Footer() {
           <div className="main-footer__info-block">
             <h4>{l('phone')}</h4>
             <p>
-              <a href={`tel:${phoneClean}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <a href={`tel:${phoneClean}`} dir="ltr" style={{ color: 'inherit', textDecoration: 'none', unicodeBidi: 'isolate' }}>
                 {restaurantInfo.phone}
               </a>
             </p>

@@ -348,6 +348,7 @@ function MenuContent() {
       <Header />
 
       <main className="menu-main" style={{ background: 'var(--color-background)', minHeight: '100vh', paddingBottom: '48px' }}>
+        <h1 style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}>{tUI('seo_menu_title')} Lucky Sushi &amp; Chinese</h1>
         
         {/* ── 1. Best Sellers Trending Showcase ── */}
         <div style={{ paddingTop: '10px' }}>
