@@ -46,7 +46,7 @@ export const branchesData = [
     whatsapp: "+90 531 486 34 04",
     phoneClean: "905314863404",
     landlineClean: "902124276097",
-    map: "https://www.google.com/maps/place/Lucky+sushi+%26+Chinese/@41.0756836,28.9421,17z",
+    map: "https://maps.app.goo.gl/FYJRC83umT6g6diYA",
     
     // Working hours (Closing hours are after midnight into the next day)
     // opens/closes feed the per-branch OpeningHoursSpecification in
@@ -105,7 +105,7 @@ export const branchesData = [
     phone: "+90 544 217 98 57",
     whatsapp: "+90 544 217 98 57",
     phoneClean: "905442179857",
-    map: "https://www.google.com/maps?q=Lucky+Sushi+Zeytinburnu,+S%C3%BCmer,+Prof.+Dr.+Turan+G%C3%BCne%C5%9F+Cd.+57G,+34025+Zeytinburnu/%C4%B0stanbul",
+    map: "https://www.google.com/maps/search/?api=1&query=Lucky+Sushi+Zeytinburnu,+S%C3%BCmer,+Prof.+Dr.+Turan+G%C3%BCne%C5%9F+Cd.+57G,+34025+Zeytinburnu/%C4%B0stanbul",
     
     // Working hours (Closing hours are after midnight into the next day)
     // opens/closes feed the per-branch OpeningHoursSpecification in
@@ -164,7 +164,7 @@ export const branchesData = [
     phone: "+90 555 995 34 04",
     whatsapp: "+90 555 995 34 04",
     phoneClean: "905559953404",
-    map: "https://www.google.com/maps?q=Lucky+sushi+Re%C5%9Fitpa%C5%9Fa,+Re%C5%9Fitpa%C5%9Fa,+Do%C4%9Fanevler+Cd.+No:69,+34467+Sar%C4%B1yer/%C4%B0stanbul",
+    map: "https://www.google.com/maps/search/?api=1&query=Lucky+sushi+Re%C5%9Fitpa%C5%9Fa,+Re%C5%9Fitpa%C5%9Fa,+Do%C4%9Fanevler+Cd.+No:69,+34467+Sar%C4%B1yer/%C4%B0stanbul",
     
     // Working hours (Closing hours are after midnight into the next day)
     // opens/closes feed the per-branch OpeningHoursSpecification in
