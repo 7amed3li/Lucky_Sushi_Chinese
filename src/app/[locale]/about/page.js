@@ -132,7 +132,7 @@ export default function AboutPage() {
         <section className="container" style={{ paddingTop: 'var(--sp-10)' }}>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: 'var(--sp-8)',
             alignItems: 'center',
             marginBottom: 'var(--sp-12)'
@@ -205,7 +205,7 @@ export default function AboutPage() {
           {/* ── 3. Editorial Section: Wok Fire & Kitchen Art ── */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: 'var(--sp-8)',
             alignItems: 'center',
             marginBottom: 'var(--sp-12)'
@@ -323,7 +323,7 @@ export default function AboutPage() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))',
             gap: 'var(--sp-4)'
           }}>
             {[

@@ -361,7 +361,7 @@ export default function BranchModal() {
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))',
                     gap: '10px',
                     fontSize: '0.84rem',
                     color: 'var(--color-text-secondary, #625B57)',

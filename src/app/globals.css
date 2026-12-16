@@ -1829,7 +1829,7 @@ p {
 
 .home-features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: var(--sp-6);
 }
 
@@ -3675,7 +3675,7 @@ button.cart-drawer__row--prompt {
    ═══════════════════════════════════════════════════ */
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: var(--card-gap);
 }
 
@@ -4119,3 +4119,24 @@ button.cart-drawer__row--prompt {
 .cart-summary__meta{margin-top:14px;background:var(--color-surface);border:1px solid #EFE8DB;border-radius:14px;padding:14px;font-size:.88rem;line-height:1.6}
 .cart-summary__meta p{margin:0}
 @media (max-width:640px){.cart-drawer{width:100vw}.cart-steps{padding-inline:16px}}
+
+/* Responsive hardening 2026-12-16: hero CTAs visible above bottom bar, dish arrows never clipped */
+@media (max-width:640px){
+  .home-hero{min-height:auto;padding:20px var(--page-pad) 28px}
+  .home-hero__badge-wrap{margin-bottom:14px}
+  .home-hero__logo-box{padding:8px 14px}
+  .home-hero__logo-img{width:92px}
+  .home-hero__tag{margin-bottom:6px}
+  .home-hero__title{font-size:clamp(2.1rem,10vw,2.8rem);margin-bottom:10px}
+  .home-hero__sub{font-size:1rem;line-height:1.55;margin-bottom:18px}
+  .home-hero__cta-group{margin-bottom:0}
+  .dish-showcase__arena{width:100%}
+  .dish-showcase__plate-turntable{width:min(270px,calc(100vw - 64px));height:min(270px,calc(100vw - 64px))}
+  .dish-showcase__arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5}
+  .dish-showcase__arrow--prev{inset-inline-start:0}
+  .dish-showcase__arrow--next{inset-inline-end:0}
+  .dish-showcase__arrow:hover{transform:translateY(-50%) scale(1.08)}
+  .dish-showcase__arrow:active{transform:translateY(-50%) scale(.92)}
+}
+html,body{max-width:100%;overflow-x:clip}
+@media (max-width:640px){.home-stats-wrapper{margin-top:12px}}

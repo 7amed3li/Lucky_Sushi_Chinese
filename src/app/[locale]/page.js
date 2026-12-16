@@ -390,7 +390,7 @@ function HomeContent() {
             <h2 className="home-section-title">{tUI('visit_us_title')}</h2>
           </div>
 
-          <div className="home-visit-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--sp-4)' }}>
+          <div className="home-visit-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 'var(--sp-4)' }}>
             {restaurantInfo.branches.map((branch) => {
               const whatsappClean = branch.whatsapp.replace(/[^0-9]/g, '');
               const branchPhoneClean = branch.phone.replace(/[^0-9]/g, '');
