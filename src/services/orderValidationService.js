@@ -1,5 +1,11 @@
 import { menuItems } from '@/data/menuData';
 import trProducts from '@/i18n/messages/tr/products.json';
+import enProducts from '@/i18n/messages/en/products.json';
+import arProducts from '@/i18n/messages/ar/products.json';
+import ruProducts from '@/i18n/messages/ru/products.json';
+import zhProducts from '@/i18n/messages/zh/products.json';
+const PRODUCTS={tr:trProducts,en:enProducts,ar:arProducts,ru:ruProducts,zh:zhProducts};
+const L={tr:{order:'Yeni Sipariş',branch:'Şube',items:'Sipariş Kalemleri',sub:'Ara Toplam',pay:'Ödeme Yöntemi',total:'Genel Toplam',addr:'Teslimat Adresi'},en:{order:'New Order',branch:'Branch',items:'Order Items',sub:'Subtotal',pay:'Payment Method',total:'Grand Total',addr:'Delivery Address'},ar:{order:'طلب جديد',branch:'الفرع',items:'أصناف الطلب',sub:'المجموع الفرعي',pay:'طريقة الدفع',total:'المجموع الكلي',addr:'عنوان التوصيل'},ru:{order:'Новый заказ',branch:'Филиал',items:'Позиции заказа',sub:'Подытог',pay:'Способ оплаты',total:'Итого',addr:'Адрес доставки'},zh:{order:'新订单',branch:'分店',items:'订单菜品',sub:'小计',pay:'付款方式',total:'总计',addr:'送餐地址'}};
 import fallbackData from '@/data/deliveryZonesFallback.json';
 
 /**
@@ -45,13 +51,15 @@ export function buildWhatsAppOrderUrl({
   cartSubtotal,
   deliveryAddress,
   paymentMethod = 'Kapıda Nakit',
+  lang = 'tr',
 }) {
+  const l = L[lang] || L.tr;
   const branchName = branch ? branch.name_tr : 'Alibeyköy (Merkez)';
   const branchBadge = branch?.badge_tr ? ` (${branch.badge_tr})` : '';
 
-  let msg = `🍣 *Lucky Sushi & Chinese: Yeni Sipariş*\n`;
-  msg += `📍 *Şube:* ${branchName}${branchBadge}\n\n`;
-  msg += `📋 *Sipariş Kalemleri:*\n`;
+  let msg = `🍣 *Lucky Sushi & Chinese: ${l.order}*\n`;
+  msg += `📍 *${l.branch}:* ${branchName}${branchBadge}\n\n`;
+  msg += `📋 *${l.items}:*\n`;
 
   cart.forEach(({ item, quantity }) => {
     // Cart entries are persisted in localStorage, so older entries may not
@@ -65,7 +73,7 @@ export function buildWhatsAppOrderUrl({
     // Turkish products file is the right source; the old fallbacks stay
     // behind it for any id with no products entry.
     const trName =
-      trProducts[item.id]?.name ||
+      (PRODUCTS[lang]||trProducts)[item.id]?.name || trProducts[item.id]?.name ||
       item.name_tr ||
       catalogItem?.name_tr ||
       item.name ||
@@ -75,10 +83,9 @@ export function buildWhatsAppOrderUrl({
     msg += `• ${quantity}x ${trName}: ${itemTotal} ₺\n`;
   });
 
-  msg += `\n💵 *Ara Toplam:* ${cartSubtotal.toFixed(0)} ₺`;
-  msg += `\n🛵 *Teslimat Ücreti:* ÜCRETSİZ (0 ₺)`;
-  msg += `\n💳 *Ödeme Yöntemi:* ${paymentMethod}`;
-  msg += `\n💰 *Genel Toplam:* ${cartSubtotal.toFixed(0)} ₺\n`;
+  msg += `\n💵 *${l.sub}:* ${cartSubtotal.toFixed(0)} ₺`;
+  msg += `\n💳 *${l.pay}:* ${paymentMethod}`;
+  msg += `\n💰 *${l.total}:* ${cartSubtotal.toFixed(0)} ₺\n`;
 
   if (deliveryAddress) {
     // The district arrives as a slug (CartDrawer stores districtId, e.g.
@@ -93,7 +100,7 @@ export function buildWhatsAppOrderUrl({
     );
     const districtName = districtMatch ? districtMatch.name_tr : districtRaw;
 
-    msg += `\n🏠 *Teslimat Adresi:*`;
+    msg += `\n🏠 *${l.addr}:*`;
     if (deliveryAddress.name?.trim()) msg += `\n• İsim: ${deliveryAddress.name.trim()}`;
     if (deliveryAddress.phone?.trim()) msg += `\n• Telefon: ${deliveryAddress.phone.trim()}`;
     msg += `\n• Şehir: İstanbul`;

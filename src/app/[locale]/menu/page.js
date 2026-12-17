@@ -505,6 +505,7 @@ function MenuContent() {
             )}
           </div>
 
+          <p role="note" style={{textAlign:'center',fontSize:'0.85rem',fontWeight:600,margin:'8px 0 0'}}>{{tr:'Minimum paket servis tutarı: 500 ₺',en:'Minimum delivery order: 500 ₺',ar:'الحد الأدنى لطلب التوصيل: 500 ₺',ru:'Минимальная сумма доставки: 500 ₺',zh:'最低外送金额: 500 ₺'}[lang]||'Minimum delivery order: 500 ₺'}</p>
           {/* Quick Filters Row (All, Bestseller, Vegetarian, Cooked, Spicy) */}
           {!searchQuery && (
             <div className="lucky-filter-row">
@@ -515,7 +516,8 @@ function MenuContent() {
                   <button
                     key={filter.id}
                     type="button"
-                    onClick={() => handleFilterSelect(filter.id)}
+                    onClick={() => handleSelectFilter(filter.id)}
+                    aria-pressed={isActive}
                     className={`lucky-filter-pill ${isActive ? 'active' : ''}`}
                   >
                     <span>{filterName}</span>

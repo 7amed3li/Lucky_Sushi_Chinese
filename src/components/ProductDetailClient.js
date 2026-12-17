@@ -364,17 +364,17 @@ export default function ProductDetailClient({
               >
                 <div>
                   <LuFish style={{ fontSize: '1.2rem', color: 'var(--color-brand-primary)', margin: '0 auto 2px' }} />
-                  <div>100% Taze</div>
+                  <div>{{tr:'Taze hazırlanır',en:'Freshly prepared',ar:'يحضر طازجًا',ru:'Готовится свежим',zh:'现点现做'}[lang]||'Freshly prepared'}</div>
                 </div>
                 <div style={{ width: '1px', height: '24px', background: 'var(--color-border-light)' }} />
                 <div>
                   <FaMotorcycle style={{ fontSize: '1.2rem', color: 'var(--color-brand-primary)', margin: '0 auto 2px' }} />
-                  <div>04:00 AM Gece Servisi</div>
+                  <div>{{tr:'Alibeyköy 04:00, diğer şubeler 03:00',en:'Alibeyköy till 04:00, others till 03:00',ar:'أليبيكوي حتى 04:00 وباقي الفروع 03:00',ru:'Алибейкёй до 04:00, остальные до 03:00',zh:'Alibeyköy至04:00，其他分店至03:00'}[lang]||'Alibeyköy till 04:00'}</div>
                 </div>
                 <div style={{ width: '1px', height: '24px', background: 'var(--color-border-light)' }} />
                 <div>
                   <FaStar style={{ fontSize: '1.2rem', color: '#EAB308', margin: '0 auto 2px' }} />
-                  <div>4.9 / 5 Puan</div>
+                  <div>4.7 / 5 Google</div>
                 </div>
               </div>
             </div>

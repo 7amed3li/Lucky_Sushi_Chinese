@@ -4140,3 +4140,7 @@ button.cart-drawer__row--prompt {
 }
 html,body{max-width:100%;overflow-x:clip}
 @media (max-width:640px){.home-stats-wrapper{margin-top:12px}}
+
+@media (max-width:480px){.header__logo-text{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:0.72rem!important;line-height:1.05!important;max-width:118px}}
+@media (max-width:359px){.header__logo-text{display:none!important}}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}

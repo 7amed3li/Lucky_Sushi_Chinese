@@ -143,13 +143,6 @@ export default async function ProductPage({ params }) {
               "addressCountry": "TR"
             }
           }
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "840",
-          "bestRating": "5",
-          "worstRating": "1"
         }
       },
       {

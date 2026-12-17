@@ -49,7 +49,9 @@ export default function CartDrawer() {
   } = useCart();
 
   // Cart language state
-  const [cartLang, setCartLang] = useState('tr');
+  const [cartLang, setCartLang] = useState(lang || 'tr');
+  useEffect(() => { if (isCartOpen) setCartLang(lang || 'tr'); }, [isCartOpen, lang]);
+  useEffect(() => { const onKey=(e)=>{if(e.key==='Escape')setIsCartOpen(false)}; if(isCartOpen)window.addEventListener('keydown',onKey); return ()=>window.removeEventListener('keydown',onKey); }, [isCartOpen, setIsCartOpen]);
   const [isKvkkOpen, setIsKvkkOpen] = useState(false);
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
 
@@ -353,7 +355,8 @@ export default function CartDrawer() {
       cart,
       cartSubtotal,
       deliveryAddress,
-      paymentMethod: paymentMethod === 'card' ? 'Kapıda Kart' : 'Kapıda Nakit',
+      paymentMethod: paymentMethod === 'card' ? ({tr:'Kapıda Kart',en:'Card on delivery',ar:'بطاقة عند الاستلام',ru:'Картой при получении',zh:'货到刷卡'}[cartLang]) : ({tr:'Kapıda Nakit',en:'Cash on delivery',ar:'نقدًا عند الاستلام',ru:'Наличными при получении',zh:'货到现金'}[cartLang]),
+      lang: cartLang,
     });
 
     window.open(url, '_blank');
