@@ -1,4 +1,11 @@
 import { restaurantInfo, menuItems } from '@/data/menuData';
+import trProducts from '@/i18n/messages/tr/products.json';
+import enProducts from '@/i18n/messages/en/products.json';
+import arProducts from '@/i18n/messages/ar/products.json';
+import ruProducts from '@/i18n/messages/ru/products.json';
+import zhProducts from '@/i18n/messages/zh/products.json';
+
+const PRODUCTS_BY_LOCALE = { tr: trProducts, en: enProducts, ar: arProducts, ru: ruProducts, zh: zhProducts };
 
 /**
  * Price lookup for the Menu JSON-LD. Prices are NEVER hardcoded in the
@@ -122,6 +129,16 @@ export function generateBreadcrumbJsonLd(items) {
   };
 }
 
+function localizedMenuItem(locale, id, fallback) {
+  const product = PRODUCTS_BY_LOCALE[locale]?.[id] || PRODUCTS_BY_LOCALE.tr[id] || {};
+  return {
+    '@type': 'MenuItem',
+    name: product.name || id,
+    description: product.description || '',
+    offers: { '@type': 'Offer', price: menuPrice(id, fallback), priceCurrency: 'TRY' },
+  };
+}
+
 /**
  * Generate Menu JSON-LD structured data with representative signature categories and items.
  */
@@ -134,78 +151,33 @@ export function generateMenuJsonLd(locale = 'tr') {
       '@type': 'MenuSection',
       name: locale === 'ar' ? 'أطقم السوشي' : locale === 'en' ? 'Sushi Set Menus' : locale === 'ru' ? 'Сеты суши' : locale === 'zh' ? '寿司套餐' : 'Sushi Set Menüler',
       hasMenuItem: [
-        {
-          '@type': 'MenuItem',
-          name: 'Canada Set (32 Pcs)',
-          description: 'Philadelphia roll, California roll, Kappa maki, Avocado maki',
-          offers: { '@type': 'Offer', price: menuPrice('set-canada', '1300'), priceCurrency: 'TRY' },
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Combo Crunchy Set (24 Pcs)',
-          description: 'Crispy crunchy ebi ten, crispy crunchy philadelphia, crispy crunchy california',
-          offers: { '@type': 'Offer', price: menuPrice('set-combo-crunchy', '1350'), priceCurrency: 'TRY' },
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Salmon Lovers Set (40 Pcs)',
-          description: 'Special 40-piece sushi set for salmon lovers',
-          offers: { '@type': 'Offer', price: menuPrice('set-salmon-lovers', '1999'), priceCurrency: 'TRY' },
-        },
+        localizedMenuItem(locale, 'set-canada', '1300'),
+        localizedMenuItem(locale, 'set-combo-crunchy', '1350'),
+        localizedMenuItem(locale, 'set-salmon-lovers', '1999'),
       ],
     },
     {
       '@type': 'MenuSection',
       name: locale === 'ar' ? 'الرامن والشوربات' : locale === 'en' ? 'Soups & Ramen' : locale === 'ru' ? 'Супы и рамен' : locale === 'zh' ? '汤与拉面' : 'Çorba & Ramen',
       hasMenuItem: [
-        {
-          '@type': 'MenuItem',
-          name: 'Tavuklu Ramen',
-          description: 'Tavuk eti, taze ramen eriştesi, haşlanmış yumurta, soya filizi, yeşil soğan, özel Asya et suyu',
-          offers: { '@type': 'Offer', price: menuPrice('soup-tavuklu-ramen', '475'), priceCurrency: 'TRY' },
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Karidesli Ramen',
-          description: 'Taze karides, ramen eriştesi, haşlanmış yumurta, mantar, özel Asya deniz mahsulü suyu',
-          offers: { '@type': 'Offer', price: menuPrice('soup-karides-ramen', '499'), priceCurrency: 'TRY' },
-        },
+        localizedMenuItem(locale, 'soup-tavuklu-ramen', '475'),
+        localizedMenuItem(locale, 'soup-karides-ramen', '499'),
       ],
     },
     {
       '@type': 'MenuSection',
       name: locale === 'ar' ? 'أطباق الووك والنودلز' : locale === 'en' ? 'Wok & Noodles' : locale === 'ru' ? 'Вок и лапша' : locale === 'zh' ? '炒面与炒锅' : 'Noodle & Wok',
       hasMenuItem: [
-        {
-          '@type': 'MenuItem',
-          name: 'Sebzeli Noodle',
-          description: 'Özel Asya sebzeleri, soya sosu ve wok ateşinde pişirilmiş erişte',
-          offers: { '@type': 'Offer', price: menuPrice('noodle-sebzeli', '425'), priceCurrency: 'TRY' },
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Dana Etli Udon',
-          description: 'Kalın Japon udon eriştesi, jülyen dana eti, mevsim sebzeleri, teriyaki sos',
-          offers: { '@type': 'Offer', price: menuPrice('udon-etli', '549'), priceCurrency: 'TRY' },
-        },
+        localizedMenuItem(locale, 'noodle-sebzeli', '425'),
+        localizedMenuItem(locale, 'udon-etli', '549'),
       ],
     },
     {
       '@type': 'MenuSection',
       name: locale === 'ar' ? 'المطبخ الصيني' : locale === 'en' ? 'Chinese Favorites' : locale === 'ru' ? 'Китайская кухня' : locale === 'zh' ? '中式热炒' : 'Çin Sıcak Yemekleri',
       hasMenuItem: [
-        {
-          '@type': 'MenuItem',
-          name: 'General Tso Tavuk',
-          description: 'Özel tatlı-acı soslu çıtır tavuk parçaları, susam ve pilav ile',
-          offers: { '@type': 'Offer', price: menuPrice('chicken-general-tso', '499'), priceCurrency: 'TRY' },
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Tatlı Ekşi Soslu Tavuk',
-          description: 'Ananas, renkli biberler ve klasik tatlı ekşi sos ile çıtır tavuk',
-          offers: { '@type': 'Offer', price: menuPrice('chicken-tatli-eksi', '499'), priceCurrency: 'TRY' },
-        },
+        localizedMenuItem(locale, 'chicken-general-tso', '499'),
+        localizedMenuItem(locale, 'chicken-tatli-eksi', '499'),
       ],
     },
   ];
@@ -213,7 +185,7 @@ export function generateMenuJsonLd(locale = 'tr') {
   return {
     '@context': 'https://schema.org',
     '@type': 'Menu',
-    name: locale === 'ar' ? 'قائمة طعام لاكي سوشي صيني' : locale === 'en' ? 'Lucky Sushi & Chinese Menu' : 'Lucky Sushi & Chinese Menü',
+    name: { tr: 'Lucky Sushi & Chinese Menü', en: 'Lucky Sushi & Chinese Menu', ar: 'قائمة طعام لاكي سوشي صيني', ru: 'Меню Lucky Sushi & Chinese', zh: 'Lucky Sushi & Chinese 菜单' }[locale] || 'Lucky Sushi & Chinese Menü',
     url: menuUrl,
     inLanguage: locale,
     hasMenuSection: sections,

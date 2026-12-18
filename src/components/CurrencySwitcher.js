@@ -8,7 +8,7 @@ import { FaCheck } from 'react-icons/fa6';
 
 export default function CurrencySwitcher() {
   const { currency, changeCurrency, currencies } = useCurrency();
-  const { tUI } = useLang();
+  const { lang, tUI } = useLang();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -65,7 +65,7 @@ export default function CurrencySwitcher() {
       {isOpen && (
         <div className="header__currency-menu" role="menu">
           <div className="header__currency-header">
-            Döviz / Currency
+            {({ tr: 'Para Birimi', en: 'Currency', ar: 'العملة', ru: 'Валюта', zh: '货币' }[lang] || 'Currency')}
           </div>
           <div className="header__currency-list">
             {currencies.map((c) => {

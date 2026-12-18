@@ -1971,34 +1971,34 @@ export const menuItems = [
 
 // ── Categories ──────────────────────────────────
 export const menuCategories = [
-  { id: "sushi-sets",      label_tr: "Sushi Setler",      label_en: "Sushi Sets",       label_ar: "طقم السوشي",       label_zh: "寿司套餐",  icon: <FaGift /> },
-  { id: "special-rolls",   label_tr: "Special Rolls",     label_en: "Special Rolls",    label_ar: "رولات خاصة",      label_zh: "特色卷",    icon: <GiSushis /> },
-  { id: "crunchy-cooked",  label_tr: "Crunchy & Pişmiş",  label_en: "Crunchy & Cooked", label_ar: "كرانشي ومطهو",    label_zh: "脆皮熟食",  icon: <FaFire /> },
-  { id: "maki",            label_tr: "Magic Maki",        label_en: "Magic Maki",       label_ar: "ماجيك ماكي",      label_zh: "花式卷",    icon: <GiChopsticks /> },
-  { id: "nigiri-sashimi",  label_tr: "Nigiri & Sashimi",  label_en: "Nigiri & Sashimi", label_ar: "نيغيري وساشيمي",  label_zh: "握寿司刺身",icon: <FaFish /> },
-  { id: "bento-sets",      label_tr: "Bento Menüler",     label_en: "Bento Sets",       label_ar: "طقم البينتو",      label_zh: "便当套餐",  icon: <FaBox /> },
-  { id: "poke-bowls",      label_tr: "Poke Bowls",        label_en: "Poke Bowls",       label_ar: "بوكي بول",        label_zh: "波奇碗",    icon: <FaBowlFood /> },
-  { id: "ramen-soups",     label_tr: "Çorba & Ramen",     label_en: "Ramen & Soups",    label_ar: "رامن وحساء",      label_zh: "拉面汤品",  icon: <GiNoodles /> },
-  { id: "noodles-udon",    label_tr: "Noodle & Udon",     label_en: "Noodles & Udon",   label_ar: "نودلز وأودون",    label_zh: "面条乌冬",  icon: <FaBowlRice /> },
-  { id: "meat-chicken",    label_tr: "Et & Tavuk",        label_en: "Meat & Chicken",   label_ar: "لحوم ودجاج",      label_zh: "肉类鸡肉",  icon: <FaUtensils /> },
-  { id: "seafood",         label_tr: "Deniz Ürünleri",    label_en: "Seafood",          label_ar: "مأكولات بحرية",   label_zh: "海鲜",      icon: <FaShrimp /> },
-  { id: "starters",        label_tr: "Başlangıçlar",      label_en: "Starters",         label_ar: "المقبلات",        label_zh: "前菜",      icon: <GiDumpling /> },
-  { id: "rice-salads",     label_tr: "Pilav & Salatalar", label_en: "Rice & Salads",    label_ar: "أرز وسلطات",      label_zh: "米饭沙拉",  icon: <FaLeaf /> },
-  { id: "desserts",        label_tr: "Tatlılar",          label_en: "Desserts",         label_ar: "الحلويات",        label_zh: "甜点",      icon: <FaCakeCandles /> },
-  { id: "drinks",          label_tr: "İçecekler",         label_en: "Drinks",           label_ar: "المشروبات",       label_zh: "饮料",      icon: <FaGlassWater /> },
-  { id: "sauces",          label_tr: "Soslar",            label_en: "Sauces & Extras",  label_ar: "صوصات وإضافات",   label_zh: "酱料",      icon: <FaPepperHot /> },
+  { id: "sushi-sets",      label_tr: "Sushi Setler",      label_en: "Sushi Sets",       label_ar: "طقم السوشي",       label_ru: "Сеты суши", label_zh: "寿司套餐",  icon: <FaGift /> },
+  { id: "special-rolls",   label_tr: "Special Rolls",     label_en: "Special Rolls",    label_ar: "رولات خاصة",      label_ru: "Специальные роллы", label_zh: "特色卷",    icon: <GiSushis /> },
+  { id: "crunchy-cooked",  label_tr: "Crunchy & Pişmiş",  label_en: "Crunchy & Cooked", label_ar: "كرانشي ومطهو",    label_ru: "Хрустящие и приготовленные", label_zh: "脆皮熟食",  icon: <FaFire /> },
+  { id: "maki",            label_tr: "Magic Maki",        label_en: "Magic Maki",       label_ar: "ماجيك ماكي",      label_ru: "Маки", label_zh: "花式卷",    icon: <GiChopsticks /> },
+  { id: "nigiri-sashimi",  label_tr: "Nigiri & Sashimi",  label_en: "Nigiri & Sashimi", label_ar: "نيغيري وساشيمي",  label_ru: "Нигири и сашими", label_zh: "握寿司刺身",icon: <FaFish /> },
+  { id: "bento-sets",      label_tr: "Bento Menüler",     label_en: "Bento Sets",       label_ar: "طقم البينتو",      label_ru: "Бенто-сеты", label_zh: "便当套餐",  icon: <FaBox /> },
+  { id: "poke-bowls",      label_tr: "Poke Bowls",        label_en: "Poke Bowls",       label_ar: "بوكي بول",        label_ru: "Поке-боулы", label_zh: "波奇碗",    icon: <FaBowlFood /> },
+  { id: "ramen-soups",     label_tr: "Çorba & Ramen",     label_en: "Ramen & Soups",    label_ar: "رامن وحساء",      label_ru: "Рамен и супы", label_zh: "拉面汤品",  icon: <GiNoodles /> },
+  { id: "noodles-udon",    label_tr: "Noodle & Udon",     label_en: "Noodles & Udon",   label_ar: "نودلز وأودون",    label_ru: "Лапша и удон", label_zh: "面条乌冬",  icon: <FaBowlRice /> },
+  { id: "meat-chicken",    label_tr: "Et & Tavuk",        label_en: "Meat & Chicken",   label_ar: "لحوم ودجاج",      label_ru: "Мясо и курица", label_zh: "肉类鸡肉",  icon: <FaUtensils /> },
+  { id: "seafood",         label_tr: "Deniz Ürünleri",    label_en: "Seafood",          label_ar: "مأكولات بحرية",   label_ru: "Морепродукты", label_zh: "海鲜",      icon: <FaShrimp /> },
+  { id: "starters",        label_tr: "Başlangıçlar",      label_en: "Starters",         label_ar: "المقبلات",        label_ru: "Закуски", label_zh: "前菜",      icon: <GiDumpling /> },
+  { id: "rice-salads",     label_tr: "Pilav & Salatalar", label_en: "Rice & Salads",    label_ar: "أرز وسلطات",      label_ru: "Рис и салаты", label_zh: "米饭沙拉",  icon: <FaLeaf /> },
+  { id: "desserts",        label_tr: "Tatlılar",          label_en: "Desserts",         label_ar: "الحلويات",        label_ru: "Десерты", label_zh: "甜点",      icon: <FaCakeCandles /> },
+  { id: "drinks",          label_tr: "İçecekler",         label_en: "Drinks",           label_ar: "المشروبات",       label_ru: "Напитки", label_zh: "饮料",      icon: <FaGlassWater /> },
+  { id: "sauces",          label_tr: "Soslar",            label_en: "Sauces & Extras",  label_ar: "صوصات وإضافات",   label_ru: "Соусы и добавки", label_zh: "酱料",      icon: <FaPepperHot /> },
 ];
 
 // ── Quick Filter Chips ────────────────────────
 export const quickFilters = [
-  { id: "all",               label_tr: "Tümü",            label_en: "All",               label_ar: "الكل",            label_zh: "全部",     icon: <FaStar /> },
-  { id: "bestseller",        label_tr: "Çok Satanlar",    label_en: "Best Sellers",      label_ar: "الأكثر مبيعًا",   label_zh: "热卖",      icon: <FaFire /> },
-  { id: "sharing",           label_tr: "Paylaşım",        label_en: "Sharing Sets",      label_ar: "أطباق مشتركة",   label_zh: "分享套餐",  icon: <FaGift /> },
-  { id: "cooked",            label_tr: "Pişmiş",          label_en: "Cooked & Crunchy",  label_ar: "مطهو ومقرمش",    label_zh: "熟食脆皮",  icon: <FaSun /> },
-  { id: "beginner-friendly", label_tr: "Başlangıç",       label_en: "Beginner Friendly", label_ar: "للمبتدئين",       label_zh: "新手友好",  icon: <FaThumbsUp /> },
-  { id: "vegetarian",        label_tr: "Vejetaryen",      label_en: "Vegetarian",        label_ar: "نباتي",           label_zh: "素食",      icon: <FaLeaf /> },
-  { id: "chinese-favorites", label_tr: "Çin Mutfağı",     label_en: "Chinese Favorites", label_ar: "المفضلة الصينية", label_zh: "中式菜肴",  icon: <FaBoxOpen /> },
-  { id: "spicy",             label_tr: "Acılı",           label_en: "Spicy",             label_ar: "حار",             label_zh: "辣",        icon: <FaPepperHot /> },
+  { id: "all",               label_tr: "Tümü",            label_en: "All",               label_ar: "الكل",            label_ru: "Все", label_zh: "全部",     icon: <FaStar /> },
+  { id: "bestseller",        label_tr: "Çok Satanlar",    label_en: "Best Sellers",      label_ar: "الأكثر مبيعًا",   label_ru: "Хиты продаж", label_zh: "热卖",      icon: <FaFire /> },
+  { id: "sharing",           label_tr: "Paylaşım",        label_en: "Sharing Sets",      label_ar: "أطباق مشتركة",   label_ru: "Сеты для компании", label_zh: "分享套餐",  icon: <FaGift /> },
+  { id: "cooked",            label_tr: "Pişmiş",          label_en: "Cooked & Crunchy",  label_ar: "مطهو ومقرمش",    label_ru: "Приготовленные и хрустящие", label_zh: "熟食脆皮",  icon: <FaSun /> },
+  { id: "beginner-friendly", label_tr: "Başlangıç",       label_en: "Beginner Friendly", label_ar: "للمبتدئين",       label_ru: "Для новичков", label_zh: "新手友好",  icon: <FaThumbsUp /> },
+  { id: "vegetarian",        label_tr: "Vejetaryen",      label_en: "Vegetarian",        label_ar: "نباتي",           label_ru: "Вегетарианские", label_zh: "素食",      icon: <FaLeaf /> },
+  { id: "chinese-favorites", label_tr: "Çin Mutfağı",     label_en: "Chinese Favorites", label_ar: "المفضلة الصينية", label_ru: "Китайская кухня", label_zh: "中式菜肴",  icon: <FaBoxOpen /> },
+  { id: "spicy",             label_tr: "Acılı",           label_en: "Spicy",             label_ar: "حار",             label_ru: "Острые", label_zh: "辣",        icon: <FaPepperHot /> },
 ];
 
 // ── Restaurant Info ───────────────────────────

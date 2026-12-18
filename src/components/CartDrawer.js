@@ -430,7 +430,7 @@ export default function CartDrawer() {
                 onClick={() => setCartLang('tr')}
               >
                 <SvgFlag code="tr" size={15} />
-                <span>Garson Modu (Türkçe)</span>
+                <span>{{ tr: 'Garson Modu', en: 'Waiter Mode (Turkish)', ar: 'وضع النادل (بالتركية)', ru: 'Режим официанта (турецкий)', zh: '服务员模式（土耳其语）' }[lang] || 'Waiter Mode (Turkish)'}</span>
               </button>
 
               <button

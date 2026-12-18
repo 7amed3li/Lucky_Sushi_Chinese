@@ -123,7 +123,7 @@ export const branchesData = [
     coverage_en: "Zeytinburnu, Bakırköy, Fatih, Topkapı & surroundings",
     coverage_ar: "زيتون بورنو، باكركوي، الفاتح، توبكابي والمناطق المجاورة",
     coverage_ru: "Зейтинбурну, Бакыркёй, Фатих, Топкапы и окрестности",
-    coverage_zh: "宰廷布尔努、巴克尔柯伊、法蒂赫及周边",
+    coverage_zh: "宰廷布尔努、巴克尔柯伊、法蒂赫、托普卡帕及周边",
     
     image: "/images/bento-1.webp",
     imageType: "menu-dish",
@@ -182,7 +182,7 @@ export const branchesData = [
     coverage_en: "Sarıyer, Reşitpaşa, Maslak, İstinye, Beşiktaş & surroundings",
     coverage_ar: "ساريير، ريشيت باشا، مسلك، إستينيا، بشكتاش والمناطق المجاورة",
     coverage_ru: "Сарыер, Решитпаша, Маслак, Истинье, Бешикташ и окрестности",
-    coverage_zh: "萨勒耶尔、赖希特帕夏、马斯拉克、伊斯廷耶及周边",
+    coverage_zh: "萨勒耶尔、赖希特帕夏、马斯拉克、伊斯廷耶、贝西克塔什及周边",
     
     image: "/images/lucky-set.webp",
     imageType: "menu-dish",

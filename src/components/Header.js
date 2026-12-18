@@ -299,7 +299,7 @@ export default function Header() {
 
         {/* Mobile Branch Selector */}
         <div className="mobile-drawer__section-title">
-          {lang === 'ar' ? 'الفرع المحدد للطلب' : lang === 'tr' ? 'Sipariş Şubesi' : 'Ordering Branch'}
+          {{ tr: 'Sipariş Şubesi', en: 'Ordering Branch', ar: 'الفرع المحدد للطلب', ru: 'Филиал заказа', zh: '订餐分店' }[lang] || 'Ordering Branch'}
         </div>
         <div style={{ padding: '0 4px', marginBottom: '14px' }}>
           <button
@@ -327,7 +327,7 @@ export default function Header() {
               <FaLocationDot size={16} aria-hidden="true" />
               <div>
                 <div style={{ fontWeight: 700, color: selectedBranch ? '#4ade80' : '#F6F1E8' }}>
-                  {selectedBranch ? (selectedBranch[`name_${lang}`] || selectedBranch.name_tr) : (lang === 'ar' ? 'يرجى اختيار الفرع' : lang === 'tr' ? 'Lütfen Şube Seçin' : 'Select Branch')}
+                  {selectedBranch ? (selectedBranch[`name_${lang}`] || selectedBranch.name_tr) : ({ tr: 'Lütfen Şube Seçin', en: 'Select Branch', ar: 'يرجى اختيار الفرع', ru: 'Выберите филиал', zh: '请选择分店' }[lang] || 'Select Branch')}
                 </div>
                 {selectedBranch && (
                   <div style={{ fontSize: '0.72rem', opacity: 0.8, color: 'var(--mist-beige)' }}>
@@ -337,7 +337,7 @@ export default function Header() {
               </div>
             </div>
             <span style={{ fontSize: '0.76rem', color: 'var(--color-accent, #D4A373)', textDecoration: 'underline', fontWeight: 600 }}>
-              {lang === 'ar' ? 'تعديل' : lang === 'tr' ? 'Değiştir' : 'Change'}
+              {{ tr: 'Değiştir', en: 'Change', ar: 'تعديل', ru: 'Изменить', zh: '修改' }[lang] || 'Change'}
             </span>
           </button>
         </div>
@@ -368,7 +368,7 @@ export default function Header() {
 
                 {/* Mobile Currency Switcher */}
         <div className="mobile-drawer__section-title">
-          Döviz / Currency
+          {({ tr: 'Para Birimi', en: 'Currency', ar: 'العملة', ru: 'Валюта', zh: '货币' }[lang] || 'Currency')}
         </div>
         <div className="mobile-drawer__lang-grid">
           {currencies.map((c) => {

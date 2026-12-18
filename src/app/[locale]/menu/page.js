@@ -460,7 +460,7 @@ function MenuContent() {
                           {catImg ? (
                             <Image
                               src={catImg}
-                              alt=""
+                              alt={catName}
                               fill
                               sizes="54px"
                               style={{ objectFit: 'cover' }}

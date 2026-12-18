@@ -1,5 +1,11 @@
 import Link from 'next/link';
 
+export const metadata = {
+  title: { absolute: 'Sayfa Bulunamadı | Lucky Sushi & Chinese' },
+  robots: { index: false, follow: false },
+  alternates: { canonical: null },
+};
+
 export default function GlobalNotFound() {
   return (
     <html lang="tr">

@@ -5,6 +5,17 @@ import Header from '@/components/Header';
 import { useLang } from '@/context/LangContext';
 import { GiSushis } from 'react-icons/gi';
 
+const NOT_FOUND_TITLES = { tr: 'Sayfa Bulunamadı', en: 'Page Not Found', ar: 'الصفحة غير موجودة', ru: 'Страница не найдена', zh: '页面未找到' };
+
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+  return {
+    title: { absolute: `${NOT_FOUND_TITLES[locale] || NOT_FOUND_TITLES.tr} | Lucky Sushi & Chinese` },
+    robots: { index: false, follow: false },
+    alternates: { canonical: null },
+  };
+}
+
 export default function NotFound() {
   const { lang, dir } = useLang();
 

@@ -35,15 +35,15 @@ const HOMEPAGE_META = {
   },
   ar: {
     title: "لاكي سوشي أليبيكوي: سوشي حتى 04:00 فجرًا · إسطنبول",
-    description: "أشهى أطقم السوشي الطازجة، ونودلز الووك الساخنة والرامن في إسطنبول (أيوب سلطان، أليبي كوي). مفتوح حتى 04:00 فجراً. توصيل واستلام مباشر.",
+    description: "أشهى أطقم السوشي الطازجة، ونودلز الووك الساخنة والرامن في إسطنبول. أليبي كوي حتى 04:00 فجرًا، ومطبخا زيتون بورنو ورشيت باشا حتى 03:00 فجرًا. توصيل واستلام مباشر.",
   },
   ru: {
     title: "Lucky Sushi Алибейкёй: суши до 04:00 · Стамбул",
-    description: "Свежие сеты суши, горячая лапша вок и сытный рамен в Стамбуле (Эйюпсултан, Алибейкёй). Открыто до 04:00 утра. Доставка и самовывоз.",
+    description: "Свежие сеты суши, горячая лапша вок и сытный рамен в Стамбуле. Алибейкёй открыт до 04:00, кухни Зейтинбурну и Решитпаши до 03:00. Доставка и самовывоз.",
   },
   zh: {
     title: "幸运寿司 Alibeyköy：寿司营业至凌晨04:00 · 伊斯坦布尔",
-    description: "新鲜三文鱼寿司组合、经典镬气炒面及暖心拉面。伊斯坦布尔埃于普苏丹，营业至凌晨04:00，支持外送与自提。",
+    description: "新鲜寿司套餐、镬气炒面与暖心拉面。伊斯坦布尔阿里贝科伊营业至凌晨04:00，宰廷布尔努与赖希特帕夏厨房营业至凌晨03:00，支持外送与自提。",
   },
 };
 
@@ -97,7 +97,7 @@ export default async function LocaleLayout({ children, params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd) }}
       />
-      <a href="#main-content" className="skip-link">Skip to content</a>
+      <a href="#main-content" className="skip-link">{messages.ui.skip_to_content}</a>
       <BranchProvider>
         <CurrencyProvider>
           <CartProvider>
