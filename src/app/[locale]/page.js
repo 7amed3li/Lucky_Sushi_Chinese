@@ -210,6 +210,7 @@ function HomeContent() {
                 <span>{tUI('home_hero_branches_cta')}</span>
               </Link>
             </div>
+            <p role="note" style={{marginTop:'14px',fontSize:'0.9rem',fontWeight:600,color:'rgba(255,255,255,0.88)'}}>{{tr:'Minimum paket servis tutarı: 500 ₺',en:'Minimum delivery order: 500 ₺',ar:'الحد الأدنى لطلب التوصيل: 500 ₺',ru:'Минимальная сумма доставки: 500 ₺',zh:'最低外送金额: 500 ₺'}[lang]||'Minimum delivery order: 500 ₺'}</p>
           </div>
         </section>
 

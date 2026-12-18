@@ -38,6 +38,8 @@ const nextConfig = {
       { source: '/siparis', destination: '/menu', permanent: true },
       { source: '/order', destination: '/en/menu', permanent: true },
       { source: '/iletisim', destination: '/contact', permanent: true },
+      { source: '/hakkimizda', destination: '/about', permanent: true },
+      { source: '/about-us', destination: '/en/about', permanent: true },
       { source: '/contact-us', destination: '/en/contact', permanent: true },
       {
         source: '/sitemap_index.xml',

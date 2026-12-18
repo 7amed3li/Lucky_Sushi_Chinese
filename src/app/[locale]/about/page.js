@@ -195,7 +195,7 @@ export default function AboutPage() {
                   <div style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>{l('statDishes')}</div>
                 </div>
                 <div>
-                  <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: 'var(--color-brand-primary)', fontWeight: 700 }}>1,007</div>
+                  <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: 'var(--color-brand-primary)', fontWeight: 700 }}>{lang === 'tr' ? '1.007' : '1,007'}</div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--color-text-secondary)' }}>{l('statReviews')}</div>
                 </div>
               </div>
