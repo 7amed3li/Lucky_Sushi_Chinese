@@ -54,6 +54,7 @@ export default function NotFound() {
 
   return (
     <>
+      <title>{`${l('title')} | Lucky Sushi & Chinese`}</title>
       <Header />
       <main
         id="main-content"
