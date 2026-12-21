@@ -75,6 +75,12 @@ const nextConfig = {
         { source: `/${locale}/iletisim/`, destination: `/${locale}/contact`, permanent: true },
         { source: `/${locale}/subeler/`, destination: `/${locale}/branches`, permanent: true },
       ]),
+      // Cycle 194: uppercase and trailing-slash canonical 308s
+      ...['/menu/','/branches/','/about/','/contact/','/kvkk/'].map((source) => ({ source, destination: source.slice(0,-1), permanent: true })),
+      ...['en','ar','ru','zh'].flatMap((locale) => [
+        { source: `/${locale}/`, destination: `/${locale}`, permanent: true },
+        ...['menu','branches','about','contact','kvkk'].map((p) => ({ source: `/${locale}/${p}/`, destination: `/${locale}/${p}`, permanent: true })),
+      ]),
       {
         source: '/sitemap_index.xml',
         destination: '/sitemap.xml',

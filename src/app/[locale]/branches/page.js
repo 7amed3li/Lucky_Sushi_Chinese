@@ -179,6 +179,7 @@ export default function BranchesPage() {
             }}>
               {l('subtitle')}
             </p>
+            <p role="note" style={{textAlign:'center',fontSize:'0.9rem',fontWeight:600,margin:'10px auto 0'}}>{{tr:'Minimum paket servis tutarı: 500 ₺',en:'Minimum delivery order: 500 ₺',ar:'الحد الأدنى لطلب التوصيل: 500 ₺',ru:'Минимальная сумма доставки: 500 ₺',zh:'最低外送金额: 500 ₺'}[lang]||'Minimum delivery order: 500 ₺'}</p>
           </div>
         </section>
 

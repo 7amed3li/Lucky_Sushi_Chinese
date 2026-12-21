@@ -16,7 +16,7 @@ export default function sitemap() {
   // - /tasarim-gelistirme is intentionally NOT listed: it is Hamed's
   //   developer case-study page about building this site, not a customer
   //   page, and its layout also carries robots noindex.
-  const LAST_SHARED_CHANGE = new Date('2026-12-18T00:00:00.000Z');
+  const LAST_SHARED_CHANGE = new Date('2026-12-22T00:00:00.000Z');
 
   const pages = [
     { path: '', changeFrequency: 'weekly', priority: 1.0, lastModified: LAST_SHARED_CHANGE },

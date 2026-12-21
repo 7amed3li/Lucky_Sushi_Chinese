@@ -244,20 +244,15 @@ function HomeContent() {
           <div className="home-marquee-track">
             {[...Array(3)].map((_, i) => (
               <div key={i} className="home-marquee-item">
-                <GiSushis />
-                <span>PREMIUM SUSHI</span>
-                <LuFlame />
-                <span>HOT WOK & RAMEN</span>
-                <LuMoon />
-                <span>OPEN UNTIL 04:00</span>
-                <FaStar />
-                <span>GOOD FOOD · GOOD FORTUNE</span>
-                <LuFish />
-                <span>FRESH EVERY DAY</span>
-                <GiChopsticks />
-                <span>LUCKY SUSHI & CHINESE</span>
-                <FaMotorcycle />
-                <span>LATE NIGHT ASIAN FLAVORS</span>
+                {(() => { const mq = {tr:['SUSHI & ÇİN MUTFAĞI','SICAK WOK & RAMEN',"ALİBEYKÖY 04:00'E KADAR AÇIK",'İYİ YEMEK · İYİ ŞANS','HER GÜN TAZE','LUCKY SUSHI & CHINESE','GECE ASYA LEZZETLERİ'],en:['SUSHI & CHINESE','HOT WOK & RAMEN','ALIBEYKÖY OPEN UNTIL 04:00','GOOD FOOD · GOOD FORTUNE','FRESH EVERY DAY','LUCKY SUSHI & CHINESE','LATE NIGHT ASIAN FLAVORS'],ar:['سوشي ومطبخ صيني','ووك ورامن ساخن','أليبيكوي مفتوح حتى 04:00','طعام طيب · حظ طيب','طازج كل يوم','لاكي سوشي صيني','نكهات آسيوية ليلية'],ru:['СУШИ И КИТАЙСКАЯ КУХНЯ','ГОРЯЧИЙ ВОК И РАМЕН','АЛИБЕЙКЁЙ ОТКРЫТ ДО 04:00','ВКУСНАЯ ЕДА · УДАЧА','СВЕЖЕЕ КАЖДЫЙ ДЕНЬ','LUCKY SUSHI & CHINESE','НОЧНЫЕ АЗИАТСКИЕ ВКУСЫ'],zh:['寿司与中餐','热炒面与拉面','ALIBEYKÖY 营业至凌晨04:00','美食 · 好运','每日新鲜','LUCKY SUSHI & CHINESE','深夜亚洲风味']}[lang]||[]; return (<>
+                <GiSushis /><span>{mq[0]}</span>
+                <LuFlame /><span>{mq[1]}</span>
+                <LuMoon /><span>{mq[2]}</span>
+                <FaStar /><span>{mq[3]}</span>
+                <LuFish /><span>{mq[4]}</span>
+                <GiChopsticks /><span>{mq[5]}</span>
+                <FaMotorcycle /><span>{mq[6]}</span>
+                </>); })()}
               </div>
             ))}
           </div>

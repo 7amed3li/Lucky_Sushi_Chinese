@@ -36,6 +36,11 @@ export default function proxy(request) {
   let decodedPath = pathname;
   try { decodedPath = decodeURIComponent(pathname); } catch {}
   const legacyPath = decodedPath.length > 1 ? decodedPath.replace(/\/+$/, '') : decodedPath;
+  // Cycle 194: uppercase canonical 308 (config redirects match case-insensitively, so do it here)
+  const lowerPath = decodedPath.toLowerCase();
+  if (decodedPath !== lowerPath && /^\/(?:(en|ar|ru|zh)\/)?(menu|branches|about|contact|kvkk)(\/|$)/.test(lowerPath)) {
+    return NextResponse.redirect(new URL(lowerPath.replace(/\/+$/, ''), request.url), 308);
+  }
   const legacyTarget = LEGACY_REDIRECTS.get(legacyPath);
   if (legacyTarget) {
     return NextResponse.redirect(new URL(legacyTarget, request.url), 308);
