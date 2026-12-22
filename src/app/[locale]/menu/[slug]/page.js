@@ -57,7 +57,7 @@ export async function generateMetadata({ params }) {
     tr: `İstanbul'da ${name} lezzeti Lucky Sushi & Chinese'de! Taze Norveç somonu, özel sushi pirinci ve usta dokunuşlarla günlük hazırlanır. ${description || ''} Alibeyköy gece 04:00'e, diğer mutfaklar 03:00'e kadar paket servis.`,
     en: `Craving ${name} in Istanbul? Handcrafted with fresh ingredients and authentic Asian techniques at Lucky Sushi & Chinese. ${description || ''} Alibeyköy delivery until 04:00 AM, other kitchens until 03:00.`,
     ru: `Попробуйте ${name} в Стамбуле от шеф-поваров Lucky Sushi & Chinese. Свежие ингредиенты, аутентичный вкус, Алибейкёй до 04:00, остальные кухни до 03:00. ${description || ''}`,
-    zh: `在伊斯坦布尔品尝 ${name}！Lucky Sushi & Chinese 选用新鲜食材每日现做，正宗亚洲风味。${description || ''} Alibeyköy 营业至凌晨04:00，其他厨房至凌晨03:00，支持外送。`,
+    zh: `在伊斯坦布尔品尝 ${name}！Lucky Sushi & Chinese 选用新鲜食材每日现做，正宗亚洲风味。${description || ''} 阿里贝科伊营业至凌晨04:00，其他厨房至凌晨03:00，支持外送。`,
   };
 
   const title = titleTemplates[locale] || titleTemplates.en;

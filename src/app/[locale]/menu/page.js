@@ -16,7 +16,8 @@ import DishModal from '@/components/DishModal';
 import CartDrawer from '@/components/CartDrawer';
 import TrendingBar from '@/components/TrendingBar';
 import { GiSushis } from 'react-icons/gi';
-import { FaMagnifyingGlass } from 'react-icons/fa6';
+import { FaMagnifyingGlass, FaWhatsapp } from 'react-icons/fa6';
+import { branchesData } from '@/data/branchesData';
 
 // Multilingual synonym map for cross-lingual restaurant search
 const MULTILINGUAL_SYNONYMS = [
@@ -350,6 +351,44 @@ function MenuContent() {
       <main className="menu-main" style={{ background: 'var(--color-background)', minHeight: '100vh', paddingBottom: '48px' }}>
         <h1 style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}>{tUI('seo_menu_title')} Lucky Sushi &amp; Chinese</h1>
         
+        {/* Branch-first WhatsApp choice: route each order to its own kitchen. */}
+        <section
+          aria-label={{tr:'Sipariş için şubenizi seçin',en:'Choose your branch to order',ar:'اختر فرعك للطلب',ru:'Выберите филиал для заказа',zh:'选择分店下单'}[lang]||'Choose your branch to order'}
+          style={{ maxWidth: '1024px', margin: '0 auto', padding: '14px var(--page-pad) 4px' }}
+        >
+          <h2 style={{ fontSize: '1rem', fontWeight: 800, margin: '0 0 10px', color: 'var(--color-text-primary)' }}>
+            {{tr:'Sipariş için şubenizi seçin',en:'Choose your branch to order',ar:'اختر فرعك للطلب',ru:'Выберите филиал для заказа',zh:'选择分店下单'}[lang]||'Choose your branch to order'}
+          </h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: '10px' }}>
+            {branchesData.map((branch) => {
+              const branchName = branch[`name_${lang}`] || branch.name_tr;
+              const clean = (branch.whatsapp || branch.phone).replace(/[^0-9]/g, '');
+              const msg = encodeURIComponent(
+                lang === 'ar' ? `مرحباً لاكي سوشي صيني (${branchName})، أود تقديم طلب من المنيو.` :
+                lang === 'en' ? `Hello Lucky Sushi & Chinese (${branchName}), I would like to place an order from the menu.` :
+                lang === 'ru' ? `Здравствуйте, Lucky Sushi & Chinese (${branchName})! Хочу сделать заказ по меню.` :
+                lang === 'zh' ? `您好 Lucky Sushi & Chinese (${branchName})，我想根据菜单点餐。` :
+                `Merhaba Lucky Sushi & Chinese (${branchName}), menüden sipariş vermek istiyorum.`
+              );
+              return (
+                <a
+                  key={branch.id}
+                  href={`https://wa.me/${clean}?text=${msg}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', minHeight: '52px', padding: '10px 14px', borderRadius: 'var(--btn-radius)', background: '#1f7a3d', color: '#ffffff', fontWeight: 700, textDecoration: 'none' }}
+                >
+                  <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <FaWhatsapp size={18} aria-hidden="true" />
+                    <span>{branchName}</span>
+                  </span>
+                  <span aria-hidden="true">{branch.closes}</span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
         {/* ── 1. Best Sellers Trending Showcase ── */}
         <div style={{ paddingTop: '10px' }}>
           <TrendingBar onOpen={handleOpenDish} />

@@ -51,6 +51,8 @@ const nextConfig = {
       { source: '/menü', destination: '/menu', permanent: true },
       { source: '/tr', destination: '/', permanent: true },
       { source: '/tr/menu', destination: '/menu', permanent: true },
+      { source: '/tr/branches', destination: '/branches', permanent: true },
+      { source: '/tr/branches/', destination: '/branches', permanent: true },
       ...['en', 'ar', 'ru', 'zh'].flatMap((locale) => [
         { source: `/${locale}/about-us`, destination: `/${locale}/about`, permanent: true },
         { source: `/${locale}/hakkimizda`, destination: `/${locale}/about`, permanent: true },

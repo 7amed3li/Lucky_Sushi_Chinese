@@ -20,8 +20,8 @@ export default function AboutPage() {
       tr: 'Eyüpsultan\'da sushi restoranı arayanlar için gece açık Asya mutfağı: İstanbul\'da taze sushi ve wok ateşinde pişen sıcak lezzetler sabaha uzanır.', 
       en: 'A sushi restaurant in Eyupsultan, Istanbul, and an Asian restaurant open late at night, serving fresh sushi and fiery wok dishes until the early morning.',
       ar: 'مطعم سوشي في أيوب سلطان إسطنبول ومطعم آسيوي يفتح حتى الفجر في إسطنبول، يقدم السوشي الطازج وأطباق الووك الساخنة حتى ساعات الفجر الأولى.',
-      zh: '伊斯坦布尔Eyüpsultan寿司餐厅，也是伊斯坦布尔开到凌晨的亚洲餐厅，新鲜寿司与热烈炒锅美味陪伴至凌晨。',
-      ru: 'Суши ресторан в Эюпсултане, Стамбул, и азиатский ресторан в Стамбуле, открытый допоздна: свежие суши и блюда огненного вока до раннего утра.',
+      zh: '伊斯坦布尔埃于普苏丹寿司餐厅，也是伊斯坦布尔开到凌晨的亚洲餐厅，新鲜寿司与热烈炒锅美味陪伴至凌晨。',
+      ru: 'Суши ресторан в Эйюпсултане, Стамбул, и азиатский ресторан в Стамбуле, открытый допоздна: свежие суши и блюда огненного вока до раннего утра.',
       fa: 'تلاقی سوشی تازه و هنر وک در استانبول تا پاسی از شب.',
       fr: 'Où le sushi frais rencontre l\'art du wok ardent, ouvert à Istanbul jusqu\'à l\'aube.'
     },
@@ -50,7 +50,7 @@ export default function AboutPage() {
       tr: 'Gece açık sushi restoranı İstanbul içinde aradığınızda Alibeyköy 04:00\'e kadar, Zeytinburnu ve Sarıyer Reşitpaşa mutfakları 03:00\'e kadar taze ve sıcak tabaklar gönderir. Geç saatte eve dönerken de Lucky yanınızda.',
       en: 'When you search for late night sushi delivery in Istanbul, Alibeyköy serves until 04:00 and the Zeytinburnu and Sarıyer Reşitpaşa kitchens until 03:00, with freshly prepared sushi and hot wok dishes.',
       ar: 'عندما تبحث عن سوشي توصيل ليلي في إسطنبول، يخدمك أليبيكوي حتى الرابعة فجراً ومطبخا زيتين بورنو وساريير رشيت باشا حتى الثالثة، بسوشي طازج وأطباق ووك ساخنة.',
-      zh: '寻找伊斯坦布尔深夜寿司外卖时，Alibeyköy服务至凌晨04:00，Zeytinburnu与Sarıyer Reşitpaşa厨房至凌晨03:00，新鲜寿司和热炒美馔现点现做。',
+      zh: '寻找伊斯坦布尔深夜寿司外卖时，阿里贝科伊服务至凌晨04:00，宰廷布尔努与萨勒耶尔赖希特帕夏厨房至凌晨03:00，新鲜寿司和热炒美馔现点现做。',
       ru: 'Если вы ищете суши с доставкой ночью в Стамбуле, Алибейкёй работает до 04:00, а кухни Зейтинбурну и Сарыер Решитпаша до 03:00, со свежими суши и горячими блюдами вок.',
       fa: 'آشپزخانه ما پیوسته فعال است تا حتی در نیمه‌های شب بتوانید از سوشی تازه و غذای گرم لذت ببرید.',
       fr: 'Notre cuisine est active en continu pour vous offrir des sushis frais et des mets chauds jusqu\'aux premières heures du jour.'
@@ -59,7 +59,7 @@ export default function AboutPage() {
     contactCta: { tr: 'Şubelerimizi Görün', en: 'View Our Locations', ar: 'فروعنا ومواقعنا', zh: '查看门店', ru: 'Наши филиалы', fa: 'شعبات ما', fr: 'Nos Adresses' },
     statFresh: { tr: 'Taze Deniz Mahsulü', en: 'Fresh Seafood', ar: 'مأكولات بحرية طازجة', ru: 'Свежие морепродукты', zh: '新鲜海鲜' },
     statDishes: { tr: 'Özgün Lezzet Çeşidi', en: 'Curated Menu Items', ar: 'طبقاً آسيوياً مميزاً', ru: 'Разнообразных блюд', zh: '精选特色料理' },
-    statReviews: { tr: 'Google Değerlendirmesi', en: 'Google Reviews (4.7 / 5)', ar: 'تقييمات غوغل (4.7 / 5)', ru: 'Отзывов в Google (4.7 / 5)', zh: '谷歌真实好评 (4.7 / 5)' },
+    statReviews: { tr: 'Google Değerlendirmesi', en: 'Google Reviews (4.7 / 5)', ar: 'تقييمات غوغل (4.7 / 5)', ru: 'Отзывов в Google (4.7 / 5)', zh: '谷歌评价 (4.7 / 5)' },
     galleryBadge: { tr: 'Gastronomi Galerisi', en: 'Culinary Showcase', ar: 'معرض النكهات', ru: 'Галерея вкуса', zh: '美食展' },
     galleryTitle: { tr: 'Usta Ellerden Masanıza', en: 'Handcrafted From Kitchen to Table', ar: 'من أيدي الطهاة إلى مائدتكم', ru: 'От мастеров к вашему столу', zh: '从大厨之手到您的餐桌' },
   };

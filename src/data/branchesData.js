@@ -12,7 +12,7 @@ export const branchesData = [
     id: "alibeykoy",
     name_tr: "Alibeyköy (Merkez)",
     name_en: "Alibeyköy (Main Branch)",
-    name_ar: "أليبي كوي (الفرع الرئيسي)",
+    name_ar: "أليبيكوي (الفرع الرئيسي)",
     name_ru: "Алибейкёй (Главный филиал)",
     name_zh: "阿里贝科伊 (总店)",
     
@@ -36,7 +36,7 @@ export const branchesData = [
     
     address_tr: "Alibeyköy, Çırçır Cd. 25 A, 34060 Eyüpsultan/İstanbul",
     address_en: "Alibeyköy, Çırçır Cd. 25 A, 34060 Eyüpsultan/Istanbul",
-    address_ar: "أليبي كوي، شارع تشيرتشير 25 أ، 34060 أيوب سلطان/إسطنبول",
+    address_ar: "أليبيكوي، شارع تشيرتشير 25 أ، 34060 أيوب سلطان/إسطنبول",
     address_ru: "Алибейкёй, ул. Чырчыр 25 A, 34060 Эйюпсултан/Стамбул",
     address_zh: "伊斯坦布尔埃于普苏丹区阿里贝科伊 Çırçır街 25 A号 (34060)",
     address: "Alibeyköy, Çırçır Cd. 25 A, 34060 Eyüpsultan/İstanbul",
@@ -62,7 +62,7 @@ export const branchesData = [
     
     coverage_tr: "Eyüpsultan, Gaziosmanpaşa, Kağıthane, Alibeyköy ve çevresi",
     coverage_en: "Eyüpsultan, Gaziosmanpaşa, Kağıthane, Alibeyköy & surroundings",
-    coverage_ar: "أيوب سلطان، غازي عثمان باشا، كاغد خانه، أليبي كوي والمناطق المجاورة",
+    coverage_ar: "أيوب سلطان، غازي عثمان باشا، كاغيتهانه، أليبيكوي والمناطق المجاورة",
     coverage_ru: "Эйюпсултан, Газиосманпаша, Кягытхане, Алибейкёй и окрестности",
     coverage_zh: "埃于普苏丹、加济奥斯曼帕夏、卡厄特哈内及周边",
     
@@ -73,7 +73,7 @@ export const branchesData = [
     id: "zeytinburnu",
     name_tr: "Zeytinburnu",
     name_en: "Zeytinburnu",
-    name_ar: "زيتون بورنو",
+    name_ar: "زيتين بورنو",
     name_ru: "Зейтинбурну",
     name_zh: "宰廷布尔努",
     
@@ -85,19 +85,19 @@ export const branchesData = [
     
     badge_tr: "Zeytinburnu Şubesi",
     badge_en: "Zeytinburnu Branch",
-    badge_ar: "فرع زيتون بورنو",
+    badge_ar: "فرع زيتين بورنو",
     badge_ru: "Филиал Зейтинбурну",
     badge_zh: "宰廷布尔努分店",
     
     desc_tr: "Zeytinburnu ve çevresine hizmet veren şubemiz. Sipariş ve servis bilgisi WhatsApp üzerinden netleşir.",
     desc_en: "Our branch serving Zeytinburnu and surroundings. Order and service details are confirmed on WhatsApp.",
-    desc_ar: "فرعنا الذي يخدم زيتون بورنو والمناطق المجاورة. تفاصيل الطلب والخدمة تؤكد عبر واتساب.",
+    desc_ar: "فرعنا الذي يخدم زيتين بورنو والمناطق المجاورة. تفاصيل الطلب والخدمة تؤكد عبر واتساب.",
     desc_ru: "Наш филиал для района Зейтинбурну и окрестностей. Детали заказа и обслуживания уточняются в WhatsApp.",
     desc_zh: "服务宰廷布尔努及周边地区的分店。订单与服务详情通过WhatsApp确认。",
     
     address_tr: "Prof. Dr. Turan Güneş Cd. 57G, Sümer, 34025 Zeytinburnu, İstanbul",
     address_en: "Prof. Dr. Turan Güneş Cd. 57G, Sümer, 34025 Zeytinburnu, Istanbul",
-    address_ar: "شارع البروفيسور توران غونيش 57G، سومر، 34025 زيتون بورنو، إسطنبول",
+    address_ar: "شارع البروفيسور توران غونيش 57G، سومر، 34025 زيتين بورنو، إسطنبول",
     address_ru: "Prof. Dr. Turan Güneş Cd. 57G, Sümer, 34025 Zeytinburnu, Стамбул",
     address_zh: "Prof. Dr. Turan Güneş Cd. 57G，Sümer，34025 Zeytinburnu，伊斯坦布尔",
     address: "Prof. Dr. Turan Güneş Cd. 57G, Sümer, 34025 Zeytinburnu, İstanbul",
@@ -121,7 +121,7 @@ export const branchesData = [
     
     coverage_tr: "Zeytinburnu, Bakırköy, Fatih, Topkapı ve çevresi",
     coverage_en: "Zeytinburnu, Bakırköy, Fatih, Topkapı & surroundings",
-    coverage_ar: "زيتون بورنو، باكركوي، الفاتح، توبكابي والمناطق المجاورة",
+    coverage_ar: "زيتين بورنو، باكركوي، الفاتح، توبكابي والمناطق المجاورة",
     coverage_ru: "Зейтинбурну, Бакыркёй, Фатих, Топкапы и окрестности",
     coverage_zh: "宰廷布尔努、巴克尔柯伊、法蒂赫、托普卡帕及周边",
     
@@ -132,7 +132,7 @@ export const branchesData = [
     id: "resitpasa",
     name_tr: "Reşitpaşa (Sarıyer)",
     name_en: "Reşitpaşa (Sarıyer)",
-    name_ar: "ريشيت باشا (ساريير)",
+    name_ar: "رشيت باشا (ساريير)",
     name_ru: "Решитпаша (Сарыер)",
     name_zh: "赖希特帕夏 (萨勒耶尔)",
     
@@ -150,13 +150,13 @@ export const branchesData = [
     
     desc_tr: "Sarıyer ve Reşitpaşa çevresine hızlı teslimat sağlayan özel paket servis mutfağımız. (Oturma ve gel-al servisi yoktur)",
     desc_en: "Dedicated cloud kitchen providing fast delivery of fresh sushi across Sarıyer and surroundings. (No dine-in or pickup)",
-    desc_ar: "مطبخنا المتخصص لتغطية ساريير وريشيت باشا بتوصيل سريع ومباشر (لا توجد صالة جلوس أو استلام مباشر).",
+    desc_ar: "مطبخنا المتخصص لتغطية ساريير ورشيت باشا بتوصيل سريع ومباشر (لا توجد صالة جلوس أو استلام مباشر).",
     desc_ru: "Специализированная кухня для быстрой доставки суши и горячих блюд по району Сарыер. (Без посадки и самовывоза)",
     desc_zh: "专为萨勒耶尔及周边区域提供高效外送的专属厨房。(无堂食与自提)",
     
     address_tr: "Doğanevler Cd. No:69, Reşitpaşa, 34467 Sarıyer, İstanbul",
     address_en: "Doğanevler Cd. No:69, Reşitpaşa, 34467 Sarıyer, Istanbul",
-    address_ar: "شارع دوغان إفلر رقم 69، ريشيت باشا، 34467 ساريير، إسطنبول",
+    address_ar: "شارع دوغان إفلر رقم 69، رشيت باشا، 34467 ساريير، إسطنبول",
     address_ru: "Doğanevler Cd. No:69, Reşitpaşa, 34467 Sarıyer, Стамбул",
     address_zh: "Doğanevler Cd. No:69，Reşitpaşa，34467 Sarıyer，伊斯坦布尔",
     address: "Doğanevler Cd. No:69, Reşitpaşa, 34467 Sarıyer, İstanbul",
@@ -180,7 +180,7 @@ export const branchesData = [
     
     coverage_tr: "Sarıyer, Reşitpaşa, Maslak, İstinye, Beşiktaş ve çevresi",
     coverage_en: "Sarıyer, Reşitpaşa, Maslak, İstinye, Beşiktaş & surroundings",
-    coverage_ar: "ساريير، ريشيت باشا، مسلك، إستينيا، بشكتاش والمناطق المجاورة",
+    coverage_ar: "ساريير، رشيت باشا، مسلك، إستينيا، بشكتاش والمناطق المجاورة",
     coverage_ru: "Сарыер, Решитпаша, Маслак, Истинье, Бешикташ и окрестности",
     coverage_zh: "萨勒耶尔、赖希特帕夏、马斯拉克、伊斯廷耶、贝西克塔什及周边",
     

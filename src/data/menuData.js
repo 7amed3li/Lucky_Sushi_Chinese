@@ -2014,7 +2014,7 @@ export const restaurantInfo = {
   desc_en: "Eyüpsultan's Asian night kitchen. Fresh salmon sushi, sizzling high-heat wok noodles, and comforting hot ramen until 04:00.",
   desc_ar: "مطبخ إسطنبول الآسيوي الليلي في أيوب سلطان. سوشي طازج، نودلز ووك ساخنة، ورامن غني حتى الرابعة فجراً.",
   desc_ru: "Азиатская ночная кухня в Эйюпсултане. Свежие суши, горячая лапша вок и сытный рамен до 04:00.",
-  desc_zh: "欧普苏丹深夜亚洲厨房。新鲜挪威三文鱼寿司、镬气十足炒面与暖心拉面，营业至凌晨04:00。",
+  desc_zh: "埃于普苏丹深夜亚洲厨房。新鲜挪威三文鱼寿司、镬气十足炒面与暖心拉面，营业至凌晨04:00。",
   
   // Canonical NAP (Name, Address, Phone)
   phone: "+90 531 486 34 04",
@@ -2022,7 +2022,7 @@ export const restaurantInfo = {
   whatsapp_secondary: "+90 212 427 60 97",
   address_tr: "Alibeyköy, Çırçır Cd. 25 A, 34060 Eyüpsultan/İstanbul",
   address_en: "Alibeyköy, Çırçır Cd. 25 A, 34060 Eyüpsultan/Istanbul",
-  address_ar: "أليبي كوي، شارع تشيرتشير 25 أ، 34060 أيوب سلطان/إسطنبول",
+  address_ar: "أليبيكوي، شارع تشيرتشير 25 أ، 34060 أيوب سلطان/إسطنبول",
   address_ru: "Алибейкёй, ул. Чырчыр 25 A, 34060 Эйюпсултан/Стамбул",
   address_zh: "伊斯坦布尔埃于普苏丹区阿里贝科伊 Çırçır街 25 A号 (34060)",
   

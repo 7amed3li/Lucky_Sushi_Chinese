@@ -46,9 +46,9 @@ const orderDemoData = {
   },
   ar: {
     branches: [
-      { id: 'alibeykoy', name: 'علي بي كوي', hours: '10:45 - 04:00' },
-      { id: 'zeytinburnu', name: 'زيتون بورنو', hours: '11:00 - 03:00' },
-      { id: 'sariyer', name: 'رشيد باشا · ساريير', hours: '11:00 - 03:00' },
+      { id: 'alibeykoy', name: 'أليبيكوي', hours: '10:45 - 04:00' },
+      { id: 'zeytinburnu', name: 'زيتين بورنو', hours: '11:00 - 03:00' },
+      { id: 'sariyer', name: 'رشيت باشا · ساريير', hours: '11:00 - 03:00' },
     ],
     products: [
       { id: 'canada', name: 'طقم كندا', detail: '32 قطعة · تشكيلة سوشي', image: '/images/set-canada.webp' },

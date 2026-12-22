@@ -11,7 +11,7 @@ export default function Footer() {
   const labels = {
     phone: { tr: 'Telefon & Sipariş', en: 'Phone & Order', ar: 'الهاتف والطلب', zh: '电话与订餐', ru: 'Телефон и заказ' },
     hours: { tr: 'Çalışma Saatleri', en: 'Working Hours', ar: 'أوقات العمل', zh: '营业时间', ru: 'Часы работы' },
-    hq: { tr: 'Merkez Şube (Eyüpsultan)', en: 'Main Branch (Eyüpsultan)', ar: 'الفرع الرئيسي (أيوب سلطان)', zh: '总店 (欧普苏丹)', ru: 'Главный филиал (Эйюпсултан)' },
+    hq: { tr: 'Merkez Şube (Eyüpsultan)', en: 'Main Branch (Eyüpsultan)', ar: 'الفرع الرئيسي (أيوب سلطان)', zh: '总店 (埃于普苏丹)', ru: 'Главный филиал (Эйюпсултан)' },
     orderMenu: { tr: 'Menü & Sipariş', en: 'Menu & Order', ar: 'القائمة والطلب', zh: '菜单与下单', ru: 'Меню и заказ' },
     aboutUs: { tr: 'Hakkımızda', en: 'About Us', ar: 'من نحن', zh: '关于我们', ru: 'О нас' },
     branches: { tr: 'Şubelerimiz & İletişim', en: 'Branches & Contact', ar: 'فروعنا وتواصل معنا', zh: '分店与联系', ru: 'Филиалы и контакты' },
@@ -24,7 +24,7 @@ export default function Footer() {
       tr: 'Eyüpsultan’ın Asya Gece Mutfağı. Taze sushi ve sıcak Asya lezzetleri gece 04:00’e kadar.',
       en: "Eyüpsultan's Asian Night Kitchen. Fresh sushi and hot Asian flavors until 04:00 AM.",
       ar: 'مطبخ إسطنبول الآسيوي الليلي. سوشي طازج ونكهات آسيوية حتى 04:00 فجراً.',
-      zh: '欧普苏丹深夜亚洲厨房。新鲜寿司与热烈风味相伴至凌晨04:00。',
+      zh: '埃于普苏丹深夜亚洲厨房。新鲜寿司与热烈风味相伴至凌晨04:00。',
       ru: 'Азиатская ночная кухня в Эйюпсултане. Свежие суши и горячие блюда до 04:00 утра.'
     }
   };
@@ -75,7 +75,7 @@ export default function Footer() {
             <h4>{l('hours')}</h4>
             <div style={{ fontSize: '0.84rem', lineHeight: 1.45, marginTop: '4px' }}>
               <p style={{ color: '#4ade80', fontWeight: 700, margin: '0 0 2px 0' }}>
-                {lang === 'ar' ? 'الفرع الرئيسي (أليبي كوي): 10:45 - 04:00 فجراً (اليوم التالي)' :
+                {lang === 'ar' ? 'الفرع الرئيسي (أليبيكوي): 10:45 - 04:00 فجراً (اليوم التالي)' :
                  lang === 'en' ? 'Main Branch (Alibeyköy): 10:45 AM - 04:00 AM (Next day)' :
                  lang === 'ru' ? 'Главный (Алибейкёй): 10:45 - 04:00 (след. дня)' :
                  lang === 'zh' ? '总店 (阿里贝科伊): 10:45 - 次日04:00' :
@@ -101,7 +101,7 @@ export default function Footer() {
           <div className="main-footer__store-img-wrap">
             <Image 
               src="/images/floter.webp" 
-              alt={lang === 'tr' ? 'Alibeyköy Eyüpsultan Lucky Sushi & Chinese Restoranı' : lang === 'ar' ? 'مطعم Lucky Sushi & Chinese في علي بيك كوي، أيوب سلطان' : lang === 'ru' ? 'Ресторан Lucky Sushi & Chinese в Алибейкёе, Эйюпсултан' : lang === 'zh' ? '欧普苏丹 Alibeyköy 的 Lucky Sushi & Chinese 餐厅' : 'Lucky Sushi & Chinese Restaurant Alibeyköy Eyüpsultan'}
+              alt={lang === 'tr' ? 'Alibeyköy Eyüpsultan Lucky Sushi & Chinese Restoranı' : lang === 'ar' ? 'مطعم Lucky Sushi & Chinese في أليبيكوي، أيوب سلطان' : lang === 'ru' ? 'Ресторан Lucky Sushi & Chinese в Алибейкёе, Эйюпсултан' : lang === 'zh' ? '埃于普苏丹 Alibeyköy 的 Lucky Sushi & Chinese 餐厅' : 'Lucky Sushi & Chinese Restaurant Alibeyköy Eyüpsultan'}
               width={350}
               height={200}
               className="main-footer__store-img"
