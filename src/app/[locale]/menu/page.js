@@ -354,38 +354,43 @@ function MenuContent() {
         {/* Branch-first WhatsApp choice: route each order to its own kitchen. */}
         <section
           aria-label={{tr:'Sipariş için şubenizi seçin',en:'Choose your branch to order',ar:'اختر فرعك للطلب',ru:'Выберите филиал для заказа',zh:'选择分店下单'}[lang]||'Choose your branch to order'}
-          style={{ maxWidth: '1024px', margin: '0 auto', padding: '14px var(--page-pad) 4px' }}
+          style={{ maxWidth: '1024px', margin: '0 auto', padding: '10px var(--page-pad) 2px' }}
         >
-          <h2 style={{ fontSize: '1rem', fontWeight: 800, margin: '0 0 10px', color: 'var(--color-text-primary)' }}>
-            {{tr:'Sipariş için şubenizi seçin',en:'Choose your branch to order',ar:'اختر فرعك للطلب',ru:'Выберите филиал для заказа',zh:'选择分店下单'}[lang]||'Choose your branch to order'}
-          </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: '10px' }}>
-            {branchesData.map((branch) => {
-              const branchName = branch[`name_${lang}`] || branch.name_tr;
-              const clean = (branch.whatsapp || branch.phone).replace(/[^0-9]/g, '');
-              const msg = encodeURIComponent(
-                lang === 'ar' ? `مرحباً لاكي سوشي صيني (${branchName})، أود تقديم طلب من المنيو.` :
-                lang === 'en' ? `Hello Lucky Sushi & Chinese (${branchName}), I would like to place an order from the menu.` :
-                lang === 'ru' ? `Здравствуйте, Lucky Sushi & Chinese (${branchName})! Хочу сделать заказ по меню.` :
-                lang === 'zh' ? `您好 Lucky Sushi & Chinese (${branchName})，我想根据菜单点餐。` :
-                `Merhaba Lucky Sushi & Chinese (${branchName}), menüden sipariş vermek istiyorum.`
-              );
-              return (
-                <a
-                  key={branch.id}
-                  href={`https://wa.me/${clean}?text=${msg}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', minHeight: '52px', padding: '10px 14px', borderRadius: 'var(--btn-radius)', background: '#1f7a3d', color: '#ffffff', fontWeight: 700, textDecoration: 'none' }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <FaWhatsapp size={18} aria-hidden="true" />
-                    <span>{branchName}</span>
-                  </span>
-                  <span aria-hidden="true">{branch.closes}</span>
-                </a>
-              );
-            })}
+          <div style={{ background: 'var(--color-surface, #ffffff)', border: '1px solid var(--color-border-light)', borderRadius: '14px', padding: '8px 10px 6px' }}>
+            <h2 style={{ fontSize: '0.82rem', lineHeight: 1.25, fontWeight: 800, margin: '0 2px 6px', color: 'var(--color-text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {{tr:'Sipariş için şubenizi seçin',en:'Choose your branch to order',ar:'اختر فرعك للطلب',ru:'Выберите филиал для заказа',zh:'选择分店下单'}[lang]||'Choose your branch to order'}
+            </h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+              {branchesData.map((branch, index) => {
+                const branchName = branch[`name_${lang}`] || branch.name_tr;
+                const shortName = branchName.replace(/\s*\([^)]*\)\s*$/, '');
+                const clean = (branch.whatsapp || branch.phone).replace(/[^0-9]/g, '');
+                const msg = encodeURIComponent(
+                  lang === 'ar' ? `مرحباً لاكي سوشي صيني (${branchName})، أود تقديم طلب من المنيو.` :
+                  lang === 'en' ? `Hello Lucky Sushi & Chinese (${branchName}), I would like to place an order from the menu.` :
+                  lang === 'ru' ? `Здравствуйте, Lucky Sushi & Chinese (${branchName})! Хочу сделать заказ по меню.` :
+                  lang === 'zh' ? `您好 Lucky Sushi & Chinese (${branchName})，我想根据菜单点餐。` :
+                  `Merhaba Lucky Sushi & Chinese (${branchName}), menüden sipariş vermek istiyorum.`
+                );
+                const until = { tr: 'kapanış', en: 'until', ar: 'حتى', ru: 'до', zh: '至' }[lang] || 'until';
+                return (
+                  <a
+                    key={branch.id}
+                    href={`https://wa.me/${clean}?text=${msg}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${branchName}, ${until} ${branch.closes}, WhatsApp`}
+                    style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px', minHeight: '52px', padding: '4px 3px', borderInlineStart: index === 0 ? 'none' : '1px solid var(--color-border-light)', color: '#14532d', textDecoration: 'none', textAlign: 'center' }}
+                  >
+                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', maxWidth: '100%', fontSize: 'clamp(0.7rem, 3.3vw, 0.8rem)', lineHeight: 1.2, fontWeight: 800 }}>
+                      <FaWhatsapp size={14} aria-hidden="true" style={{ flexShrink: 0, color: '#1f7a3d' }} />
+                      <span style={{ whiteSpace: 'nowrap' }}>{shortName}</span>
+                    </span>
+                    <span aria-hidden="true" style={{ fontSize: '0.72rem', lineHeight: 1.2, fontWeight: 600, color: 'var(--color-text-secondary, #5b665e)' }}>{until} {branch.closes}</span>
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </section>
 
