@@ -4,23 +4,23 @@ import { generateBreadcrumbJsonLd } from '@/lib/structuredData';
 const BRANCHES_META = {
   tr: {
     title: "Şubeler: Alibeyköy 04:00, Zeytinburnu, Sarıyer | Lucky Sushi",
-    description: "Lucky Sushi & Chinese İstanbul şubeleri: Alibeyköy (Merkez Restoran & Gel-Al), Zeytinburnu (Gel-Al & Paket Servis), Sarıyer Reşitpaşa (Paket Servis Mutfak). Alibeyköy sushi siparişi 04:00\'e, Zeytinburnu ve Sarıyer Reşitpaşa teslimat 03:00\'e kadar.",
+    description: "Alibeyköy 04:00\'e, Zeytinburnu ve Sarıyer Reşitpaşa 03:00\'e kadar açık. İstanbul\'da üç Lucky Sushi & Chinese şubesi: adres, telefon ve WhatsApp siparişi.",
   },
   en: {
     title: "Branches: Alibeyköy Until 04:00, Zeytinburnu, Sarıyer | Lucky Sushi",
-    description: "Find Lucky Sushi & Chinese branches in Istanbul: Alibeyköy (Dine-in & Takeaway), Zeytinburnu (Pickup & Delivery), and Sarıyer Reşitpaşa (Delivery Cloud Kitchen). Sushi delivery in Alibeykoy until 04:00, Zeytinburnu takeaway and Sarıyer delivery until 03:00.",
+    description: "Alibeyköy until 04:00, Zeytinburnu and Sarıyer Reşitpaşa until 03:00. Three Lucky Sushi & Chinese branches in Istanbul: address, phone and WhatsApp order.",
   },
   ar: {
     title: "فروعنا: أليبيكوي حتى 04:00، زيتين بورنو، ساريير | لاكي سوشي",
-    description: "فروع لاكي سوشي صيني في إسطنبول: فرع أليبيكوي (مطعم وجلسات)، زيتين بورنو (استلام وتوصيل)، وساريير رشيت باشا (مطبخ توصيل). توصيل سوشي في أليبيكوي حتى الرابعة فجراً، واستلام زيتين بورنو وتوصيل ساريير حتى الثالثة.",
+    description: "أليبيكوي حتى 04:00، وزيتين بورنو وساريير رشيت باشا حتى 03:00. ثلاثة فروع لاكي سوشي صيني في إسطنبول: العنوان والهاتف وطلب واتساب.",
   },
   ru: {
     title: "Филиалы: Алибейкёй до 04:00, Зейтинбурну, Сарыер | Lucky Sushi",
-    description: "Филиалы Lucky Sushi & Chinese в Стамбуле: Алибейкёй (главный ресторан), Зейтинбурну (самовывоз и доставка), Сарыер Решитпаша (кухня доставки). Доставка суши в Алибейкёй до 04:00, самовывоз в Зейтинбурну и доставка в Сарыер до 03:00.",
+    description: "Алибейкёй до 04:00, Зейтинбурну и Сарыер Решитпаша до 03:00. Три филиала Lucky Sushi & Chinese в Стамбуле: адрес, телефон и заказ в WhatsApp.",
   },
   zh: {
     title: "分店: 阿里贝科伊至凌晨04:00、宰廷布尔努、萨勒耶尔 | Lucky Sushi",
-    description: "Lucky Sushi & Chinese 伊斯坦布尔分店信息：阿里贝科伊（堂食与自提总店）、宰廷布尔努（自提与外送）及萨勒耶尔赖希特帕夏（专属外送厨房）。阿里贝科伊寿司外卖至凌晨04:00，宰廷布尔努外带与萨勒耶尔外卖至凌晨03:00。",
+    description: "阿里贝科伊营业至凌晨04:00，宰廷布尔努与萨勒耶尔赖希特帕夏至凌晨03:00。伊斯坦布尔三家Lucky Sushi & Chinese分店：地址、电话与WhatsApp下单。",
   },
 };
 

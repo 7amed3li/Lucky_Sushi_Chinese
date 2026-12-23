@@ -12,6 +12,7 @@ export const SUPPORTED_CURRENCIES = [
   { code: 'GBP', label: 'British Pound', symbol: '£' },
   { code: 'SAR', label: 'ريال سعودي', symbol: 'ر.س' },
   { code: 'RUB', label: 'Российский рубль', symbol: '₽' },
+  { code: 'CNY', label: '人民币', symbol: '¥' },
 ];
 
 const HARDCODED_FALLBACK = {
@@ -21,6 +22,7 @@ const HARDCODED_FALLBACK = {
   GBP: { symbol: '£', rate: 0.01579 },
   RUB: { symbol: '₽', rate: 2.65 },
   SAR: { symbol: 'ر.س', rate: 0.0795 },
+  CNY: { symbol: '¥', rate: 0.153 },
 };
 
 const RATES_STORAGE_KEY = 'lucky_last_rates';
@@ -143,6 +145,9 @@ export function CurrencyProvider({ children }) {
       }
       if (currency === 'SAR') {
         return `${converted.toFixed(2)} ر.س`;
+      }
+      if (currency === 'CNY') {
+        return `¥${converted.toFixed(2)}`;
       }
       return `${converted} ${currency}`;
     },

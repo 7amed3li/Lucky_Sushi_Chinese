@@ -118,7 +118,7 @@ export default function Footer() {
               <FaInstagram />
             </a>
             <a 
-              href={`https://wa.me/${phoneClean}?text=${encodeURIComponent({tr:'Merhaba Lucky Sushi & Chinese, sipariş vermek istiyorum.',en:'Hello Lucky Sushi & Chinese, I would like to place an order.',ar:'مرحباً لاكي سوشي صيني، أود تقديم طلب.',ru:'Здравствуйте, Lucky Sushi & Chinese! Хочу сделать заказ.',zh:'您好 Lucky Sushi & Chinese，我想点餐。'}[lang]||'Hello Lucky Sushi & Chinese, I would like to place an order.')}`}
+              href={`https://wa.me/${phoneClean}?text=${encodeURIComponent({tr:'Merhaba Lucky Sushi & Chinese (Alibeyköy), sipariş vermek istiyorum.',en:'Hello Lucky Sushi & Chinese (Alibeyköy), I would like to place an order.',ar:'مرحباً لاكي سوشي صيني (أليبيكوي)، أود تقديم طلب.',ru:'Здравствуйте, Lucky Sushi & Chinese (Алибейкёй)! Хочу сделать заказ.',zh:'您好 Lucky Sushi & Chinese（阿里贝科伊），我想点餐。'}[lang]||'Hello Lucky Sushi & Chinese (Alibeyköy), I would like to place an order.')}`}
               target="_blank" 
               rel="noopener noreferrer" 
               aria-label={tUI('footer_whatsapp_order') || 'Order on WhatsApp'}

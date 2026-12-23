@@ -89,7 +89,7 @@ export default function CartDrawer() {
       tr: 'Siparişinizi vermek için bu listeyi garsona gösterin veya WhatsApp ile sipariş verin',
       en: 'Show this list to the waiter or order via WhatsApp',
       ar: 'اعرض هذه القائمة للنادل لتقديم طلبك أو اطلب عبر واتساب',
-      ru: 'Покажите этот список официانту или закажите через WhatsApp',
+      ru: 'Покажите этот список официанту или закажите через WhatsApp',
       zh: '请向服务员出示此清单或通过WhatsApp下单',
     },
     title: { tr: 'Siparişiniz', en: 'Your Cart', ar: 'سلة الطلب', ru: 'Ваша корзина', zh: '购物车' },

@@ -374,13 +374,16 @@ function MenuContent() {
                 );
                 const until = { tr: 'kapanış', en: 'until', ar: 'حتى', ru: 'до', zh: '至' }[lang] || 'until';
                 return (
-                  <a
+                  <div
                     key={branch.id}
+                    style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px', minHeight: '52px', padding: '4px 3px', borderInlineStart: index === 0 ? 'none' : '1px solid var(--color-border-light)', textAlign: 'center' }}
+                  >
+                  <a
                     href={`https://wa.me/${clean}?text=${msg}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${branchName}, ${until} ${branch.closes}, WhatsApp`}
-                    style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px', minHeight: '52px', padding: '4px 3px', borderInlineStart: index === 0 ? 'none' : '1px solid var(--color-border-light)', color: '#14532d', textDecoration: 'none', textAlign: 'center' }}
+                    style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1px', color: '#14532d', textDecoration: 'none', textAlign: 'center' }}
                   >
                     <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', maxWidth: '100%', fontSize: 'clamp(0.7rem, 3.3vw, 0.8rem)', lineHeight: 1.2, fontWeight: 800 }}>
                       <FaWhatsapp size={14} aria-hidden="true" style={{ flexShrink: 0, color: '#1f7a3d' }} />
@@ -388,6 +391,15 @@ function MenuContent() {
                     </span>
                     <span aria-hidden="true" style={{ fontSize: '0.72rem', lineHeight: 1.2, fontWeight: 600, color: 'var(--color-text-secondary, #5b665e)' }}>{until} {branch.closes}</span>
                   </a>
+                  <a
+                    href={`tel:+${(branch.phone || '').replace(/[^0-9]/g, '')}`}
+                    dir="ltr"
+                    aria-label={`${branchName}, ${branch.phone}`}
+                    style={{ fontSize: '0.7rem', lineHeight: 1.2, fontWeight: 600, color: 'var(--color-text-secondary, #5b665e)', textDecoration: 'none', unicodeBidi: 'isolate', whiteSpace: 'nowrap' }}
+                  >
+                    {branch.phone}
+                  </a>
+                  </div>
                 );
               })}
             </div>
