@@ -4,7 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/i18n/routing';
 import { getLocale as getLocaleConfig } from '@/i18n/config/locales';
 
-import { getRouteCanonicalAndAlternates } from '@/lib/seo';
+import { getRouteCanonicalAndAlternates, getOgLocale } from '@/lib/seo';
 import { generateRestaurantJsonLd } from '@/lib/structuredData';
 import { Analytics } from '@vercel/analytics/next';
 import { CartProvider } from '@/context/CartContext';
@@ -27,11 +27,11 @@ export function generateStaticParams() {
 const HOMEPAGE_META = {
   tr: {
     title: "Lucky Sushi Alibeyköy: Gece 04:00'e Kadar Sushi · İstanbul",
-    description: "Taze sushi setleri, sıcak wok lezzetleri ve doyurucu ramenler. Eyüpsultan, Alibeyköy, İstanbul. Alibeyköy gece 04:00'e, Zeytinburnu ve Reşitpaşa mutfakları 03:00'e kadar açık. Paket servis mevcuttur.",
+    description: "Taze sushi, sıcak wok ve ramen Eyüpsultan Alibeyköy, İstanbul'da. Alibeyköy 04:00'e, Zeytinburnu ve Reşitpaşa 03:00'e kadar açık. Minimum paket servis 500 ₺.",
   },
   en: {
     title: "Lucky Sushi Alibeyköy: Sushi Until 04:00 AM · Istanbul",
-    description: "Fresh sushi sets, sizzling wok noodles, and comforting ramen in Istanbul (Eyüpsultan, Alibeyköy). Alibeyköy open until 04:00 AM, Zeytinburnu and Reşitpaşa kitchens until 03:00 AM. Delivery & takeaway available.",
+    description: "Fresh sushi, hot wok and ramen in Alibeyköy, Istanbul. Alibeyköy until 04:00 AM, Zeytinburnu and Reşitpaşa until 03:00 AM. Minimum delivery order: 500 ₺.",
   },
   ar: {
     title: "لاكي سوشي أليبيكوي: سوشي حتى 04:00 فجرًا · إسطنبول",
@@ -59,6 +59,8 @@ export async function generateMetadata({ params }) {
     description: meta.description,
     alternates,
     openGraph: {
+      type: 'website',
+      locale: getOgLocale(locale),
       title: meta.title,
       description: meta.description,
       url: alternates.canonical,

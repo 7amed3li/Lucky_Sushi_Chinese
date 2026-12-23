@@ -23,73 +23,68 @@ function menuPrice(id, fallback) {
 }
 
 /**
- * Generate Restaurant JSON-LD structured data.
+ * Generate Restaurant JSON-LD structured data: one Restaurant entity
+ * per branch in an @graph (the main branch used to appear twice, once
+ * as the top-level entity and again inside `department`).
  * Only uses real data from restaurantInfo — never fabricated values.
+ * Geo is only emitted for Alibeyköy, the one branch with verified
+ * coordinates; no coordinates are invented for the other branches.
  */
 export function generateRestaurantJsonLd(locale = 'tr') {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.luckysushichinese.com.tr').replace(/\/$/, '');
-  const mainBranch = restaurantInfo.branches[0] || {};
   const menuUrl = locale === 'tr' ? `${baseUrl}/menu` : `${baseUrl}/${locale}/menu`;
+  const branchesUrl = locale === 'tr' ? `${baseUrl}/branches` : `${baseUrl}/${locale}/branches`;
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'Restaurant',
-    name: restaurantInfo.name,
-    alternateName: ['Lucky Sushi Chinese', 'Lucky Sushi & Chinese Istanbul', 'Lucky Sushi Eyüpsultan'],
-    url: baseUrl,
-    telephone: restaurantInfo.phone,
-    servesCuisine: ['Sushi', 'Chinese', 'Japanese', 'Asian', 'Wok', 'Ramen'],
-    priceRange: '₺₺',
-    image: `${baseUrl}/logo-full-badge.png`,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Alibeyköy, Çırçır Cd. 25 A',
-      addressLocality: 'Eyüpsultan',
-      addressRegion: 'İstanbul',
-      postalCode: '34060',
-      addressCountry: 'TR',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '41.0757',
-      longitude: '28.9421',
-    },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday', 'Tuesday', 'Wednesday', 'Thursday',
-          'Friday', 'Saturday', 'Sunday',
-        ],
-        opens: '10:45',
-        closes: '04:00',
-      },
-    ],
-    menu: menuUrl,
-    hasMenu: {
-      '@type': 'Menu',
-      url: menuUrl,
-      name: 'Lucky Sushi & Chinese Menu',
-    },
-    sameAs: [
-      'https://www.instagram.com/lucky.sushi_chinese/',
-      'https://maps.app.goo.gl/FYJRC83umT6g6diYA',
-    ],
-    department: (restaurantInfo.branches || []).map((branch) => {
+    '@graph': (restaurantInfo.branches || []).map((branch) => {
+      const isMainBranch = branch.id === 'alibeykoy';
       const branchName = branch[`name_${locale}`] || branch.name_tr || branch.id;
       const branchAddress = branch[`address_${locale}`] || branch.address || branch.address_tr;
       return {
         '@type': 'Restaurant',
+        // Stable, locale-independent @id; url is the localized
+        // branches-page anchor for this branch (id="branch-<id>").
+        '@id': `${baseUrl}/branches#branch-${branch.id}`,
         name: `Lucky Sushi & Chinese: ${branchName}`,
+        ...(isMainBranch
+          ? { alternateName: ['Lucky Sushi Chinese', 'Lucky Sushi & Chinese Istanbul', 'Lucky Sushi Eyüpsultan'] }
+          : {}),
+        url: `${branchesUrl}#branch-${branch.id}`,
         telephone: branch.phone || restaurantInfo.phone,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: branchAddress,
-          addressCountry: 'TR',
-        },
+        servesCuisine: ['Sushi', 'Chinese', 'Japanese', 'Asian', 'Wok', 'Ramen'],
+        priceRange: '₺₺',
+        image: `${baseUrl}/logo-full-badge.png`,
+        address: isMainBranch
+          ? {
+              '@type': 'PostalAddress',
+              streetAddress: 'Alibeyköy, Çırçır Cd. 25 A',
+              addressLocality: 'Eyüpsultan',
+              addressRegion: 'İstanbul',
+              postalCode: '34060',
+              addressCountry: 'TR',
+            }
+          : {
+              '@type': 'PostalAddress',
+              streetAddress: branchAddress,
+              addressCountry: 'TR',
+            },
+        ...(isMainBranch
+          ? {
+              geo: {
+                '@type': 'GeoCoordinates',
+                latitude: '41.0757',
+                longitude: '28.9421',
+              },
+              sameAs: [
+                'https://www.instagram.com/lucky.sushi_chinese/',
+                'https://maps.app.goo.gl/FYJRC83umT6g6diYA',
+              ],
+            }
+          : {}),
         // Per-branch hours (Alibeykoy 10:45-04:00, Zeytinburnu and
         // Resitpasa 11:00-03:00). Closing past midnight is expressed with
-        // a closes time earlier than opens, as in the top-level entry.
+        // a closes time earlier than opens.
         ...(branch.opens && branch.closes
           ? {
               openingHoursSpecification: [
@@ -105,6 +100,12 @@ export function generateRestaurantJsonLd(locale = 'tr') {
               ],
             }
           : {}),
+        menu: menuUrl,
+        hasMenu: {
+          '@type': 'Menu',
+          url: menuUrl,
+          name: 'Lucky Sushi & Chinese Menu',
+        },
       };
     }),
   };
@@ -124,7 +125,7 @@ export function generateBreadcrumbJsonLd(items) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      item: item.url.startsWith('http') ? item.url : `${baseUrl}${item.url}`,
+      item: item.url.startsWith('http') ? item.url : item.url === '/' ? baseUrl : `${baseUrl}${item.url}`,
     })),
   };
 }

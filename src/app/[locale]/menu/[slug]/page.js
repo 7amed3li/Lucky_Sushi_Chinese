@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { menuItems, menuCategories } from '@/data/menuData';
-import { getRouteCanonicalAndAlternates, BASE_SITE_URL } from '@/lib/seo';
+import { getRouteCanonicalAndAlternates, getOgLocale, BASE_SITE_URL } from '@/lib/seo';
 import ProductDetailClient from '@/components/ProductDetailClient';
 
 import trProducts from '@/i18n/messages/tr/products.json';
@@ -69,6 +69,8 @@ export async function generateMetadata({ params }) {
     description: metaDesc,
     alternates,
     openGraph: {
+      type: 'website',
+      locale: getOgLocale(locale),
       title,
       description: metaDesc,
       url: alternates.canonical,
@@ -132,6 +134,7 @@ export default async function ProductPage({ params }) {
           "url": alternates.canonical,
           "seller": {
             "@type": "Restaurant",
+            "@id": `${BASE_SITE_URL}/branches#branch-alibeykoy`,
             "name": "Lucky Sushi & Chinese",
             "telephone": "+90 531 486 34 04",
             "address": {
@@ -152,7 +155,7 @@ export default async function ProductPage({ params }) {
             "@type": "ListItem",
             "position": 1,
             "name": locale === 'ar' ? 'الرئيسية' : locale === 'tr' ? 'Ana Sayfa' : 'Home',
-            "item": `${BASE_SITE_URL}/${locale === 'tr' ? '' : locale}`
+            "item": locale === 'tr' ? BASE_SITE_URL : `${BASE_SITE_URL}/${locale}`
           },
           {
             "@type": "ListItem",

@@ -16,7 +16,7 @@ export default function sitemap() {
   // - /tasarim-gelistirme is intentionally NOT listed: it is Hamed's
   //   developer case-study page about building this site, not a customer
   //   page, and its layout also carries robots noindex.
-  const LAST_SHARED_CHANGE = new Date('2026-12-22T00:00:00.000Z');
+  const LAST_SHARED_CHANGE = new Date('2026-12-23T00:00:00.000Z');
 
   const pages = [
     { path: '', changeFrequency: 'weekly', priority: 1.0, lastModified: LAST_SHARED_CHANGE },
@@ -40,7 +40,9 @@ export default function sitemap() {
 
   const getLocalizedUrl = (pagePath, locale) => {
     if (locale === DEFAULT_LOCALE) {
-      return `${baseUrl}${pagePath || '/'}`;
+      // Homepage: no trailing slash, byte-identical to the canonical /
+      // og:url / hreflang Next.js renders for the root URL.
+      return pagePath ? `${baseUrl}${pagePath}` : baseUrl;
     }
     return `${baseUrl}/${locale}${pagePath}`;
   };

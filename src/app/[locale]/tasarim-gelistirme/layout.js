@@ -1,4 +1,4 @@
-import { getRouteCanonicalAndAlternates } from '@/lib/seo';
+import { getRouteCanonicalAndAlternates, getOgLocale } from '@/lib/seo';
 import { generateBreadcrumbJsonLd } from '@/lib/structuredData';
 
 const DEV_META = {
@@ -38,6 +38,8 @@ export async function generateMetadata({ params }) {
     // keep it out of search (it is also excluded from the sitemap).
     robots: { index: false, follow: true },
     openGraph: {
+      type: 'website',
+      locale: getOgLocale(locale),
       title: meta.title,
       description: meta.description,
       url: alternates.canonical,

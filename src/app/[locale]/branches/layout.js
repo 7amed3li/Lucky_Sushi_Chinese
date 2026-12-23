@@ -1,4 +1,4 @@
-import { getRouteCanonicalAndAlternates } from '@/lib/seo';
+import { getRouteCanonicalAndAlternates, getOgLocale } from '@/lib/seo';
 import { generateBreadcrumbJsonLd } from '@/lib/structuredData';
 
 const BRANCHES_META = {
@@ -34,6 +34,8 @@ export async function generateMetadata({ params }) {
     description: meta.description,
     alternates,
     openGraph: {
+      type: 'website',
+      locale: getOgLocale(locale),
       title: meta.title,
       description: meta.description,
       url: alternates.canonical,

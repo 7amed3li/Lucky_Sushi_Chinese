@@ -3,6 +3,12 @@ import createNextIntlPlugin from 'next-intl/plugin';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   skipTrailingSlashRedirect: true,
+  images: {
+    // Cap srcset widths at 1200 (default goes to 3840): dish/card
+    // images render at a few hundred px, so larger candidates only
+    // waste image-optimization transforms.
+    deviceSizes: [640, 750, 828, 1080, 1200],
+  },
   // Security headers
   async headers() {
     return [
