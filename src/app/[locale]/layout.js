@@ -14,6 +14,7 @@ import { DeliveryProvider } from '@/context/DeliveryContext';
 import Footer from '@/components/Footer';
 import MobileBottomBar from '@/components/MobileBottomBar';
 import BranchModal from '@/components/BranchModal';
+import ContactClickTracker from '@/components/ContactClickTracker';
 
 // Public-website styles. Loaded here (not in the root layout) so the admin
 // panel never downloads them.
@@ -113,6 +114,7 @@ export default async function LocaleLayout({ children, params }) {
         </CurrencyProvider>
       </BranchProvider>
       <Analytics />
+          <ContactClickTracker />
     </NextIntlClientProvider>
   );
 }
