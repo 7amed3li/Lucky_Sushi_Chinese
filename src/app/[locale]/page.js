@@ -451,7 +451,7 @@ function HomeContent() {
                     </a>
                     <div style={{ display: 'grid', gridTemplateColumns: branch.map ? '1fr 1fr' : '1fr', gap: '8px' }}>
                       <a
-                        href={`tel:${branchPhoneClean}`}
+                        href={`tel:+${branchPhoneClean}`}
                         style={{
                           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
                           border: '1px solid var(--color-border)', background: 'var(--color-surface)',
