@@ -205,7 +205,7 @@ export default function ContactPage() {
                     </a>
 
                     <a
-                      href={`tel:${phoneClean}`}
+                      href={`tel:+${phoneClean}`}
                       style={{
                         display: 'flex',
                         alignItems: 'center',
@@ -229,7 +229,7 @@ export default function ContactPage() {
 
                     {branch.landline && (
                       <a
-                        href={`tel:${branch.landlineClean}`}
+                        href={`tel:+${branch.landlineClean}`}
                         style={{
                           display: 'flex',
                           alignItems: 'center',
