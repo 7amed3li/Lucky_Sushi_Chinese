@@ -66,7 +66,7 @@ export default function Footer() {
           <div className="main-footer__info-block">
             <h4>{l('phone')}</h4>
             <p>
-              <a href={`tel:${phoneClean}`} dir="ltr" style={{ color: 'inherit', textDecoration: 'none', unicodeBidi: 'isolate' }}>
+              <a href={`tel:+${phoneClean}`} dir="ltr" style={{ color: 'inherit', textDecoration: 'none', unicodeBidi: 'isolate' }}>
                 {restaurantInfo.phone}
               </a>
             </p>
@@ -137,7 +137,7 @@ export default function Footer() {
               <FaMapLocationDot />
             </a>
             <a 
-              href={`tel:${phoneClean}`}
+              href={`tel:+${phoneClean}`}
               aria-label={tUI('footer_call_title') || 'Call Directly'}
               title={tUI('footer_call_title') || 'Call Directly'}
             >
