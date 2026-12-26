@@ -21,7 +21,7 @@ export default function sitemap() {
   const pages = [
     { path: '', changeFrequency: 'weekly', priority: 1.0, lastModified: LAST_SHARED_CHANGE },
     { path: '/menu', changeFrequency: 'weekly', priority: 0.95, lastModified: LAST_SHARED_CHANGE },
-    { path: '/branches', changeFrequency: 'monthly', priority: 0.85, lastModified: LAST_SHARED_CHANGE },
+    { path: '/branches', changeFrequency: 'monthly', priority: 0.85, lastModified: new Date('2026-12-26T00:00:00.000Z') },
     { path: '/about', changeFrequency: 'monthly', priority: 0.7, lastModified: LAST_SHARED_CHANGE },
     { path: '/contact', changeFrequency: 'monthly', priority: 0.7, lastModified: LAST_SHARED_CHANGE },
     { path: '/kvkk', changeFrequency: 'yearly', priority: 0.4, lastModified: LAST_SHARED_CHANGE },
