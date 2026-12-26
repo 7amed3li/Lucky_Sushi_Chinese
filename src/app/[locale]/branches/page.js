@@ -35,11 +35,11 @@ export default function BranchesPage() {
       ru: 'Филиалы Lucky Sushi & Chinese',
     },
     subtitle: {
-      tr: 'Alibeyköy sushi siparişi, Zeytinburnu sushi teslimat ve Sarıyer Reşitpaşa sushi siparişi için size en yakın şubeyi seçin; Alibeyköy 04:00\'e, diğer mutfaklarımız 03:00\'e kadar açık.',
-      en: 'For sushi delivery in Alibeykoy, sushi takeaway in Zeytinburnu or sushi delivery in Sarıyer Reşitpaşa, pick your nearest branch; Alibeyköy serves until 04:00, our other kitchens until 03:00.',
-      ar: 'لتوصيل سوشي في أليبيكوي إسطنبول، أو سوشي للاستلام في زيتين بورنو، أو توصيل سوشي في ساريير رشيت باشا، اختر أقرب فرع إليك؛ أليبيكوي حتى الرابعة فجراً وبقية مطابخنا حتى الثالثة.',
-      zh: '伊斯坦布尔阿里贝科伊寿司外卖、宰廷布尔努寿司外带、萨勒耶尔寿司外卖，请选择离您最近的分店；阿里贝科伊营业至凌晨04:00，其他厨房至凌晨03:00。',
-      ru: 'Доставка суши в Алибейкёй, суши на вынос в Зейтинбурну или доставка суши в Сарыер Решитпаша: выберите ближайший филиал; Алибейкёй до 04:00, остальные кухни до 03:00.',
+      tr: 'Alibeyköy, Zeytinburnu ve Sarıyer Reşitpaşa şubelerimizden size en yakınını seçin; Alibeyköy 04:00\'e, diğer mutfaklarımız 03:00\'e kadar açık. Zeytinburnu servis bilgisi sipariş sırasında WhatsApp üzerinden netleşir.',
+      en: 'Pick your nearest branch in Alibeyköy, Zeytinburnu or Sarıyer Reşitpaşa; Alibeyköy serves until 04:00, our other kitchens until 03:00. Zeytinburnu service details are confirmed on WhatsApp when ordering.',
+      ar: 'اختر أقرب فرع إليك في أليبيكوي أو زيتين بورنو أو ساريير رشيت باشا؛ أليبيكوي حتى الرابعة فجراً وبقية مطابخنا حتى الثالثة. تفاصيل خدمة فرع زيتين بورنو تؤكد عبر واتساب عند الطلب.',
+      zh: '请选择离您最近的分店：阿里贝科伊、宰廷布尔努或萨勒耶尔雷希特帕夏；阿里贝科伊营业至凌晨04:00，其他厨房至凌晨03:00。宰廷布尔努的服务详情会在下单时通过 WhatsApp 确认。',
+      ru: 'Выберите ближайший филиал: Алибейкёй, Зейтинбурну или Сарыер Решитпаша; Алибейкёй до 04:00, остальные кухни до 03:00. Детали обслуживания в Зейтинбурну уточняются в WhatsApp при заказе.',
     },
     addressLabel: {
       tr: 'Adres',
@@ -462,7 +462,7 @@ export default function BranchesPage() {
                       {/* Phone Lines Block: Clear distinction between Direct Order & General Info */}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                         <a
-                          href={`tel:${phoneClean}`}
+                          href={`tel:+${phoneClean}`}
                           style={{
                             display: 'flex',
                             alignItems: 'center',
@@ -486,7 +486,7 @@ export default function BranchesPage() {
 
                         {branch.landline && (
                           <a
-                            href={`tel:${landlineClean}`}
+                            href={`tel:+${landlineClean}`}
                             style={{
                               display: 'flex',
                               alignItems: 'center',
