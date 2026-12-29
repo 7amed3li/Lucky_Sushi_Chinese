@@ -10,6 +10,9 @@ import arProducts from '@/i18n/messages/ar/products.json';
 import ruProducts from '@/i18n/messages/ru/products.json';
 import zhProducts from '@/i18n/messages/zh/products.json';
 
+// Weekly ISR (see app/[locale]/layout.js).
+export const revalidate = 604800;
+
 const PRODUCTS_MAP = {
   tr: trProducts,
   en: enProducts,

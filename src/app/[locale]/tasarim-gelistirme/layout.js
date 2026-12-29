@@ -1,6 +1,9 @@
 import { getRouteCanonicalAndAlternates, getOgLocale } from '@/lib/seo';
 import { generateBreadcrumbJsonLd } from '@/lib/structuredData';
 
+// Weekly ISR (see app/[locale]/layout.js).
+export const revalidate = 604800;
+
 const DEV_META = {
   tr: {
     title: "Tasarım ve Geliştirme: Hamed Mohamed | Full-Stack Yazılım Mühendisi",

@@ -1,10 +1,11 @@
 import './admin.css';
+import { fontVariables } from '@/lib/fonts';
 
 /**
- * Admin segment layout. Because the root layout is now minimal, this is all
- * the admin panel loads: its own stylesheet and the shared brand fonts.
- * (Previously every admin page also rendered the public site's footer, cart
- * providers, branch modal, analytics and the 5-family Google Fonts @import.)
+ * Admin root layout. There is no app/layout.js above it (the public site's
+ * root layout is app/[locale]/layout.js, which keeps public pages static),
+ * so this segment owns its own <html>/<body>, stylesheet and brand fonts.
+ * Admin pages stay force-dynamic + no-store; nothing here is cached.
  */
 export const metadata = {
   title: { default: 'Admin', template: '%s | Lucky Sushi Admin' },
@@ -18,10 +19,22 @@ export const metadata = {
   alternates: { canonical: '/admin' },
 };
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#F6F1E8',
+};
+
 export default function AdminRootLayout({ children }) {
   return (
-    <div className="admin-root" lang="en" dir="ltr">
-      {children}
-    </div>
+    <html lang="en" dir="ltr" className={fontVariables} suppressHydrationWarning>
+      <body suppressHydrationWarning>
+        <div className="admin-root" lang="en" dir="ltr">
+          {children}
+        </div>
+      </body>
+    </html>
   );
 }

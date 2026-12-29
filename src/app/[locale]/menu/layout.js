@@ -1,6 +1,9 @@
 import { getRouteCanonicalAndAlternates, getOgLocale } from '@/lib/seo';
 import { generateMenuJsonLd, generateBreadcrumbJsonLd } from '@/lib/structuredData';
 
+// Weekly ISR (see app/[locale]/layout.js).
+export const revalidate = 604800;
+
 const MENU_META = {
   tr: {
     title: "Menü: Sushi, Noodle & Ramen, Alibeyköy 04:00'e Kadar | Lucky Sushi",

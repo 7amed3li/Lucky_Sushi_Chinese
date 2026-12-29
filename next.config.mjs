@@ -13,6 +13,19 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // Static media from public/ (dish photos, hero videos, logos):
+        // cache a week at the CDN/browser instead of revalidating every
+        // visit. Not immutable: a same-name replacement still lands
+        // within the week, and deploys purge the CDN copy.
+        source: '/:path(.*\\.(?:jpg|jpeg|png|webp|svg|ico|mp4))',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=604800, stale-while-revalidate=86400',
+          },
+        ],
+      },
+      {
         source: '/(.*)',
         headers: [
           {

@@ -1,6 +1,9 @@
 import { getRouteCanonicalAndAlternates, getOgLocale } from '@/lib/seo';
 import { generateBreadcrumbJsonLd } from '@/lib/structuredData';
 
+// Weekly ISR (see app/[locale]/layout.js).
+export const revalidate = 604800;
+
 const BRANCHES_META = {
   tr: {
     title: "Şubeler: Alibeyköy 04:00, Zeytinburnu, Sarıyer | Lucky Sushi",

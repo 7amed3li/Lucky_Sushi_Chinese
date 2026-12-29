@@ -1,5 +1,8 @@
 import { getRouteCanonicalAndAlternates, getOgLocale } from '@/lib/seo';
 
+// Weekly ISR (see app/[locale]/layout.js).
+export const revalidate = 604800;
+
 const KVKK_META = {
   tr: {
     title: "Kişisel Verilerin Korunması & Gizlilik (KVKK) | Lucky Sushi & Chinese",

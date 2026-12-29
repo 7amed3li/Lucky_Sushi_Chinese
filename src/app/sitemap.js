@@ -1,6 +1,9 @@
 import { ACTIVE_LOCALE_CODES, DEFAULT_LOCALE } from '@/i18n/config/locales';
 import { menuItems } from '@/data/menuData';
 
+// Weekly ISR (see app/[locale]/layout.js).
+export const revalidate = 604800;
+
 export default function sitemap() {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.luckysushichinese.com.tr').replace(/\/$/, '');
 

@@ -1,6 +1,9 @@
 import { getRouteCanonicalAndAlternates, getOgLocale } from '@/lib/seo';
 import { generateBreadcrumbJsonLd } from '@/lib/structuredData';
 
+// Weekly ISR (see app/[locale]/layout.js).
+export const revalidate = 604800;
+
 const ABOUT_META = {
   tr: {
     title: "Hakkımızda: Hikayemiz & Asya Gece Mutfağı | Lucky Sushi & Chinese",

@@ -8,9 +8,7 @@ export const metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="tr">
-      <head><title>Sayfa Bulunamadı | Lucky Sushi & Chinese</title><meta name="robots" content="noindex" /></head>
-      <body style={{
+      <main style={{
         margin: 0,
         padding: '20px',
         background: '#141416',
@@ -45,7 +43,6 @@ export default function GlobalNotFound() {
             Menüye Dön / Go to Menu
           </Link>
         </div>
-      </body>
-    </html>
+      </main>
   );
 }

@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/i18n/routing';
-import { getLocale as getLocaleConfig } from '@/i18n/config/locales';
+import { getDir, getLocale as getLocaleConfig } from '@/i18n/config/locales';
+import { fontVariables } from '@/lib/fonts';
 
 import { getRouteCanonicalAndAlternates, getOgLocale } from '@/lib/seo';
 import { generateRestaurantJsonLd } from '@/lib/structuredData';
@@ -16,14 +17,30 @@ import MobileBottomBar from '@/components/MobileBottomBar';
 import BranchModal from '@/components/BranchModal';
 import ContactClickTracker from '@/components/ContactClickTracker';
 
-// Public-website styles. Loaded here (not in the root layout) so the admin
-// panel never downloads them.
+// Public-website styles. Loaded here so the admin panel never downloads them.
 import '../globals.css';
 import '../footer.css';
+
+// Weekly ISR for every public page. Content only changes on deploy or a
+// menu edit, and a deploy purges the cache anyway; the weekly window just
+// stops Vercel re-rendering these pages on every visit (they used to be
+// fully dynamic because the old root layout above this segment called
+// getLocale(), which reads request headers).
+export const revalidate = 604800;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#F6F1E8',
+};
+
+const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.luckysushichinese.com.tr').replace(/\/$/, '');
 
 const HOMEPAGE_META = {
   tr: {
@@ -56,8 +73,21 @@ export async function generateMetadata({ params }) {
   const meta = HOMEPAGE_META[locale] || HOMEPAGE_META.tr;
 
   return {
+    metadataBase: new URL(baseUrl),
     title: { absolute: meta.title },
     description: meta.description,
+    keywords: [
+      "sushi istanbul", "sushi eyüpsultan", "sushi alibeyköy", "çin restoranı istanbul",
+      "ramen istanbul", "wok istanbul", "asya mutfağı istanbul", "gece açık sushi istanbul",
+      "late night sushi istanbul", "sushi delivery istanbul", "lucky sushi",
+      "سوشي اسطنبول", "مطعم اسيوي اسطنبول", "مطعم صيني اسطنبول", "寿司 伊斯坦布尔", "суши стамбул"
+    ],
+    robots: { index: true, follow: true },
+    manifest: '/manifest.json',
+    other: {
+      "theme-color": "#F6F1E8",
+      "color-scheme": "light",
+    },
     alternates,
     openGraph: {
       type: 'website',
@@ -93,7 +123,12 @@ export default async function LocaleLayout({ children, params }) {
   const messages = await getMessages();
   const restaurantJsonLd = generateRestaurantJsonLd(locale);
 
+  // This segment is the public site's root layout (there is no app/layout.js
+  // above it): it owns <html>/<body> so lang/dir come from the route param
+  // and pages stay static. /admin has its own root layout.
   return (
+    <html lang={locale} dir={getDir(locale)} className={fontVariables} suppressHydrationWarning>
+      <body suppressHydrationWarning>
     <NextIntlClientProvider locale={locale} messages={messages}>
       {/* Structured Data: Restaurant */}
       <script
@@ -116,5 +151,7 @@ export default async function LocaleLayout({ children, params }) {
       <Analytics />
           <ContactClickTracker />
     </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }
